@@ -54,7 +54,13 @@ npm run mobile
 
 切换老师 / 学习者身份：长按首页右上角的小图标（长按是为了防止学习者误触）。
 
-**连不上？** 学校和公共 Wi-Fi 常常禁止设备互连。可以用手机热点，或把中转部署到一台公网机器上，然后启动 App 时设置 `EXPO_PUBLIC_SERVER_URL=https://你的地址`。
+**手机连不上电脑（Expo Go 显示 "The request timed out"）？** 路由器禁止设备互连、VPN、学校 Wi-Fi 都会这样。不用排查，改走互联网：
+
+```bash
+npm run dev:public
+```
+
+它会启动中转、给中转开一条免费的 Cloudflare 隧道（不用注册）、再用 Expo 的隧道模式启动 App。手机只要能上网就行，不必和电脑在同一个网络。只用这一个命令，之前的 `npm run server` 和 `npm run mobile` 先按 Ctrl+C 停掉。第一次会下载 cloudflared，打包也要一两分钟。
 
 ## 测试和评测
 
