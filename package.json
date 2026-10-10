@@ -1,0 +1,28 @@
+{
+  "name": "briladder",
+  "private": true,
+  "type": "module",
+  "description": "Bridge + Ladder: picture-based communication and English learning for speakers of uncovered minority languages",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "server": "npm run dev -w @briladder/server",
+    "mobile": "npm run start -w @briladder/mobile",
+    "eval": "tsx eval/run.ts",
+    "pack:dev": "tsx scripts/build-dev-pack.ts"
+  },
+  "devDependencies": {
+    "@iconify-json/fluent-emoji-flat": "1.2.6",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
