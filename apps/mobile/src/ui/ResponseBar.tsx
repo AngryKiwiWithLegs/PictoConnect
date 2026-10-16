@@ -5,7 +5,7 @@ import { color as c, radius } from '../theme';
 import { Icon, type IconName } from './Icon';
 
 interface Props {
-  /** Questions light up ✓ ✗; statements make 没懂 stand out. */
+  /** Questions emphasize ✓ ✗; statements emphasize 没懂 — both styles stay clearly colored either way. */
   isQuestion: boolean;
   last: { value: Response; from: Role } | null;
   onPress: (value: Response) => void;
@@ -22,44 +22,81 @@ export function ResponseBar({ isQuestion, last, onPress }: Props) {
   return (
     <View style={styles.bar}>
       {BUTTONS.map((b) => {
-        const strong = b.value === 'lost' ? !isQuestion : isQuestion;
-        return <ResponseButton key={b.value} {...b} strong={strong} pulse={last?.value === b.value ? last : null} onPress={() => onPress(b.value)} />;
+        const emphasized = b.value === 'lost' ? !isQuestion : isQuestion;
+        return (
+          <ResponseButton key={b.value} {...b} emphasized={emphasized} pulse={last?.value === b.value ? last : null} onPress={() => onPress(b.value)} />
+        );
       })}
     </View>
   );
 }
 
 function ResponseButton({
-  value, icon, bg, fg, label, strong, pulse, onPress,
-}: (typeof BUTTONS)[number] & { strong: boolean; pulse: unknown; onPress: () => void }) {
+  value, icon, bg, fg, label, emphasized, pulse, onPress,
+}: (typeof BUTTONS)[number] & { emphasized: boolean; pulse: unknown; onPress: () => void }) {
+  // Always solid-colored (every button always clearly looks like "a green
+  // button", "a red button" ...) — the old pale-outline-until-relevant look
+  // read as broken/unresponsive. `emphasized` now only adds a white ring and
+  // a bit of lift, never changes whether the button has real color.
   const scale = useRef(new Animated.Value(1)).current;
+  const ring = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!pulse) return;
-    scale.setValue(1.12);
+    scale.setValue(1.2);
+    ring.setValue(1);
     Animated.spring(scale, { toValue: 1, friction: 4, useNativeDriver: false }).start();
-  }, [pulse, scale]);
+    Animated.timing(ring, { toValue: 0, duration: 550, useNativeDriver: false }).start();
+  }, [pulse, scale, ring]);
 
   return (
-    <Animated.View style={[styles.slot, { transform: [{ scale }] }]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        testID={`respond-${value}`}
-        onPress={onPress}
-        style={({ pressed }) => [
-          styles.button,
-          strong ? { backgroundColor: bg } : { backgroundColor: c.surface, borderColor: bg, borderWidth: 3 },
-          pressed && { opacity: 0.75 },
+    <View style={styles.slot}>
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          styles.confirmRing,
+          { opacity: ring, transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, 1.18] }) }] },
         ]}
-      >
-        <Icon name={icon} size={value === 'lost' ? 44 : 38} color={strong ? fg : bg === c.lost ? c.lostInk : bg} />
-      </Pressable>
-    </Animated.View>
+      />
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          testID={`respond-${value}`}
+          onPress={onPress}
+          style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: bg },
+            emphasized && styles.emphasized,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Icon name={icon} size={value === 'lost' ? 42 : 36} color={fg} />
+        </Pressable>
+      </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 8 },
-  slot: { flex: 1 },
-  button: { height: 68, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  bar: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  slot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  button: {
+    width: '100%',
+    height: 68,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 3,
+    borderColor: 'transparent',
+  },
+  emphasized: {
+    borderColor: '#fff',
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
+  },
+  pressed: { opacity: 0.82, transform: [{ scale: 0.95 }] },
+  confirmRing: { position: 'absolute', top: -4, left: -4, right: -4, bottom: -4, borderRadius: radius.md + 4, borderWidth: 4, borderColor: '#fff' },
 });

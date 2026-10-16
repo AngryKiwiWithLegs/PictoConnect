@@ -5,7 +5,8 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 export type IconName =
   | 'yes' | 'no' | 'lost' | 'speaker' | 'swap' | 'pause' | 'play' | 'undo' | 'clear' | 'send'
-  | 'home' | 'ask' | 'scan' | 'cards' | 'say' | 'tutor' | 'learner' | 'words' | 'offline' | 'expand' | 'collapse' | 'noPicture' | 'back';
+  | 'home' | 'ask' | 'scan' | 'cards' | 'say' | 'tutor' | 'learner' | 'words' | 'offline' | 'expand' | 'collapse' | 'noPicture' | 'back'
+  | 'mic' | 'stop' | 'snap' | 'guess' | 'point';
 
 interface Props {
   name: IconName;
@@ -116,5 +117,40 @@ function shape(name: IconName, s: Record<string, unknown>, color: string) {
       );
     case 'back':
       return <Path d="M15 5l-7 7 7 7" {...s} strokeWidth={2.8} />;
+    case 'mic':
+      return (
+        <>
+          <Rect x="9" y="3" width="6" height="11" rx="3" {...s} />
+          <Path d="M6 11a6 6 0 0 0 12 0M12 17v3M9 20h6" {...s} />
+        </>
+      );
+    case 'stop':
+      return <Rect x="6" y="6" width="12" height="12" rx="2.5" fill={color} stroke="none" />;
+    case 'snap':
+      return (
+        <>
+          <Path d="M4 8.5h2.5l1.3-2h8.4l1.3 2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z" {...s} />
+          <Circle cx="12" cy="13" r="3.6" {...s} />
+        </>
+      );
+    case 'point':
+      // A hand with the index finger extended — "show me which one", the
+      // confirm-by-pointing action (方案 "重要信息再用指认确认").
+      return (
+        <>
+          <Path d="M9 21h7.5a2.5 2.5 0 0 0 2.4-1.8l1.4-5a1.6 1.6 0 0 0-1.5-2.1h-4V6.8a1.8 1.8 0 0 0-3.6 0V13" {...s} />
+          <Path d="M9 13V4.6a1.6 1.6 0 0 0-3.2 0V13" {...s} />
+          <Path d="M5.8 13v-2a1.6 1.6 0 0 0-3.2 0v4.5A5.5 5.5 0 0 0 8 21" {...s} />
+        </>
+      );
+    case 'guess':
+      // A small sparkle: this is a suggestion to confirm, not a label — the
+      // same visual family as 'ask', never shown as a settled answer.
+      return (
+        <>
+          <Path d="M12 3.5l1.3 3.6 3.6 1.3-3.6 1.3L12 13.3l-1.3-3.6-3.6-1.3 3.6-1.3z" {...s} strokeWidth={1.8} fill={color} />
+          <Path d="M18.3 14l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" {...s} strokeWidth={1.4} fill={color} />
+        </>
+      );
   }
 }

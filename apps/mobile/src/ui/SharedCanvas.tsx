@@ -13,6 +13,9 @@ interface Props {
   onClear: () => void;
   expanded: boolean;
   onToggle: () => void;
+  /** AI 识别手绘: omitted entirely in local (no-network) mode, same as the snap-photo feature. */
+  onGuess?: () => void;
+  guessing?: boolean;
 }
 
 const inkOf = (role: Role) => (role === 'tutor' ? c.tutorInk : c.learnerInk);
@@ -22,7 +25,7 @@ const inkOf = (role: Role) => (role === 'tutor' ? c.tutorInk : c.learnerInk);
  * the color says who drew. Points are stored normalized (0..1) so the drawing
  * looks the same on phones of any size. Tools: pen, undo, clear. Nothing else.
  */
-export function SharedCanvas({ strokes, me, onStroke, onUndo, onClear, expanded, onToggle }: Props) {
+export function SharedCanvas({ strokes, me, onStroke, onUndo, onClear, expanded, onToggle, onGuess, guessing }: Props) {
   const [size, setSize] = useState({ w: 1, h: 1 });
   const sizeRef = useRef(size);
   sizeRef.current = size;
@@ -90,6 +93,18 @@ export function SharedCanvas({ strokes, me, onStroke, onUndo, onClear, expanded,
         <IconButton icon={expanded ? 'collapse' : 'expand'} label={expanded ? 'smaller board' : 'bigger board'} onPress={onToggle} size={40} />
         <IconButton icon="undo" label="undo my last line" onPress={onUndo} size={40} testID="canvas-undo" />
         <IconButton icon="clear" label="clear the board" onPress={onClear} size={40} testID="canvas-clear" />
+        {onGuess ? (
+          <IconButton
+            icon="guess"
+            label="what might this be?"
+            onPress={onGuess}
+            size={40}
+            bg={c.focusSoft}
+            fg={c.focus}
+            disabled={guessing || strokes.length === 0}
+            testID="canvas-guess"
+          />
+        ) : null}
       </View>
     </View>
   );

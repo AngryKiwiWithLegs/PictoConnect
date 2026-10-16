@@ -6,11 +6,13 @@ import {
   type Frame,
   type Lexicon,
 } from '@briladder/core';
+import { hasCloudConsent } from '../consent';
 import { serverUrl } from '../config';
 import { index } from '../content';
 
-/** Whether the relay has an AI key configured. */
+/** Whether the relay has an AI key configured AND cloud consent has been granted. */
 export async function aiAvailable(): Promise<boolean> {
+  if (!(await hasCloudConsent())) return false;
   try {
     const res = await fetchWithTimeout(`${serverUrl()}/health`, {}, 3000);
     return !!((await res.json()) as { ai?: boolean }).ai;
@@ -25,6 +27,7 @@ export async function aiAvailable(): Promise<boolean> {
  * The phone validates the reply itself; the relay only forwards it.
  */
 export async function refineFrame(room: string, frame: Frame, recentTurns: string[], lexicon: Lexicon): Promise<Frame | null> {
+  if (!(await hasCloudConsent())) return null;
   const request = judgeRequestFor(frame, recentTurns, lexicon, index);
   if (!request.candidates.length) return null;
   try {

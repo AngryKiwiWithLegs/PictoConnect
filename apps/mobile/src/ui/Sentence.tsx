@@ -1,65 +1,88 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { visibleTokens, type EnglishLevel, type Frame, type TokenView } from '@briladder/core';
+import type { Frame, TokenView } from '@briladder/core';
+import { speak } from '../feedback';
 import { color as c, radius } from '../theme';
 import { Icon } from './Icon';
 
 interface Props {
   frame: Frame;
-  level: EnglishLevel;
   onWord: (token: TokenView, slow: boolean) => void;
 }
 
-/** The English under the picture: highlighted word in the circle's color, question words as symbols. */
-export function Sentence({ frame, level, onWord }: Props) {
-  const shown = visibleTokens(frame, level);
+/**
+ * The English under the picture. 用户反馈 ("the entire sentence should
+ * show up as purple and every word should be clickable, and it should
+ * always stay that way"): the whole sentence, every word, every time — no
+ * progressive word/phrase/sentence reveal, no "没懂" trim-down. A leading
+ * speaker chip reads the WHOLE sentence at once (long-press for slow); each
+ * word is independently tappable too.
+ */
+export function Sentence({ frame, onWord }: Props) {
   // Punctuation rides on the word before it ("late." not "late .").
   const items: { t: TokenView; i: number; tail: string }[] = [];
   frame.tokens.forEach((t, i) => {
-    if (!shown.has(i)) return;
     const prev = items[items.length - 1];
     if (t.role === 'punct' && prev && prev.i === i - 1) prev.tail += t.text;
     else if (t.role !== 'punct') items.push({ t, i, tail: '' });
   });
   return (
-    <View style={styles.row} testID="sentence">
-      {items.map(({ t, i, tail }) => (
-        <Pressable
-          key={i}
-          onPress={() => onWord(t, false)}
-          onLongPress={() => onWord(t, true)}
-          accessibilityRole="button"
-          accessibilityLabel={`say ${t.text}`}
-          style={[styles.chip, t.role === 'highlight' && styles.highlightChip, t.role === 'question' && styles.questionChip]}
-        >
-          {t.role === 'question' ? <Icon name="ask" size={18} color={c.focus} strokeWidth={2.6} /> : null}
-          <Text>
-            <Text
-              style={[
-                styles.word,
-                t.role === 'highlight' && styles.highlight,
-                t.role === 'hint' && styles.hint,
-                t.role === 'dim' && styles.dim,
-                t.role === 'question' && styles.question,
-              ]}
-            >
-              {t.text}
+    <View style={styles.wrap} testID="sentence">
+      <Pressable
+        onPress={() => speak(frame.sentence, false)}
+        onLongPress={() => speak(frame.sentence, true)}
+        accessibilityRole="button"
+        accessibilityLabel={`say the whole sentence: ${frame.sentence}`}
+        testID="say-sentence"
+        style={({ pressed }) => [styles.sayAll, pressed && styles.pressedChip]}
+      >
+        <Icon name="speaker" size={22} color={c.focus} />
+      </Pressable>
+      <View style={styles.row}>
+        {items.map(({ t, i, tail }) => (
+          <Pressable
+            key={i}
+            onPress={() => onWord(t, false)}
+            onLongPress={() => onWord(t, true)}
+            accessibilityRole="button"
+            accessibilityLabel={`say ${t.text}`}
+            style={({ pressed }) => [
+              styles.chip,
+              t.role === 'highlight' && styles.highlightChip,
+              t.role === 'question' && styles.questionChip,
+              pressed && styles.pressedChip,
+            ]}
+          >
+            {t.role === 'question' ? <Icon name="ask" size={20} color={c.focus} strokeWidth={2.6} /> : null}
+            <Text>
+              <Text style={[styles.word, (t.role === 'highlight' || t.role === 'hint') && styles.emphasis]}>{t.text}</Text>
+              {tail ? <Text style={styles.word}>{tail}</Text> : null}
             </Text>
-            {tail ? <Text style={[styles.word, styles.dim]}>{tail}</Text> : null}
-          </Text>
-        </Pressable>
-      ))}
+          </Pressable>
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 4 },
-  chip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4, paddingVertical: 2, borderRadius: radius.sm },
-  highlightChip: { backgroundColor: c.focusSoft, paddingHorizontal: 10 },
-  questionChip: { borderWidth: 2, borderColor: c.focus, paddingHorizontal: 8, gap: 2 },
-  word: { fontSize: 28, lineHeight: 36, color: c.ink, fontWeight: '500' },
-  highlight: { color: c.focus, fontWeight: '800', textDecorationLine: 'underline' },
-  hint: { color: c.ink, fontWeight: '700', textDecorationLine: 'underline', textDecorationColor: c.focus },
-  dim: { color: c.muted },
-  question: { color: c.focus, fontWeight: '700' },
+  wrap: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingHorizontal: 4 },
+  sayAll: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: c.focusSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
+  },
+  row: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
+  chip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingVertical: 4, borderRadius: radius.sm },
+  highlightChip: { backgroundColor: c.focusSoft, paddingHorizontal: 12 },
+  questionChip: { borderWidth: 2, borderColor: c.focus, paddingHorizontal: 10, gap: 3 },
+  pressedChip: { backgroundColor: c.line },
+  // 用户反馈 "the entire sentence should show up as purple...and it should
+  // always stay that way": every word is the same purple, permanently, not
+  // just the highlighted one and not fading in/out with progress.
+  word: { fontSize: 32, lineHeight: 40, color: c.focus, fontWeight: '600' },
+  emphasis: { fontWeight: '800', textDecorationLine: 'underline' },
 });

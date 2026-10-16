@@ -33,6 +33,28 @@ export function speak(text: string, slow = false) {
   }
 }
 
+/**
+ * 知情同意的做法 (方案 "同意要靠口头说明加图示"): reads several short pieces
+ * of text aloud one after another — e.g. ConsentGate's "play all" button —
+ * so a tutor or interpreter without expo-speech's own queuing can still get
+ * one continuous read-through instead of each piece cutting the last one
+ * off (plain speak() stops whatever was already talking).
+ */
+export function speakSequence(texts: string[], slow = false) {
+  const queue = texts.filter((t) => t.trim());
+  if (!queue.length) return;
+  try {
+    void Speech.stop();
+    const next = (i: number) => {
+      if (i >= queue.length) return;
+      Speech.speak(queue[i]!, { language: 'en-US', rate: slow ? 0.55 : 0.9, onDone: () => next(i + 1) });
+    };
+    next(0);
+  } catch {
+    // Text-to-speech unavailable on this device.
+  }
+}
+
 export function buzz(kind: 'tap' | Response) {
   if (Platform.OS === 'web') return;
   const run =

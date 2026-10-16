@@ -1,14 +1,34 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Card, Lexicon, Role } from '@briladder/core';
+import type { Card, Lexicon, SessionSummary } from '@briladder/core';
 
 // Everything here stays on this phone. The learner's lexicon and cards belong
 // to the learner and are never uploaded.
 
 const KEY = {
-  role: 'briladder.role',
   lexicon: 'briladder.lexicon',
   cards: 'briladder.cards',
+  misses: 'briladder.misses',
+  sessions: 'briladder.sessionSummaries',
+  practiceOpens: 'briladder.practiceOpens',
+  cloudConsent: 'briladder.cloudConsent',
+  sttLatencies: 'briladder.sttLatencies',
+  seenDemo: 'briladder.seenDemo',
 } as const;
+
+/**
+ * 换图和缺图记录 (M1 roadmap): every "no_match" and every manual "换一张",
+ * kept only on the tutor's phone, only the English sentence and the image
+ * id — never anything about the learner. Exportable into a to-do list for
+ * whoever adds pictures next.
+ */
+export interface Miss {
+  at: number;
+  sentence: string;
+  kind: 'no_match' | 'swap';
+  /** The picture the tutor swapped to, if any; null for a true no_match. */
+  assetId: string | null;
+}
+const MAX_MISSES = 300;
 
 async function readJson<T>(key: string, fallback: T): Promise<T> {
   try {
@@ -27,9 +47,83 @@ async function writeJson(key: string, value: unknown) {
   }
 }
 
-export const loadRole = () => readJson<Role | null>(KEY.role, null);
-export const saveRole = (role: Role | null) => writeJson(KEY.role, role);
 export const loadLexicon = () => readJson<Lexicon>(KEY.lexicon, {});
 export const saveLexicon = (lexicon: Lexicon) => writeJson(KEY.lexicon, lexicon);
 export const loadCards = () => readJson<Card[]>(KEY.cards, []);
 export const saveCards = (cards: Card[]) => writeJson(KEY.cards, cards);
+
+export const loadMisses = () => readJson<Miss[]>(KEY.misses, []);
+export async function recordMiss(miss: Omit<Miss, 'at'>) {
+  const prev = await loadMisses();
+  const next = [{ ...miss, at: Date.now() }, ...prev].slice(0, MAX_MISSES);
+  await writeJson(KEY.misses, next);
+  return next;
+}
+export const clearMisses = () => writeJson(KEY.misses, []);
+
+// 成功指标 (方案 "成功指标（草案）"): the learner-phone-local history that
+// feeds packages/core/metrics.ts. Kept with the rest of the learner's own
+// data — exported and deletable the same way (see MyData.tsx).
+const MAX_SESSIONS = 200;
+const MAX_PRACTICE_OPENS = 400;
+
+export const loadSessionSummaries = () => readJson<SessionSummary[]>(KEY.sessions, []);
+export async function recordSessionSummary(summary: SessionSummary) {
+  const prev = await loadSessionSummaries();
+  await writeJson(KEY.sessions, [summary, ...prev].slice(0, MAX_SESSIONS));
+}
+
+export const loadPracticeOpens = () => readJson<number[]>(KEY.practiceOpens, []);
+export async function recordPracticeOpen(at: number) {
+  const prev = await loadPracticeOpens();
+  await writeJson(KEY.practiceOpens, [at, ...prev].slice(0, MAX_PRACTICE_OPENS));
+}
+
+// 隐私 (方案 "数据属于他本人，可以导出和删除"): everything below is the
+// learner's own copy of their own data — export hands it to them as a file
+// they hold (via the share sheet, same as Misses.tsx), delete removes it
+// from this phone outright. Neither one touches anything on a server,
+// because nothing here was ever sent to one.
+
+export async function exportAllLearnerData() {
+  const [lexicon, cards, sessions, practiceOpens] = await Promise.all([
+    loadLexicon(),
+    loadCards(),
+    loadSessionSummaries(),
+    loadPracticeOpens(),
+  ]);
+  return { exportedAt: Date.now(), lexicon, cards, sessionSummaries: sessions, practiceOpens };
+}
+
+export async function deleteAllLearnerData() {
+  await Promise.all([
+    writeJson(KEY.lexicon, {}),
+    writeJson(KEY.cards, []),
+    writeJson(KEY.sessions, []),
+    writeJson(KEY.practiceOpens, []),
+  ]);
+}
+
+// 未成年人与同意 (方案 "必须上云处理的部分...要让学习者和监护人明确知道并
+// 同意"): a one-time choice, asked before anything is ever sent off the
+// phone. null = not asked yet (every cloud call stays off until it's set);
+// false is a real, durable "no" — every cloud-touching net/ module checks
+// this before its first request, every session, not just at app launch.
+export const loadCloudConsent = () => readJson<boolean | null>(KEY.cloudConsent, null);
+export const saveCloudConsent = (granted: boolean) => writeJson(KEY.cloudConsent, granted);
+
+// 课堂主流程 (方案 "从老师说完到出图的延迟要实测"): the tutor's own phone
+// times each real mic-to-picture round trip (stop talking -> transcribed ->
+// picture sent), kept here so Misses.tsx can show the actual number instead
+// of assuming eval/run.ts's synthetic AI-only timing represents real use.
+const MAX_LATENCIES = 200;
+export const loadSttLatencies = () => readJson<number[]>(KEY.sttLatencies, []);
+export async function recordSttLatency(ms: number) {
+  const prev = await loadSttLatencies();
+  await writeJson(KEY.sttLatencies, [ms, ...prev].slice(0, MAX_LATENCIES));
+}
+
+// 第一次使用的无字示范动画 (方案 "第一次使用没有文字教程...一小段无字的示范
+// 动画"): shown once per phone, right after picking a role.
+export const loadSeenDemo = () => readJson<boolean>(KEY.seenDemo, false);
+export const saveSeenDemo = () => writeJson(KEY.seenDemo, true);
