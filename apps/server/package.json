@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@briladder/core": "*",
+    "@resvg/resvg-js": "^2.6.2",
     "ws": "^8.22.0"
   },
   "devDependencies": {

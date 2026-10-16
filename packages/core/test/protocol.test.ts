@@ -69,9 +69,41 @@ describe('reduceSession', () => {
 
   it('validates wire events', () => {
     expect(isSessionEvent({ type: 'clear', id: 'x' })).toBe(true);
+    expect(isSessionEvent({ type: 'snap', id: 'x' })).toBe(true);
+    expect(isSessionEvent({ type: 'confirm_ask', id: 'x' })).toBe(true);
+    expect(isSessionEvent({ type: 'confirm_pick', id: 'x' })).toBe(true);
     expect(isSessionEvent({ type: 'nope', id: 'x' })).toBe(false);
     expect(isSessionEvent({ type: 'clear' })).toBe(false);
     expect(isSessionEvent(null)).toBe(false);
+  });
+
+  it('老师现拍: a snap asset lands in snapAssets, keyed by its own id, for both phones', () => {
+    const snapAsset = {
+      id: 'snap-1',
+      kind: 'image' as const,
+      label: 'window',
+      words: ['window'],
+      concept: 'object' as const,
+      scenes: [],
+      targets: [{ label: 'window', box: { x: 0, y: 0, w: 1, h: 1 } }],
+      source: { origin: 'camera', license: 'n/a' },
+      styleVersion: 'snap-v1',
+      review: 'pending' as const,
+      uri: 'data:image/jpeg;base64,/9k=',
+    };
+    const s = fold([env('tutor', { type: 'snap', id: 'sn1', asset: snapAsset })]);
+    expect(s.snapAssets['snap-1']).toEqual(snapAsset);
+  });
+
+  it('指认确认: judges the pick against the frame\'s real asset, not the learner\'s say-so', () => {
+    const base = fold([env('tutor', { type: 'frame', id: 'f1', frame }), env('tutor', { type: 'confirm_ask', id: 'c1', utteranceId: 'u1', choices: ['cup-with-straw', 'hot-beverage', 'glass-of-milk'] })]);
+    expect(base.lastConfirmAsk).toMatchObject({ utteranceId: 'u1', choices: ['cup-with-straw', 'hot-beverage', 'glass-of-milk'] });
+
+    const right = reduceSession(base, env('learner', { type: 'confirm_pick', id: 'p1', utteranceId: 'u1', assetId: 'cup-with-straw' }));
+    expect(right.lastConfirmResult).toMatchObject({ utteranceId: 'u1', pickedAssetId: 'cup-with-straw', correct: true });
+
+    const wrong = reduceSession(base, env('learner', { type: 'confirm_pick', id: 'p2', utteranceId: 'u1', assetId: 'hot-beverage' }));
+    expect(wrong.lastConfirmResult).toMatchObject({ utteranceId: 'u1', pickedAssetId: 'hot-beverage', correct: false });
   });
 });
 
@@ -86,9 +118,23 @@ describe('learner side', () => {
       expect.objectContaining({ kind: 'session', lemma: 'cup', response: 'yes' }),
     ]);
     expect(signalsFor(base, env('learner', { type: 'tap', id: 't', utteranceId: 'u1', lemma: 'my', slow: false }))).toEqual([]);
-    expect(signalsFor(base, env('tutor', { type: 'response', id: 'r2', utteranceId: 'u1', value: 'yes' }))).toEqual([]);
+    // One phone holds both sides now, so a reaction counts no matter which
+    // role the envelope carries — filtering on `from` would mean nothing was
+    // ever learned (see signalsFor's own note).
+    expect(signalsFor(base, env('tutor', { type: 'response', id: 'r2', utteranceId: 'u1', value: 'yes' }))).toEqual([
+      expect.objectContaining({ kind: 'session', lemma: 'cup', response: 'yes' }),
+    ]);
     expect(signalsFor(base, env('learner', { type: 'stroke', id: 's', strokeId: 'x', points: [] }))).toEqual([
       expect.objectContaining({ lemma: 'cup', response: 'draw' }),
+    ]);
+  });
+
+  it('指认确认: a correct point counts as "yes", a wrong one as "no" — never trusting a self-reported ✓', () => {
+    expect(signalsFor(base, env('learner', { type: 'confirm_pick', id: 'cp1', utteranceId: 'u1', assetId: 'cup-with-straw' }))).toEqual([
+      expect.objectContaining({ kind: 'session', lemma: 'cup', response: 'yes' }),
+    ]);
+    expect(signalsFor(base, env('learner', { type: 'confirm_pick', id: 'cp2', utteranceId: 'u1', assetId: 'hot-beverage' }))).toEqual([
+      expect.objectContaining({ kind: 'session', lemma: 'cup', response: 'no' }),
     ]);
   });
 

@@ -45,6 +45,21 @@ export interface Asset {
   svg?: string;
   /** Bundled or remote file (real packs). */
   uri?: string;
+  /**
+   * Canadian Language Benchmarks level, 1-3 only (方案 "难度...对接加拿大语言
+   * 基准 CLB...先覆盖最低的1到3级，只作后台参考，不在界面上显示"). A rough,
+   * heuristic estimate (see clb.ts) for future curriculum sequencing — never
+   * rendered to a learner or tutor, and never used to gate anything today.
+   */
+  clb?: 1 | 2 | 3;
+  /**
+   * 三维索引的第二维 (方案 "三维索引": "任务（要办的事）：问路、求助、描述
+   * 症状、问价格、表达拒绝、道歉等") — what real-world errand this picture
+   * supports, alongside `scenes` (where) and `clb` (how hard). A rough,
+   * scene-driven heuristic estimate (see taskTags.ts), same backend-only
+   * status as `clb`.
+   */
+  tasks?: string[];
 }
 
 export interface ContentPack {
@@ -73,7 +88,10 @@ export interface ItemState {
   /** When the current streak started. */
   streakStartedAt?: number;
   lastSeenAt?: number;
+  /** When this word is next due for a review session (see review.ts, FSRS). */
   nextReviewAt?: number;
+  /** FSRS's own scheduling state; opaque here, read only by review.ts. */
+  review?: import('./review').ReviewCard;
   /** Where the item first came from. */
   origin: 'session' | 'ladder';
 }

@@ -1,13 +1,21 @@
-// What the learner's phone keeps from a session: lexicon signals and cards.
-// Runs only on the learner's phone; nothing here is sent anywhere.
+// What the phone keeps from a session: lexicon signals and cards. Nothing
+// here is sent anywhere.
 
 import type { Signal } from './lexicon';
 import type { Envelope, SessionState } from './protocol';
 import type { Card } from './types';
 
-/** Signals produced by one learner event, judged against the state before it. */
+/**
+ * Signals produced by one event, judged against the state before it.
+ *
+ * Only ever reacts to the four things the learner physically does — answering
+ * ✓ ✗ 没懂, tapping a word to hear it, pointing at a picture, drawing — so it
+ * no longer matters which `from` the envelope carries. That filter existed
+ * when the learner had a phone of their own; with both people sharing one
+ * phone every reaction on it is the learner's by definition, and filtering on
+ * `from` would mean nothing was ever learned at all.
+ */
 export function signalsFor(before: SessionState, env: Envelope): Signal[] {
-  if (env.from !== 'learner') return [];
   const e = env.event;
   let utteranceId: string | null;
   let response: Extract<Signal, { kind: 'session' }>['response'];
@@ -26,6 +34,15 @@ export function signalsFor(before: SessionState, env: Envelope): Signal[] {
       utteranceId = before.current;
       response = 'draw';
       break;
+    case 'confirm_pick': {
+      // 指认确认: judged against the frame's real asset, not self-reported —
+      // the whole point is to catch a "yes" that was really politeness or
+      // anxiety, not understanding.
+      utteranceId = e.utteranceId;
+      const picked = before.frames[e.utteranceId];
+      response = picked && picked.assetId === e.assetId ? 'yes' : 'no';
+      break;
+    }
     default:
       return [];
   }

@@ -8,3 +8,8 @@ dist/
 eval/results/
 e2e/screenshots/
 e2e/web/
+
+# Resume caches for the pack importers (regenerable, not source)
+content/wordlists/.ngsl-cache.json
+content/wordlists/.newcomer-cache.json
+content/wordlists/.newcomer-verify.json

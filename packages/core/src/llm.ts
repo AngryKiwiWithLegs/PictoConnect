@@ -56,3 +56,33 @@ export async function chatComplete(cfg: LlmConfig, messages: ChatMessage[], fetc
     clearTimeout(timer);
   }
 }
+
+/**
+ * AI 生成整句场景图: the OpenAI-compatible image-generation sibling of
+ * chatComplete — a different endpoint and body shape, same config/error
+ * conventions. Returns the raw parsed JSON for packages/core's
+ * parseSceneGenOutput to validate, same split as chatComplete/parseJudgeOutput.
+ */
+export async function generateImage(cfg: LlmConfig, prompt: string, fetchImpl: typeof fetch = fetch): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), cfg.timeoutMs ?? 30_000);
+  try {
+    const res = await fetchImpl(`${cfg.baseUrl.replace(/\/+$/, '')}/images/generations`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${cfg.apiKey}` },
+      body: JSON.stringify({ model: cfg.model, prompt, n: 1, size: '512x512' }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new LlmError(`LLM HTTP ${res.status}: ${body.slice(0, 200)}`, res.status);
+    }
+    return await res.json();
+  } catch (err) {
+    if (err instanceof LlmError) throw err;
+    if ((err as Error)?.name === 'AbortError') throw new LlmError(`LLM timed out after ${cfg.timeoutMs ?? 30_000} ms`);
+    throw new LlmError(`LLM request failed: ${(err as Error)?.message ?? String(err)}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}

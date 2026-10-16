@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyJudge, buildJudgeMessages, extractJson, framesDiffer, judgeRequestFor, parseJudgeOutput } from '../src/ai';
-import { chatComplete, LlmError } from '../src/llm';
+import { chatComplete, generateImage, LlmError } from '../src/llm';
 import { judgeByRules } from '../src/match';
 import { index } from './fixtures';
 
@@ -84,5 +84,30 @@ describe('chatComplete', () => {
     const slow = ((_u: string, init: RequestInit) =>
       new Promise((_r, reject) => init.signal!.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))))) as unknown as typeof fetch;
     await expect(chatComplete(cfg, [], slow)).rejects.toBeInstanceOf(LlmError);
+  });
+});
+
+describe('generateImage', () => {
+  const cfg = { baseUrl: 'https://example.test/v1/', apiKey: 'k', model: 'agnes-image-2.5-flash', timeoutMs: 50 };
+
+  it('posts to /images/generations with the prompt and returns the parsed reply', async () => {
+    let seen: { url: string; body: any; auth: string } | null = null;
+    const fake = (async (url: string, init: RequestInit) => {
+      seen = { url, body: JSON.parse(String(init.body)), auth: (init.headers as Record<string, string>).authorization! };
+      return new Response(JSON.stringify({ data: [{ url: 'https://cdn.test/a.png' }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const raw = await generateImage(cfg, 'a person eating an apple', fake);
+    expect(raw).toEqual({ data: [{ url: 'https://cdn.test/a.png' }] });
+    expect(seen!.url).toBe('https://example.test/v1/images/generations');
+    expect(seen!.auth).toBe('Bearer k');
+    expect(seen!.body).toMatchObject({ model: 'agnes-image-2.5-flash', prompt: 'a person eating an apple', n: 1, size: '512x512' });
+  });
+
+  it('reports HTTP errors and timeouts as LlmError', async () => {
+    const bad = (async () => new Response('quota', { status: 429 })) as unknown as typeof fetch;
+    await expect(generateImage(cfg, 'x', bad)).rejects.toMatchObject({ name: 'LlmError', status: 429 });
+    const slow = ((_u: string, init: RequestInit) =>
+      new Promise((_r, reject) => init.signal!.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))))) as unknown as typeof fetch;
+    await expect(generateImage(cfg, 'x', slow)).rejects.toBeInstanceOf(LlmError);
   });
 });

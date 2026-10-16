@@ -180,3 +180,166 @@ describe('/api/judge', () => {
     expect((await post(port, { room, request })).status).toBe(429);
   });
 });
+
+describe('/api/recognize-sketch', () => {
+  const llm = { baseUrl: 'https://llm.test/v1', apiKey: 'secret', model: 'free-model', timeoutMs: 1000 };
+  const strokes = [{ strokeId: 'a', from: 'tutor', points: [0, 0, 0.5, 0.5, 1, 1] }];
+
+  async function liveRoom(port: number) {
+    const tutor = await phone(port);
+    tutor.send({ t: 'create', v: PROTOCOL_VERSION });
+    return (await tutor.next('joined')).room;
+  }
+
+  const post = (port: number, body: unknown) =>
+    fetch(`http://127.0.0.1:${port}/api/recognize-sketch`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      headers: { 'content-type': 'application/json' },
+    });
+
+  it('only serves live sessions', async () => {
+    const { port } = await start({ llm });
+    expect((await post(port, { room: '1234', strokes })).status).toBe(403);
+  });
+
+  it('says so when the AI layer is off', async () => {
+    const { port } = await start();
+    const room = await liveRoom(port);
+    expect((await post(port, { room, strokes })).status).toBe(503);
+  });
+
+  it('rejects an empty or malformed stroke list', async () => {
+    const { port } = await start({ llm });
+    const room = await liveRoom(port);
+    expect((await post(port, { room, strokes: [] })).status).toBe(400);
+    expect((await post(port, { room, strokes: [{ strokeId: 'a', from: 'tutor', points: ['x'] }] })).status).toBe(400);
+  });
+
+  it('rasterizes the strokes and forwards the PNG to the provider, never the raw points', async () => {
+    let sawImage = '';
+    const fetchImpl = (async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(init.body as string) as { messages: { content: unknown }[] };
+      const parts = body.messages[1]!.content as { type: string; image_url?: { url: string } }[];
+      sawImage = parts.find((p) => p.type === 'image_url')!.image_url!.url;
+      return new Response(JSON.stringify({ choices: [{ message: { content: '{"candidates":["house"]}' } }] }));
+    }) as unknown as typeof fetch;
+    const { port } = await start({ llm, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, strokes });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ raw: '{"candidates":["house"]}' });
+    expect(sawImage.startsWith('data:image/png;base64,')).toBe(true);
+  });
+
+  it('reports provider failures', async () => {
+    const fetchImpl = (async () => new Response('quota exceeded', { status: 429 })) as unknown as typeof fetch;
+    const { port } = await start({ llm, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, strokes });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: 'llm_failed', status: 429 });
+  });
+});
+
+describe('/api/generate-scene', () => {
+  const imagegen = { baseUrl: 'https://llm.test/v1', apiKey: 'secret', model: 'agnes-image-2.5-flash', timeoutMs: 1000 };
+
+  async function liveRoom(port: number) {
+    const tutor = await phone(port);
+    tutor.send({ t: 'create', v: PROTOCOL_VERSION });
+    return (await tutor.next('joined')).room;
+  }
+
+  const post = (port: number, body: unknown) =>
+    fetch(`http://127.0.0.1:${port}/api/generate-scene`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      headers: { 'content-type': 'application/json' },
+    });
+
+  it('only serves live sessions', async () => {
+    const { port } = await start({ imagegen });
+    expect((await post(port, { room: '1234', sentence: 'I eat an apple.' })).status).toBe(403);
+  });
+
+  it('says so when scene generation is off', async () => {
+    const { port } = await start();
+    const room = await liveRoom(port);
+    expect((await post(port, { room, sentence: 'I eat an apple.' })).status).toBe(503);
+  });
+
+  it('rejects an empty or too-long sentence', async () => {
+    const { port } = await start({ imagegen });
+    const room = await liveRoom(port);
+    expect((await post(port, { room, sentence: '' })).status).toBe(400);
+    expect((await post(port, { room, sentence: 'x'.repeat(400) })).status).toBe(400);
+  });
+
+  it('sends the sentence (with the style suffix) to the image endpoint and returns the URL', async () => {
+    let seenUrl = '';
+    let seenPrompt = '';
+    const fetchImpl = (async (url: string, init: RequestInit) => {
+      seenUrl = url;
+      seenPrompt = (JSON.parse(init.body as string) as { prompt: string }).prompt;
+      return new Response(JSON.stringify({ data: [{ url: 'https://cdn.test/scene.png' }] }));
+    }) as unknown as typeof fetch;
+    const { port } = await start({ imagegen, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, sentence: 'I eat an apple.' });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ url: 'https://cdn.test/scene.png' });
+    expect(seenUrl).toBe('https://llm.test/v1/images/generations');
+    expect(seenPrompt).toContain('I eat an apple.');
+  });
+
+  it('reports provider failures', async () => {
+    const fetchImpl = (async () => new Response('quota exceeded', { status: 429 })) as unknown as typeof fetch;
+    const { port } = await start({ imagegen, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, sentence: 'I eat an apple.' });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: 'llm_failed', status: 429 });
+  });
+
+  it('rate-limits scene generations per room, far stricter than judge calls', async () => {
+    const fetchImpl = (async () => new Response(JSON.stringify({ data: [{ url: 'https://cdn.test/scene.png' }] }))) as unknown as typeof fetch;
+    const { port } = await start({ imagegen, fetchImpl, sceneGenPerMinute: 1 });
+    const room = await liveRoom(port);
+    expect((await post(port, { room, sentence: 'I eat an apple.' })).status).toBe(200);
+    expect((await post(port, { room, sentence: 'I eat an apple.' })).status).toBe(429);
+  });
+
+  it('rewrites the sentence through the chat model first, and draws the rewrite — not the raw idiom (方案 verified live: feeding an idiom straight to the image model drew it literally)', async () => {
+    const llm = { baseUrl: 'https://llm.test/v1', apiKey: 'secret', model: 'agnes-3.0-flash', timeoutMs: 1000 };
+    let seenImagePrompt = '';
+    const fetchImpl = (async (url: string, init: RequestInit) => {
+      if (url.endsWith('/chat/completions')) {
+        return new Response(JSON.stringify({ choices: [{ message: { content: 'A person hurries while checking a wristwatch.' } }] }));
+      }
+      seenImagePrompt = (JSON.parse(init.body as string) as { prompt: string }).prompt;
+      return new Response(JSON.stringify({ data: [{ url: 'https://cdn.test/scene.png' }] }));
+    }) as unknown as typeof fetch;
+    const { port } = await start({ imagegen, llm, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, sentence: "Sorry, I'm running late." });
+    expect(res.status).toBe(200);
+    expect(seenImagePrompt).toContain('A person hurries while checking a wristwatch.');
+    expect(seenImagePrompt).not.toContain('running late');
+  });
+
+  it('falls back to the raw sentence if the rewrite step fails, instead of failing the whole request', async () => {
+    const llm = { baseUrl: 'https://llm.test/v1', apiKey: 'secret', model: 'agnes-3.0-flash', timeoutMs: 1000 };
+    let seenImagePrompt = '';
+    const fetchImpl = (async (url: string, init: RequestInit) => {
+      if (url.endsWith('/chat/completions')) return new Response('quota exceeded', { status: 429 });
+      seenImagePrompt = (JSON.parse(init.body as string) as { prompt: string }).prompt;
+      return new Response(JSON.stringify({ data: [{ url: 'https://cdn.test/scene.png' }] }));
+    }) as unknown as typeof fetch;
+    const { port } = await start({ imagegen, llm, fetchImpl });
+    const room = await liveRoom(port);
+    const res = await post(port, { room, sentence: 'I eat an apple.' });
+    expect(res.status).toBe(200);
+    expect(seenImagePrompt).toContain('I eat an apple.');
+  });
+});

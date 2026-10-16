@@ -7,6 +7,7 @@
 //   mastered -> learning: a wrong answer during review.
 // Session signals never make a word mastered: guessing ✓/✗ is a coin flip.
 
+import { scheduleReview } from './review';
 import type { ItemState, Lexicon, MasteryState } from './types';
 
 export interface MasteryRules {
@@ -60,9 +61,15 @@ export function applySignal(lexicon: Lexicon, signal: Signal, rules: MasteryRule
     }
     case 'ladder': {
       item.seen += 1;
+      const wasMastered = prev.state === 'mastered';
       if (!signal.correct) {
         resetStreak(item);
         if (item.state === 'mastered') item.state = 'learning';
+        // A missed review: FSRS "Again" pulls the next due date back in.
+        if (wasMastered) {
+          item.review = scheduleReview(prev.review, false, signal.at);
+          item.nextReviewAt = item.review.due;
+        }
         break;
       }
       item.correct += 1;
@@ -79,6 +86,12 @@ export function applySignal(lexicon: Lexicon, signal: Signal, rules: MasteryRule
         span >= rules.minSpanMs
       ) {
         item.state = 'mastered';
+      }
+      // Starts the review clock the moment a word becomes mastered, and
+      // pushes it further out each time a review answer is correct.
+      if (wasMastered || item.state === 'mastered') {
+        item.review = scheduleReview(prev.review, true, signal.at);
+        item.nextReviewAt = item.review.due;
       }
       break;
     }

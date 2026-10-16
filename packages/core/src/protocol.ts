@@ -5,7 +5,7 @@
 // care how events travel (cloud relay today, same Wi-Fi or Bluetooth later).
 
 import type { Frame } from './match';
-import type { MasteryState } from './types';
+import type { Asset, MasteryState } from './types';
 
 export const PROTOCOL_VERSION = 1;
 
@@ -30,7 +30,22 @@ export type SessionEvent =
   | { type: 'clear'; id: string }
   /** Learner says something with the "我要说" board. */
   | { type: 'say'; id: string; assetId: string | null; text: string }
-  | { type: 'pause'; id: string; paused: boolean };
+  /**
+   * 老师现拍 (方案): a one-off picture that isn't in any content pack, so
+   * both phones need the Asset itself, not just an id — never persisted
+   * past this session, never entering the shared content pack.
+   */
+  | { type: 'snap'; id: string; asset: Asset }
+  | { type: 'pause'; id: string; paused: boolean }
+  /**
+   * 指认确认 (方案 "风险...紧张或礼貌时一直答yes，误判为掌握" 的应对 "重要信息
+   * 再用指认确认"): the tutor shows 3 candidate pictures instead of ✓ ✗ for
+   * something worth double-checking. Correctness is judged against the
+   * frame's own asset — never the learner's self-report — exactly because a
+   * polite or anxious ✓ can lie in a way pointing at the right picture can't.
+   */
+  | { type: 'confirm_ask'; id: string; utteranceId: string; choices: string[] }
+  | { type: 'confirm_pick'; id: string; utteranceId: string; assetId: string };
 
 /** An event as delivered by the relay. */
 export interface Envelope {
@@ -85,8 +100,14 @@ export interface SessionState {
   strokes: Stroke[];
   lastTap: TapMark | null;
   lastSay: { seq: number; assetId: string | null; text: string } | null;
+  /** Assets from "snap", keyed by id — not in any content pack, looked up here first. */
+  snapAssets: Record<string, Asset>;
   paused: boolean;
   learnerStates: Record<string, MasteryState> | null;
+  /** 指认确认: the most recent set of candidates shown, if any. */
+  lastConfirmAsk: { seq: number; utteranceId: string; choices: string[] } | null;
+  /** The learner's pick for that ask, judged against the frame's real asset. */
+  lastConfirmResult: { seq: number; utteranceId: string; pickedAssetId: string; correct: boolean } | null;
 }
 
 export function emptySession(): SessionState {
@@ -102,8 +123,11 @@ export function emptySession(): SessionState {
     strokes: [],
     lastTap: null,
     lastSay: null,
+    snapAssets: {},
     paused: false,
     learnerStates: null,
+    lastConfirmAsk: null,
+    lastConfirmResult: null,
   };
 }
 
@@ -164,9 +188,21 @@ export function reduceSession(state: SessionState, env: Envelope): SessionState 
     case 'say':
       s.lastSay = { seq: env.seq, assetId: event.assetId, text: event.text };
       break;
+    case 'snap':
+      s.snapAssets = { ...s.snapAssets, [event.asset.id]: event.asset };
+      break;
     case 'pause':
       s.paused = event.paused;
       break;
+    case 'confirm_ask':
+      s.lastConfirmAsk = { seq: env.seq, utteranceId: event.utteranceId, choices: event.choices };
+      break;
+    case 'confirm_pick': {
+      const frame = s.frames[event.utteranceId];
+      const correct = !!frame && frame.assetId === event.assetId;
+      s.lastConfirmResult = { seq: env.seq, utteranceId: event.utteranceId, pickedAssetId: event.assetId, correct };
+      break;
+    }
   }
   return s;
 }
@@ -199,5 +235,6 @@ export function isSessionEvent(value: unknown): value is SessionEvent {
 }
 
 const EVENT_TYPES = new Set<string>([
-  'lexicon', 'utterance', 'frame', 'swap', 'tap', 'response', 'ask', 'stroke', 'undo', 'clear', 'say', 'pause',
+  'lexicon', 'utterance', 'frame', 'swap', 'tap', 'response', 'ask', 'stroke', 'undo', 'clear', 'say', 'snap', 'pause',
+  'confirm_ask', 'confirm_pick',
 ]);

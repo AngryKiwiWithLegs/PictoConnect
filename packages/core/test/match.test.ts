@@ -25,6 +25,19 @@ describe('judgeByRules', () => {
     expect(f.candidates).toContain('fork-and-knife-with-plate');
   });
 
+  it('picks a secondary concept\'s picture as a corner hint, not just the primary object (方案 "I like apples" 不该只看到苹果)', () => {
+    const f = judge('I eat an apple.');
+    expect(f.secondaryAssetId).toBe('fork-and-knife-with-plate');
+    const g = judge('I like apples.');
+    expect(g.assetId).toBe('red-apple');
+    expect(g.secondaryAssetId).toBe('red-heart');
+  });
+
+  it('has no secondary hint when the sentence is only about one kind of thing', () => {
+    const f = judge('This is my cup.');
+    expect(f.secondaryAssetId).toBeNull();
+  });
+
   it('allows two when asked, never more', () => {
     const f = judgeByRules({ utteranceId: 'u', sentence: 'The dog and the cat and the bus.', lexicon: {}, index, maxHighlights: 2 });
     expect(f.highlight).toHaveLength(2);
@@ -89,6 +102,25 @@ describe('swap keeps word and picture together', () => {
   it('keeps the highlight when the new picture shows the same word', () => {
     const f = judge('I eat an apple.');
     expect(withAsset(f, 'red-apple', index, {}).highlight).toEqual(['apple']);
+  });
+});
+
+describe('"X of Y" teaches Y, not the container', () => {
+  it('用户反馈: "a cup of coffee" is about the coffee', () => {
+    const f = judge('Can I have a cup of coffee?');
+    expect(f.highlight).toEqual(['coffee']);
+    expect(f.assetId).toBe('hot-beverage');
+  });
+
+  it('keeps the container reachable when the thing it holds has no picture', () => {
+    // "zzz" is in no pack, so there is nothing better to fall back to and the
+    // cup must still carry the sentence rather than leaving it blank.
+    const f = judge('Can I have a cup of zzz?');
+    expect(f.assetId).toBe('cup-with-straw');
+  });
+
+  it('leaves an ordinary noun alone — only the one before "of" is demoted', () => {
+    expect(judge('This is my cup.').highlight).toEqual(['cup']);
   });
 });
 

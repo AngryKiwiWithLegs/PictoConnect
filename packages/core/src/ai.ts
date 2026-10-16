@@ -90,9 +90,13 @@ const EXAMPLES: Example[] = [
   },
 ];
 
+/** A content part for a multi-modal message (OpenAI-compatible image input). */
+export type ContentPart = { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } };
+
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
-  content: string;
+  /** A plain string for text-only turns; an array of parts to attach a photo (方案 "老师现拍"). */
+  content: string | ContentPart[];
 }
 
 export function buildJudgeMessages(req: JudgeRequest): ChatMessage[] {

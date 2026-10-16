@@ -53,6 +53,15 @@ export interface Frame {
   confidence: number;
   fallback: Fallback;
   source: 'rules' | 'ai' | 'tutor';
+  /**
+   * A second concept the sentence is also about, shown as a small corner
+   * hint on top of the main picture (方案 rule 3 keeps concrete nouns
+   * primary; this is the closest a static picture library gets to "I like
+   * apples" showing more than just the apple, without pretending a single
+   * icon can compose a real scene — see packages/core/src/match.ts's
+   * judgeByRules for how it's picked). Null when nothing else applies.
+   */
+  secondaryAssetId?: string | null;
 }
 
 type UnitKind = 'content' | 'function' | 'question' | 'punct';
@@ -65,6 +74,11 @@ export interface Unit {
   imageable: boolean;
   state: MasteryState;
   concept: Concept | null;
+  /**
+   * The container in "a bottle of medicine" — a real noun, but not what the
+   * sentence is about. Ranked below the thing it measures (see `measureOf`).
+   */
+  measure?: boolean;
 }
 
 const CONCEPT_RANK: Record<Concept, number> = {
@@ -101,7 +115,32 @@ export function analyze(sentence: string, index: PackIndex, lexicon: Lexicon) {
       units.push(contentUnit([i], lemma, index, lexicon));
     }
   }
+  markMeasures(units);
   return { tokens, units };
+}
+
+/**
+ * "X of Y": the sentence is about Y, not X.
+ *
+ * 用户反馈: "a bottle of medicine" was teaching the word *bottle* — and
+ * picking a bottle-with-popping-cork for it, so asking for medicine showed a
+ * bottle of champagne. Same for a glass of milk (wine glass) and a piece of
+ * bread (puzzle piece). Both words are concrete nouns, so the concept ranking
+ * tied and sentence order won, which puts the container first every time.
+ *
+ * English is reliable here: in "N1 of N2" the second noun carries the
+ * message — a cup of coffee is about coffee, the top of the hill is about the
+ * hill, a picture of my family is about the family. So N1 is demoted rather
+ * than removed: if N2 turns out to have no picture, the container is still
+ * there to fall back on.
+ */
+function markMeasures(units: Unit[]): void {
+  for (let i = 0; i + 2 < units.length; i++) {
+    const [first, of, second] = [units[i]!, units[i + 1]!, units[i + 2]!];
+    if (first.kind !== 'content' || second.kind !== 'content') continue;
+    if (of.lemma !== 'of') continue;
+    first.measure = true;
+  }
 }
 
 function contentUnit(tokens: number[], lemma: string, index: PackIndex, lexicon: Lexicon): Unit {
@@ -116,7 +155,9 @@ function contentUnit(tokens: number[], lemma: string, index: PackIndex, lexicon:
   };
 }
 
-const rank = (u: Unit) => (u.concept ? CONCEPT_RANK[u.concept] : 0);
+// A measured container drops below every other picturable word, but stays in
+// the list so it can still be used when the thing it measures has no picture.
+const rank = (u: Unit) => (u.concept ? CONCEPT_RANK[u.concept] : 0) - (u.measure ? 3 : 0);
 
 /** Concrete things first, then sentence order (sort is stable). */
 function byPreference(units: Unit[]): Unit[] {
@@ -126,7 +167,13 @@ function byPreference(units: Unit[]): Unit[] {
 export function bestAsset(lemma: string, index: PackIndex): Asset | null {
   const assets = index.byWord.get(lemma);
   if (!assets?.length) return null;
-  return assets.find((a) => a.label === lemma) ?? assets[0]!;
+  // A picture a person has checked outranks a machine-matched one (方案
+  // 入库流水线's 审核 step), even when the machine-matched one's label
+  // happens to be an exact hit. The unchecked picture stays in the list, so
+  // "换一张" can still reach it.
+  const approved = assets.filter((a) => a.review === 'approved');
+  const pool = approved.length ? approved : assets;
+  return pool.find((a) => a.label === lemma) ?? pool[0]!;
 }
 
 export function circleFor(asset: Asset, lemmas: string[]): CircleTarget | null {
@@ -160,6 +207,15 @@ export function judgeByRules(input: JudgeInput): Frame {
   const asset = focus ? bestAsset(focus.lemma, index) : null;
   const highlight = highlightUnits.map((u) => u.lemma);
 
+  // 用户反馈 ("I like apples" should show more than just the apple): the
+  // primary picture still wins on rule 3's concrete-first ranking, but when
+  // the sentence is ALSO about a different kind of thing (an action or a
+  // feeling), surface that too as a small corner badge rather than only
+  // ever showing the bare object.
+  const secondaryUnit = picturable.find((u) => u !== focus && u.concept !== focus?.concept);
+  const secondaryAsset = secondaryUnit ? bestAsset(secondaryUnit.lemma, index) : null;
+  const secondaryAssetId = secondaryAsset && secondaryAsset.id !== asset?.id ? secondaryAsset.id : null;
+
   const candidates: string[] = [];
   for (const u of focus ? [focus, ...picturable.filter((p) => p !== focus)] : []) {
     for (const a of index.byWord.get(u.lemma) ?? []) {
@@ -179,6 +235,7 @@ export function judgeByRules(input: JudgeInput): Frame {
     confidence: !asset ? 0 : highlight.length && asset.label === focus?.lemma ? 0.7 : 0.5,
     fallback: asset ? 'none' : 'no_match',
     source: 'rules',
+    secondaryAssetId,
   };
 }
 
@@ -221,6 +278,8 @@ export function withAsset(frame: Frame, assetId: string, index: PackIndex, lexic
     candidates: frame.candidates.includes(assetId) ? frame.candidates : [assetId, ...frame.candidates],
     fallback: 'none',
     source: 'tutor',
+    // Swapping into what was the secondary badge would show it twice.
+    secondaryAssetId: frame.secondaryAssetId === assetId ? null : frame.secondaryAssetId,
   };
 }
 

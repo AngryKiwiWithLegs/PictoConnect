@@ -12,6 +12,7 @@ import {
   buildIndex,
   buildJudgeMessages,
   chatComplete,
+  evaluateGate1,
   judgeByRules,
   judgeRequestFor,
   lexiconFromSnapshot,
@@ -118,10 +119,23 @@ console.log(`
   wrong picture shown   ${pct(rows.filter((r) => r.wrongPicture).length, n)}   (worst error: teaches a wrong meaning)
   coverage              ${pct(pictured, shouldPicture)}   (sentences that should get a picture and got one)`);
 const times = rows.map((r) => r.ms).filter((x): x is number => x !== undefined).sort((a, b) => a - b);
+let p50: number | null = null;
 if (times.length) {
-  const q = (p: number) => times[Math.min(times.length - 1, Math.floor(p * times.length))];
-  console.log(`  AI latency            p50 ${q(0.5)} ms, p90 ${q(0.9)} ms, max ${times.at(-1)} ms; failures ${rows.filter((r) => r.aiError).length}`);
+  const q = (p: number) => times[Math.min(times.length - 1, Math.floor(p * times.length))]!;
+  p50 = q(0.5);
+  console.log(`  AI latency            p50 ${p50} ms, p90 ${q(0.9)} ms, max ${times.at(-1)} ms; failures ${rows.filter((r) => r.aiError).length}`);
 }
+
+// 关口 1，桥可用 (roadmap.md "两个关口"): this script can only check the
+// coverage/accuracy/latency legs itself; the 4th leg ("没懂" trending down
+// across real sessions) needs a real learner's own phone history, so it
+// always reports unmet here — see MyData.tsx on-phone for that one.
+const gate1 = evaluateGate1(
+  { coverage: shouldPicture ? pictured / shouldPicture : 1, wrongPictureRate: n ? rows.filter((r) => r.wrongPicture).length / n : 0, aiLatencyP50Ms: p50 },
+  null,
+);
+console.log(`\n  Gate 1 (桥可用): ${gate1.met ? 'MET' : 'not met'}`);
+for (const check of gate1.checks) console.log(`    ${check.met ? '✓' : '✗'} ${check.label} — ${check.detail}`);
 
 const outDir = new URL('eval/results/', root);
 mkdirSync(outDir, { recursive: true });
