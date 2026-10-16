@@ -1,68 +1,678 @@
 {
-  "about": "Test set for the bridge: simple sentences a tutor is likely to say, labeled by hand. highlight = acceptable words to highlight (pick one; empty = highlight nothing). images = acceptable picture ids (empty = no picture is the right answer). lexicon = learner word states for that case. Labels are a first draft; correct them from real sessions.",
-  "cases": [
-    { "id": "greet-1", "sentence": "Hello!", "highlight": ["hello"], "images": ["waving-hand"] },
-    { "id": "greet-2", "sentence": "My name is Peter.", "highlight": [], "images": [] },
-    { "id": "greet-3", "sentence": "Nice to meet you.", "highlight": ["meet"], "images": ["handshake"] },
-    { "id": "food-1", "sentence": "This is my cup.", "highlight": ["cup"], "images": ["cup-with-straw"] },
-    { "id": "food-2", "sentence": "Do you want water?", "highlight": ["water"], "images": ["potable-water"] },
-    { "id": "food-3", "sentence": "Do you want water or milk?", "lexicon": { "water": "mastered" }, "highlight": ["milk"], "images": ["glass-of-milk"] },
-    { "id": "food-4", "sentence": "I like apples.", "highlight": ["apple"], "images": ["red-apple"] },
-    { "id": "food-5", "sentence": "Let's eat lunch.", "highlight": ["eat", "lunch"], "images": ["fork-and-knife-with-plate"] },
-    { "id": "food-6", "sentence": "Is this bread?", "highlight": ["bread"], "images": ["bread"] },
-    { "id": "food-7", "sentence": "Rice and fish.", "highlight": ["rice", "fish"], "images": ["cooked-rice", "fish"] },
-    { "id": "food-8", "sentence": "Drink some water.", "lexicon": { "water": "learning" }, "highlight": ["drink"], "images": ["cup-with-straw", "potable-water"] },
-    { "id": "food-9", "sentence": "This is my cup.", "lexicon": { "cup": "mastered" }, "highlight": [], "images": ["cup-with-straw"] },
-    { "id": "home-1", "sentence": "Wash your hands.", "highlight": ["wash", "hand"], "images": ["soap", "hand-with-fingers-splayed"] },
-    { "id": "home-2", "sentence": "Where is the toilet?", "highlight": ["toilet"], "images": ["toilet"] },
-    { "id": "home-3", "sentence": "Go to bed.", "highlight": ["bed"], "images": ["bed", "person-in-bed"] },
-    { "id": "home-4", "sentence": "Turn off the TV.", "highlight": ["tv"], "images": ["television"] },
-    { "id": "home-5", "sentence": "Call me.", "highlight": ["call"], "images": ["telephone-receiver"] },
-    { "id": "home-6", "sentence": "Open the door.", "highlight": ["door"], "images": ["door"] },
-    { "id": "home-7", "sentence": "Here is your key.", "highlight": ["key"], "images": ["key"] },
-    { "id": "school-1", "sentence": "This is your teacher.", "highlight": ["teacher"], "images": ["teacher"] },
-    { "id": "school-2", "sentence": "Open your book.", "highlight": ["book"], "images": ["books", "open-book"] },
-    { "id": "school-3", "sentence": "Take a pencil.", "highlight": ["pencil"], "images": ["pencil"] },
-    { "id": "school-4", "sentence": "Write your name.", "highlight": ["write"], "images": ["writing-hand"] },
-    { "id": "school-5", "sentence": "Put the phone in your backpack.", "highlight": ["phone", "backpack"], "images": ["mobile-phone", "backpack"] },
-    { "id": "school-6", "sentence": "Look at the clock.", "highlight": ["clock"], "images": ["alarm-clock"] },
-    { "id": "school-7", "sentence": "Are you a student?", "highlight": ["student"], "images": ["student"] },
-    { "id": "clinic-1", "sentence": "Do you have a fever?", "highlight": ["fever"], "images": ["face-with-thermometer"] },
-    { "id": "clinic-2", "sentence": "Take this medicine.", "highlight": ["medicine"], "images": ["pill"] },
-    { "id": "clinic-3", "sentence": "Where does it hurt?", "highlight": ["hurt"], "images": ["face-with-head-bandage"] },
-    { "id": "clinic-4", "sentence": "Show me your tooth.", "highlight": ["tooth"], "images": ["tooth"] },
-    { "id": "clinic-5", "sentence": "The doctor is coming.", "highlight": ["doctor"], "images": ["health-worker"] },
-    { "id": "clinic-6", "sentence": "You need a shot.", "highlight": ["shot"], "images": ["syringe"] },
-    { "id": "clinic-7", "sentence": "Open your mouth.", "highlight": ["mouth"], "images": ["mouth"] },
-    { "id": "clinic-8", "sentence": "Your appointment is on Monday.", "highlight": ["appointment"], "images": ["spiral-calendar"] },
-    { "id": "clinic-9", "sentence": "Do you feel sick?", "highlight": ["sick"], "images": ["face-with-thermometer"] },
-    { "id": "clinic-10", "sentence": "Call an ambulance!", "highlight": ["ambulance"], "images": ["ambulance"] },
-    { "id": "clinic-11", "sentence": "Is your leg okay?", "highlight": ["leg"], "images": ["leg"] },
-    { "id": "transport-1", "sentence": "We take the bus.", "highlight": ["bus"], "images": ["bus"] },
-    { "id": "transport-2", "sentence": "Where is the bus stop?", "highlight": ["bus stop"], "images": ["bus-stop"] },
-    { "id": "transport-3", "sentence": "Walk with me.", "highlight": ["walk"], "images": ["person-walking"] },
-    { "id": "transport-4", "sentence": "This is my car.", "highlight": ["car"], "images": ["automobile"] },
-    { "id": "transport-5", "sentence": "Do you have a ticket?", "highlight": ["ticket"], "images": ["ticket"] },
-    { "id": "transport-6", "sentence": "Stop!", "highlight": ["stop"], "images": ["stop-sign"] },
-    { "id": "transport-7", "sentence": "Ride your bike.", "highlight": ["bike"], "images": ["bicycle"] },
-    { "id": "shop-1", "sentence": "How much money?", "highlight": ["money"], "images": ["money-bag", "dollar-banknote"] },
-    { "id": "shop-2", "sentence": "You can pay by card.", "highlight": ["card", "pay"], "images": ["credit-card"] },
-    { "id": "shop-3", "sentence": "Put it in the bag.", "highlight": ["bag"], "images": ["shopping-bags"] },
-    { "id": "shop-4", "sentence": "We buy bread at the store.", "highlight": ["bread", "store"], "images": ["bread", "convenience-store"] },
-    { "id": "clothes-1", "sentence": "Put on your coat.", "highlight": ["coat"], "images": ["coat"] },
-    { "id": "clothes-2", "sentence": "It is cold, wear gloves.", "highlight": ["glove"], "images": ["gloves"] },
-    { "id": "clothes-3", "sentence": "Take an umbrella, it's raining.", "highlight": ["umbrella", "rain"], "images": ["umbrella", "cloud-with-rain"] },
-    { "id": "clothes-4", "sentence": "Your shoes are nice.", "highlight": ["shoe"], "images": ["running-shoe"] },
-    { "id": "feel-1", "sentence": "Are you tired?", "highlight": ["tired"], "images": ["tired-face"] },
-    { "id": "feel-2", "sentence": "Are you happy?", "highlight": ["happy"], "images": ["grinning-face"] },
-    { "id": "feel-3", "sentence": "Don't be scared.", "highlight": ["scared"], "images": ["worried-face"] },
-    { "id": "people-1", "sentence": "This is my family.", "highlight": ["family"], "images": ["people-hugging"] },
-    { "id": "people-2", "sentence": "She is a baby.", "highlight": ["baby"], "images": ["baby"] },
-    { "id": "q-1", "sentence": "What is this?", "highlight": [], "images": [] },
-    { "id": "q-2", "sentence": "Who is he?", "highlight": [], "images": [] },
-    { "id": "trap-1", "sentence": "Sorry, I'm running late.", "highlight": [], "images": [], "note": "idiom: not about running" },
-    { "id": "trap-2", "sentence": "Can you give me a hand?", "highlight": [], "images": [], "note": "idiom: asking for help" },
-    { "id": "trap-3", "sentence": "It's raining cats and dogs.", "highlight": ["rain"], "images": ["cloud-with-rain"], "note": "idiom: heavy rain, never cats or dogs" },
-    { "id": "trap-4", "sentence": "Take your time.", "highlight": [], "images": [], "note": "idiom: no hurry, not a clock" }
-  ]
+ "about": "Test set for the bridge: simple sentences a tutor is likely to say, labeled by hand. highlight = acceptable words to highlight (pick one; empty = highlight nothing). images = acceptable picture ids (empty = no picture is the right answer). lexicon = learner word states for that case. Labels are a first draft; correct them from real sessions.",
+ "cases": [
+  {
+   "id": "greet-1",
+   "sentence": "Hello!",
+   "highlight": [
+    "hello"
+   ],
+   "images": [
+    "waving-hand"
+   ]
+  },
+  {
+   "id": "greet-2",
+   "sentence": "My name is Peter.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "greet-3",
+   "sentence": "Nice to meet you.",
+   "highlight": [
+    "meet"
+   ],
+   "images": [
+    "handshake"
+   ]
+  },
+  {
+   "id": "food-1",
+   "sentence": "This is my cup.",
+   "highlight": [
+    "cup"
+   ],
+   "images": [
+    "cup-with-straw"
+   ]
+  },
+  {
+   "id": "food-2",
+   "sentence": "Do you want water?",
+   "highlight": [
+    "water"
+   ],
+   "images": [
+    "potable-water"
+   ]
+  },
+  {
+   "id": "food-3",
+   "sentence": "Do you want water or milk?",
+   "lexicon": {
+    "water": "mastered"
+   },
+   "highlight": [
+    "milk"
+   ],
+   "images": [
+    "glass-of-milk"
+   ]
+  },
+  {
+   "id": "food-4",
+   "sentence": "I like apples.",
+   "highlight": [
+    "apple"
+   ],
+   "images": [
+    "red-apple"
+   ]
+  },
+  {
+   "id": "food-5",
+   "sentence": "Let's eat lunch.",
+   "highlight": [
+    "eat",
+    "lunch"
+   ],
+   "images": [
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "id": "food-6",
+   "sentence": "Is this bread?",
+   "highlight": [
+    "bread"
+   ],
+   "images": [
+    "bread"
+   ]
+  },
+  {
+   "id": "food-7",
+   "sentence": "Rice and fish.",
+   "highlight": [
+    "rice",
+    "fish"
+   ],
+   "images": [
+    "cooked-rice",
+    "fish"
+   ]
+  },
+  {
+   "id": "food-8",
+   "sentence": "Drink some water.",
+   "lexicon": {
+    "water": "learning"
+   },
+   "highlight": [
+    "drink"
+   ],
+   "images": [
+    "cup-with-straw",
+    "potable-water"
+   ]
+  },
+  {
+   "id": "food-9",
+   "sentence": "This is my cup.",
+   "lexicon": {
+    "cup": "mastered"
+   },
+   "highlight": [],
+   "images": [
+    "cup-with-straw"
+   ]
+  },
+  {
+   "id": "home-1",
+   "sentence": "Wash your hands.",
+   "highlight": [
+    "wash",
+    "hand"
+   ],
+   "images": [
+    "soap",
+    "hand-with-fingers-splayed"
+   ]
+  },
+  {
+   "id": "home-2",
+   "sentence": "Where is the toilet?",
+   "highlight": [
+    "toilet"
+   ],
+   "images": [
+    "toilet"
+   ]
+  },
+  {
+   "id": "home-3",
+   "sentence": "Go to bed.",
+   "highlight": [
+    "bed"
+   ],
+   "images": [
+    "bed",
+    "person-in-bed"
+   ]
+  },
+  {
+   "id": "home-4",
+   "sentence": "Turn off the TV.",
+   "highlight": [
+    "tv"
+   ],
+   "images": [
+    "television"
+   ]
+  },
+  {
+   "id": "home-5",
+   "sentence": "Call me.",
+   "highlight": [
+    "call"
+   ],
+   "images": [
+    "telephone-receiver"
+   ]
+  },
+  {
+   "id": "home-6",
+   "sentence": "Open the door.",
+   "highlight": [
+    "door"
+   ],
+   "images": [
+    "door"
+   ]
+  },
+  {
+   "id": "home-7",
+   "sentence": "Here is your key.",
+   "highlight": [
+    "key"
+   ],
+   "images": [
+    "key"
+   ]
+  },
+  {
+   "id": "school-1",
+   "sentence": "This is your teacher.",
+   "highlight": [
+    "teacher"
+   ],
+   "images": [
+    "teacher"
+   ]
+  },
+  {
+   "id": "school-2",
+   "sentence": "Open your book.",
+   "highlight": [
+    "book"
+   ],
+   "images": [
+    "books",
+    "open-book"
+   ]
+  },
+  {
+   "id": "school-3",
+   "sentence": "Take a pencil.",
+   "highlight": [
+    "pencil"
+   ],
+   "images": [
+    "pencil"
+   ]
+  },
+  {
+   "id": "school-4",
+   "sentence": "Write your name.",
+   "highlight": [
+    "write"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "school-5",
+   "sentence": "Put the phone in your backpack.",
+   "highlight": [
+    "phone",
+    "backpack"
+   ],
+   "images": [
+    "mobile-phone",
+    "backpack"
+   ]
+  },
+  {
+   "id": "school-6",
+   "sentence": "Look at the clock.",
+   "highlight": [
+    "clock"
+   ],
+   "images": [
+    "alarm-clock"
+   ]
+  },
+  {
+   "id": "school-7",
+   "sentence": "Are you a student?",
+   "highlight": [
+    "student"
+   ],
+   "images": [
+    "student"
+   ]
+  },
+  {
+   "id": "clinic-1",
+   "sentence": "Do you have a fever?",
+   "highlight": [
+    "fever"
+   ],
+   "images": [
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "id": "clinic-2",
+   "sentence": "Take this medicine.",
+   "highlight": [
+    "medicine"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "clinic-3",
+   "sentence": "Where does it hurt?",
+   "highlight": [
+    "hurt"
+   ],
+   "images": [
+    "face-with-head-bandage"
+   ]
+  },
+  {
+   "id": "clinic-4",
+   "sentence": "Show me your tooth.",
+   "highlight": [
+    "tooth"
+   ],
+   "images": [
+    "tooth"
+   ]
+  },
+  {
+   "id": "clinic-5",
+   "sentence": "The doctor is coming.",
+   "highlight": [
+    "doctor"
+   ],
+   "images": [
+    "health-worker"
+   ]
+  },
+  {
+   "id": "clinic-6",
+   "sentence": "You need a shot.",
+   "highlight": [
+    "shot"
+   ],
+   "images": [
+    "syringe"
+   ]
+  },
+  {
+   "id": "clinic-7",
+   "sentence": "Open your mouth.",
+   "highlight": [
+    "mouth"
+   ],
+   "images": [
+    "mouth"
+   ]
+  },
+  {
+   "id": "clinic-8",
+   "sentence": "Your appointment is on Monday.",
+   "highlight": [
+    "appointment"
+   ],
+   "images": [
+    "spiral-calendar"
+   ]
+  },
+  {
+   "id": "clinic-9",
+   "sentence": "Do you feel sick?",
+   "highlight": [
+    "sick"
+   ],
+   "images": [
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "id": "clinic-10",
+   "sentence": "Call an ambulance!",
+   "highlight": [
+    "ambulance"
+   ],
+   "images": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "clinic-11",
+   "sentence": "Is your leg okay?",
+   "highlight": [
+    "leg"
+   ],
+   "images": [
+    "leg"
+   ]
+  },
+  {
+   "id": "transport-1",
+   "sentence": "We take the bus.",
+   "highlight": [
+    "bus"
+   ],
+   "images": [
+    "bus"
+   ]
+  },
+  {
+   "id": "transport-2",
+   "sentence": "Where is the bus stop?",
+   "highlight": [
+    "bus stop"
+   ],
+   "images": [
+    "bus-stop"
+   ]
+  },
+  {
+   "id": "transport-3",
+   "sentence": "Walk with me.",
+   "highlight": [
+    "walk"
+   ],
+   "images": [
+    "person-walking"
+   ]
+  },
+  {
+   "id": "transport-4",
+   "sentence": "This is my car.",
+   "highlight": [
+    "car"
+   ],
+   "images": [
+    "automobile"
+   ]
+  },
+  {
+   "id": "transport-5",
+   "sentence": "Do you have a ticket?",
+   "highlight": [
+    "ticket"
+   ],
+   "images": [
+    "ticket"
+   ]
+  },
+  {
+   "id": "transport-6",
+   "sentence": "Stop!",
+   "highlight": [
+    "stop"
+   ],
+   "images": [
+    "stop-sign"
+   ]
+  },
+  {
+   "id": "transport-7",
+   "sentence": "Ride your bike.",
+   "highlight": [
+    "bike"
+   ],
+   "images": [
+    "bicycle"
+   ]
+  },
+  {
+   "id": "shop-1",
+   "sentence": "How much money?",
+   "highlight": [
+    "money"
+   ],
+   "images": [
+    "money-bag",
+    "dollar-banknote"
+   ]
+  },
+  {
+   "id": "shop-2",
+   "sentence": "You can pay by card.",
+   "highlight": [
+    "card",
+    "pay"
+   ],
+   "images": [
+    "credit-card"
+   ]
+  },
+  {
+   "id": "shop-3",
+   "sentence": "Put it in the bag.",
+   "highlight": [
+    "bag"
+   ],
+   "images": [
+    "shopping-bags"
+   ]
+  },
+  {
+   "id": "shop-4",
+   "sentence": "We buy bread at the store.",
+   "highlight": [
+    "bread",
+    "store"
+   ],
+   "images": [
+    "bread",
+    "convenience-store"
+   ]
+  },
+  {
+   "id": "clothes-1",
+   "sentence": "Put on your coat.",
+   "highlight": [
+    "coat"
+   ],
+   "images": [
+    "coat"
+   ]
+  },
+  {
+   "id": "clothes-2",
+   "sentence": "It is cold, wear gloves.",
+   "highlight": [
+    "glove"
+   ],
+   "images": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "clothes-3",
+   "sentence": "Take an umbrella, it's raining.",
+   "highlight": [
+    "umbrella",
+    "rain"
+   ],
+   "images": [
+    "umbrella",
+    "cloud-with-rain"
+   ]
+  },
+  {
+   "id": "clothes-4",
+   "sentence": "Your shoes are nice.",
+   "highlight": [
+    "shoe"
+   ],
+   "images": [
+    "running-shoe"
+   ]
+  },
+  {
+   "id": "feel-1",
+   "sentence": "Are you tired?",
+   "highlight": [
+    "tired"
+   ],
+   "images": [
+    "tired-face"
+   ]
+  },
+  {
+   "id": "feel-2",
+   "sentence": "Are you happy?",
+   "highlight": [
+    "happy"
+   ],
+   "images": [
+    "grinning-face"
+   ]
+  },
+  {
+   "id": "feel-3",
+   "sentence": "Don't be scared.",
+   "highlight": [
+    "scared"
+   ],
+   "images": [
+    "worried-face"
+   ]
+  },
+  {
+   "id": "people-1",
+   "sentence": "This is my family.",
+   "highlight": [
+    "family"
+   ],
+   "images": [
+    "people-hugging"
+   ]
+  },
+  {
+   "id": "people-2",
+   "sentence": "She is a baby.",
+   "highlight": [
+    "baby"
+   ],
+   "images": [
+    "baby"
+   ]
+  },
+  {
+   "id": "q-1",
+   "sentence": "What is this?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "q-2",
+   "sentence": "Who is he?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "trap-1",
+   "sentence": "Sorry, I'm running late.",
+   "highlight": [],
+   "images": [],
+   "note": "idiom: not about running"
+  },
+  {
+   "id": "trap-2",
+   "sentence": "Can you give me a hand?",
+   "highlight": [],
+   "images": [],
+   "note": "idiom: asking for help"
+  },
+  {
+   "id": "trap-3",
+   "sentence": "It's raining cats and dogs.",
+   "highlight": [
+    "rain"
+   ],
+   "images": [
+    "cloud-with-rain"
+   ],
+   "note": "idiom: heavy rain, never cats or dogs"
+  },
+  {
+   "id": "trap-4",
+   "sentence": "Take your time.",
+   "highlight": [],
+   "images": [],
+   "note": "idiom: no hurry, not a clock"
+  },
+  {
+   "id": "measure-1",
+   "sentence": "Would you like a bottle of medicine?",
+   "highlight": [
+    "medicine"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "measure-2",
+   "sentence": "Can I have a cup of coffee?",
+   "highlight": [
+    "coffee"
+   ],
+   "images": [
+    "hot-beverage"
+   ]
+  },
+  {
+   "id": "measure-3",
+   "sentence": "I want a glass of milk.",
+   "highlight": [
+    "milk"
+   ],
+   "images": [
+    "glass-of-milk"
+   ]
+  },
+  {
+   "id": "measure-4",
+   "sentence": "He ate a piece of bread.",
+   "highlight": [
+    "bread"
+   ],
+   "images": [
+    "bread"
+   ]
+  }
+ ]
 }

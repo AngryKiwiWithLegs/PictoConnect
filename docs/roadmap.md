@@ -8,19 +8,29 @@ Principle: communication first. Each step makes the Bridge more reliable before 
 - [x] Data structures: assets, item states, cards, content packs; the sync event protocol (the "interfaces" of stage 0 in the doc)
 - [x] Fast-layer picture matching + key-word rules; AI slow layer (OpenAI-compatible, Agnes by default), output validation, fall back to the fast layer on failure
 - [x] Mastery state machine (class can only push to learning; mastered only counts self-study questions with ≥3 options)
-- [x] 两部手机配对（二维码 / 4 位数字）、同步、断线重连；单机无网模式
-- [x] 课堂画面：图 + 圈 + 英文（由少到多）、✓ 没懂 ✗、？、共同画板、换一张、暂停、新词数提示
-- [x] 学习者手机：词库和卡片本地保存；求助卡
-- [x] 测试集 63 句 + 评测脚本；单元测试；两部手机的端到端测试
+- [x] ~~Pairing two phones (QR code / 4-digit number)~~ → **changed to one phone** (see "Single-device" below); the event protocol, reconnecting and offline mode are all kept
+- [x] Class screen: whole sentence in purple (each word tappable) + picture + circle, ✓ Didn't get it ✗, ?, shared drawing board, swap picture, pause, new-word count cue
+- [x] Word bank and cards saved locally; help card
+- [x] Test set of 63 sentences + eval script; unit tests; end-to-end tests of the relay protocol
+
+### Single-device ✅ (2026-10-14)
+
+Two people share one phone, like a "translator with pictures", with no more pairing. Changes:
+
+- [x] Removed role selection, joining a room and the QR code; `TutorSession` + `LearnerSession` merged into one `Session`
+- [x] `signalsFor` no longer filters by `from` — on one phone every reaction is the learner's, so filtering as before would mean never learning anything
+- [x] Drawing-board color changed from "which phone" to a switchable pen at the top; the color still shows who drew it
+- [x] The app still opens a relay room with only itself in it: the server's AI endpoints only serve "rooms with someone in them"; this is how authorization works, not pairing
+- [ ] Two people taking turns on the same screen: test whether the pace feels smooth (handing the phone over, who presses ✓ first)
 
 ## M1 Really using it with my classmate (suggested 2–4 weeks)
 
 Goal: use it with my classmate two or three times a week, with the Bridge holding up in real situations.
 
-- [ ] 两部真手机上跑通（Expo Go），记下第一次用时卡在哪里
+- [ ] Get it running on a real phone (Expo Go), and note where it gets stuck the first time
 - [ ] Get an Agnes key, run `npm run eval -- --ai`, and note the four metrics and latency; confirm the model name and data policy (see ai-providers.md)
 - [ ] Pin down the 2–3 scenes my classmate needs most and fill in pictures by scene (pick from Fluent Emoji first, and record gaps)
-- [ ] **换图和缺图记录**：每次 no_match 和"换一张"在老师手机本地记一条（只记英语句子和图 id），可以导出成清单，作为补图的待办，以后可以直接变成 GitHub issue
+- [ ] **Swap and missing-picture log**: log each no_match and "Swap picture" locally (only the English sentence and picture id), exportable as a list, as a to-do for filling pictures; later it could turn straight into GitHub issues
 - [ ] Add sentences actually said in class (with personal information removed) to `eval/sentences.json`, so the eval reflects reality
 - [ ] Deploy the relay to a free host (so it works off the same Wi-Fi), with the app pointing to it via `EXPO_PUBLIC_SERVER_URL`
 - [ ] Import the tutor's own picture library: write `scripts/import-pack.ts` (reads a folder + a label sheet → content pack), verifying the license picture by picture
@@ -33,15 +43,16 @@ After each use, note three things: where it got stuck, how many times a picture 
 - [ ] Card practice: opening "Me" goes straight to a task; word-picture matching with 2 → 3 → 4 choices, with "I don't know"
 - [ ] Spaced review: schedule reviews with an open-source FSRS implementation (like ts-fsrs) instead of inventing one
 - [ ] Pick distractors by scene and category (dog with cat, not car)
+- [x] **Preset base (core word-and-picture pack)**: import NGSL (2,818 common everyday words covering about 92% of everyday English, CC BY-SA 4.0), with the AI layer matching each word to a picture in the library; words with no match aren't forced and go into the missing-picture list `content/wordlists/ngsl-gaps.json`. `npm run pack:ngsl` reruns it
 - [ ] When the answer is wrong, show the correct picture, circle, word and sound together, without saying "wrong"
-- [ ] **"我要说"图板**：30–50 个最常用的需求（疼、厕所、水、帮助、再说一遍、慢一点、数字、时间）。课内点一下推到老师手机并读出英语，课外直接读给对方听。协议里的 `say` 事件已预留
-- [ ] 局域网直连：同一 Wi-Fi 下不经云端（协议不用改，只加一种传输）
+- [ ] **"I want to say" board**: 30–50 of the most common needs (pain, toilet, water, help, say it again, slower, numbers, time). Tap once to read it aloud in English for the person in front of you. The `say` event in the protocol is already reserved
+- [ ] Fully offline: without a network the AI layer is skipped automatically (already works); then see whether dictation should also move on-device
 - [ ] Dedicated speech recognition: evaluate expo-speech-recognition (needs a development build, not Expo Go) or on-device Whisper; until then use the system keyboard's dictation
 
 ## After M3 (following the plan's stages 2–4)
 
 - [ ] Question-word symbol cards, nouns with a question mark, short statements; questions from the dependency graph
-- [ ] 老师现拍照片 + AI 当场标注（只在本次课堂和这位学习者手机里用）
+- [ ] Live photos + AI labeling on the spot (used only on this phone, in this class)
 - [ ] AI sketch recognition: offer 3–4 candidate pictures, and the learner taps ✓
 - [ ] Short verb animations (batch pre-generated, reviewed and cached during lesson prep)
 - [ ] Consistent style: brand layer required; style transfer optional, and core symbols are never transferred

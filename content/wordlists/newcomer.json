@@ -1,0 +1,23 @@
+{
+  "name": "Everyday newcomer vocabulary (Canada, CLB 1-3)",
+  "version": "1.0.0",
+  "source": "Curated for Briladder, grouped by the situations a newcomer meets in their first months. Not an official government list — the domains follow the settlement topics used in LINC/CLB 1-3 teaching (health, housing, transit, work, school, shopping, documents, weather, feelings).",
+  "license": "CC0 (the list itself is a plain set of common English words)",
+  "note": "Written to cover what a frequency list cannot. NGSL ranks words by how often they appear in general text, so concrete, high-need things a person must point at - pharmacy, landlord, mittens, basketball - fall outside it while abstract words like 'consider' rank high. These are the words worth a picture precisely because someone has to ask for them before they can say them.",
+  "groups": {
+    "health": ["pharmacy", "prescription", "medicine", "pill", "bandage", "clinic", "hospital", "doctor", "nurse", "dentist", "ambulance", "emergency", "pain", "hurt", "fever", "cough", "sick", "allergy", "blood", "injection", "wheelchair", "crutches", "thermometer", "appointment"],
+    "body": ["head", "stomach", "tooth", "throat", "back", "chest", "arm", "leg", "hand", "foot", "eye", "ear", "nose", "skin", "bone"],
+    "feelings": ["hungry", "thirsty", "tired", "scared", "worried", "confused", "lost", "happy", "sad", "angry", "lonely", "safe", "hot", "cold"],
+    "family": ["mother", "father", "sister", "brother", "wife", "husband", "daughter", "son", "grandmother", "grandfather", "baby", "child", "parent", "family"],
+    "housing": ["landlord", "lease", "rent", "deposit", "apartment", "basement", "heat", "electricity", "repair", "key", "elevator", "laundry", "garbage", "recycling", "stairs", "neighbour", "address"],
+    "transit": ["subway", "bus", "station", "ticket", "transfer", "schedule", "platform", "fare", "taxi", "bicycle", "sidewalk", "crosswalk", "traffic", "map", "directions"],
+    "work": ["interview", "resume", "boss", "shift", "paycheque", "overtime", "safety", "break", "uniform", "application", "salary", "manager", "coworker", "training", "tools"],
+    "school": ["homework", "teacher", "principal", "classroom", "recess", "backpack", "locker", "notebook", "pencil", "library", "test", "grade", "student", "lesson"],
+    "shopping": ["groceries", "receipt", "cash", "change", "discount", "price", "size", "refund", "cart", "bag", "cashier", "sale"],
+    "documents": ["passport", "visa", "permit", "form", "signature", "identification", "photo", "password", "bank", "account", "insurance"],
+    "weather": ["snow", "ice", "freezing", "boots", "mittens", "shovel", "umbrella", "coat", "scarf", "wind", "rain", "storm"],
+    "leisure": ["basketball", "soccer", "hockey", "swimming", "skating", "park", "movie", "music", "walking", "running", "gym", "television"],
+    "food": ["rice", "bread", "milk", "egg", "chicken", "beef", "fish", "vegetable", "fruit", "water", "coffee", "tea", "sugar", "salt", "oil", "soup"],
+    "clothes": ["shirt", "pants", "shoes", "socks", "jacket", "hat", "gloves", "dress", "belt", "glasses"]
+  }
+}

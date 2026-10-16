@@ -6,6 +6,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { estimateClb } from '../packages/core/src/clb';
+import { estimateTasks } from '../packages/core/src/taskTags';
 import type { Asset, Concept, ContentPack } from '../packages/core/src/types';
 
 const require = createRequire(import.meta.url);
@@ -75,7 +77,7 @@ const ROWS: Row[] = [
   ['child', 'child', ['child', 'kid'], 'person', ['people']],
   ['people-hugging', 'people', ['family', 'hug'], 'person', ['people']],
   ['waving-hand', 'hand', ['hello', 'hi', 'bye', 'goodbye', 'wave'], 'action', ['people']],
-  ['handshake', 'hands', ['meet', 'friend'], 'action', ['people']],
+  ['handshake', 'hands', ['meet', 'friend', 'greet'], 'action', ['people']],
   ['thumbs-up', 'hand', ['good', 'ok', 'great'], 'feeling', ['people']],
   ['thumbs-down', 'hand', ['bad'], 'feeling', ['people']],
   // clinic and body
@@ -141,6 +143,23 @@ const ROWS: Row[] = [
   // animals
   ['dog', 'dog', ['dog'], 'object', ['animals']],
   ['cat', 'cat', ['cat'], 'object', ['animals']],
+  // actions (the plan: "words that can be shown in a picture come first: ...demonstrable actions before abstract words" — more
+  // concrete verbs depicted as someone actually doing them, not just a
+  // related object; same already-licensed Fluent Emoji source, no new
+  // import pipeline needed)
+  ['person-swimming', 'person', ['swim'], 'action', ['sports']],
+  ['man-dancing', 'person', ['dance'], 'action', ['people']],
+  ['man-biking', 'person', ['cycle', 'ride'], 'action', ['sports', 'transport']],
+  ['man-climbing', 'person', ['climb'], 'action', ['sports']],
+  ['woman-cook', 'cook', ['cook'], 'action', ['food', 'home']],
+  ['clapping-hands', 'hands', ['clap'], 'action', ['people']],
+  ['person-in-lotus-position', 'person', ['sit'], 'action', ['home']],
+  ['man-standing', 'person', ['stand'], 'action', ['home']],
+  ['building-construction', 'building', ['build'], 'action', ['work']],
+  ['paintbrush', 'paintbrush', ['draw', 'paint'], 'action', ['school']],
+  // feelings (abstract — the plan: "abstract words... are shown with a scene plus an expression plus a sentence, without forcing an animation")
+  ['thinking-face', 'face', ['think'], 'feeling', ['feelings']],
+  ['rolling-on-the-floor-laughing', 'face', ['laugh'], 'feeling', ['feelings']],
 ];
 
 const FULL: { x: number; y: number; w: number; h: number } = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
@@ -170,6 +189,8 @@ const assets: Asset[] = ROWS.map(([icon, label, words, concept, scenes, actions]
     styleVersion: 'dev-fluent-flat',
     review: 'approved',
     svg: svgFor(icon),
+    clb: estimateClb({ label, concept, scenes }),
+    tasks: estimateTasks(scenes),
   };
 });
 
