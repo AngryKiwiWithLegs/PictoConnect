@@ -5,9 +5,9 @@
 The relay only speaks the OpenAI-compatible `/chat/completions` API, and there are only three settings:
 
 ```bash
-BRILADDER_AI_BASE_URL=https://apihub.agnes-ai.com/v1
-BRILADDER_AI_MODEL=agnes-3.0-flash
-BRILADDER_AI_API_KEY=...
+PICTOCONNECT_AI_BASE_URL=https://apihub.agnes-ai.com/v1
+PICTOCONNECT_AI_MODEL=agnes-3.0-flash
+PICTOCONNECT_AI_API_KEY=...
 ```
 
 Most platforms offer this API, so switching models = changing these three lines, not the code. Without a key the AI layer turns off and the bridge uses local rules only, which still works.
@@ -30,7 +30,7 @@ Each call is small: system prompt + 3 examples + one sentence, about 1–2 thous
 | OpenRouter (pick models with `:free`) | `https://openrouter.ai/api/v1` |
 | Self-hosted open-source models (vLLM, Ollama, etc.) | your address + `/v1` |
 
-如果某家不支持 `response_format`，保持 `BRILADDER_AI_JSON_MODE=false`（默认）即可，提示词本身要求只输出 JSON，解析也能容忍代码块和多余文字。
+If a provider doesn't support `response_format`, keep `PICTOCONNECT_AI_JSON_MODE=false` (the default); the prompt itself asks for JSON only, and parsing tolerates code blocks and extra text.
 
 ## How to choose: compare with a test set, not by feel
 

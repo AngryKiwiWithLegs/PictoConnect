@@ -1,4 +1,4 @@
-// Data model shared by every part of Briladder.
+// Data model shared by every part of PictoConnect.
 // Assets are always referenced by id, so swapping an image, a style or a model
 // never touches a learner's lexicon (see "Shared word bank, learner model and data structures").
 

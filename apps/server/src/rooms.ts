@@ -2,7 +2,7 @@
 // forgotten a few minutes after both phones leave: nothing is written to disk.
 
 import { randomBytes, randomInt } from 'node:crypto';
-import type { Envelope, Role, SessionEvent } from '@briladder/core';
+import type { Envelope, Role, SessionEvent } from '@pictoconnect/core';
 
 export interface Peer {
   peerId: string;

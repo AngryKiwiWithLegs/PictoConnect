@@ -20,7 +20,7 @@ function questionAsset(word: string, svgBody: string): Asset {
     concept: 'other',
     scenes: [],
     targets: [{ label: word, box: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 } }],
-    source: { origin: 'Briladder (hand-drawn placeholder)', license: 'project-owned' },
+    source: { origin: 'PictoConnect (hand-drawn placeholder)', license: 'project-owned' },
     styleVersion: 'question-symbol-v1',
     review: 'approved',
     svg: ICON(svgBody),

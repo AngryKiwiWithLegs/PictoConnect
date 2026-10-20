@@ -121,9 +121,9 @@ await shot(learner, '10-learner-cards');
 const cardWords = (await learner.locator('body').innerText()).split(/\s+/).filter(Boolean);
 assert(!cardWords.includes('run'), `no card for the idiom picture the AI withdrew (cards: ${cardWords.join(' ')})`);
 assert(cardWords.includes('milk') && !cardWords.includes('water'), 'swapped card shows milk with the milk picture');
-const stored = await learner.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('briladder.lexicon') || '{}')));
+const stored = await learner.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('@pictoconnect.lexicon') || '{}')));
 assert(stored.includes('cup'), `learner lexicon on the learner phone: ${stored.join(', ')}`);
-const tutorStored = await tutor.evaluate(() => localStorage.getItem('briladder.lexicon'));
+const tutorStored = await tutor.evaluate(() => localStorage.getItem('@pictoconnect.lexicon'));
 assert(!tutorStored || tutorStored === '{}', 'tutor phone stored no learner lexicon');
 
 // 9. help card

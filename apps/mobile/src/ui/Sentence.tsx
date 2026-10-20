@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Frame, TokenView } from '@briladder/core';
+import type { Frame, TokenView } from '@pictoconnect/core';
 import { speak } from '../feedback';
 import { color as c, radius } from '../theme';
 import { Icon } from './Icon';

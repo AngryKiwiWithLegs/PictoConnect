@@ -10,7 +10,7 @@
 //   npm run pack:restyle -- --pack dev-core --style-guide "flat, hand-drawn, pastel"   (propose)
 //   npm run pack:restyle -- --pack dev-core --apply                                     (apply reviewed decisions)
 //
-// Without BRILADDER_IMAGEGEN_API_KEY + BRILADDER_IMAGEGEN_MODEL set (in
+// Without PICTOCONNECT_IMAGEGEN_API_KEY + PICTOCONNECT_IMAGEGEN_MODEL set (in
 // apps/server/.env, same convention as the AI/STT keys), --propose is a
 // documented no-op: this feature has no image-generation provider connected
 // yet, and the script says so plainly instead of pretending otherwise.
@@ -47,10 +47,10 @@ interface ImageGenConfig {
   model: string;
 }
 function loadImageGenConfig(): ImageGenConfig | null {
-  const apiKey = process.env.BRILADDER_IMAGEGEN_API_KEY?.trim() ?? '';
-  const model = process.env.BRILADDER_IMAGEGEN_MODEL?.trim() ?? '';
+  const apiKey = process.env.PICTOCONNECT_IMAGEGEN_API_KEY?.trim() ?? '';
+  const model = process.env.PICTOCONNECT_IMAGEGEN_MODEL?.trim() ?? '';
   if (!apiKey || !model) return null;
-  return { baseUrl: process.env.BRILADDER_IMAGEGEN_BASE_URL || 'https://apihub.agnes-ai.com/v1', apiKey, model };
+  return { baseUrl: process.env.PICTOCONNECT_IMAGEGEN_BASE_URL || 'https://apihub.agnes-ai.com/v1', apiKey, model };
 }
 
 /** The one call this whole pipeline is built around. Not implemented against any live provider yet — see the header comment. */
@@ -61,7 +61,7 @@ async function restyleOneImage(_cfg: ImageGenConfig, _asset: Asset, _styleGuide:
 async function propose() {
   const cfg = loadImageGenConfig();
   if (!cfg) {
-    console.log('Image generation is not configured (set BRILADDER_IMAGEGEN_API_KEY and BRILADDER_IMAGEGEN_MODEL in apps/server/.env). Nothing to do — style transfer stays off, originals untouched.');
+    console.log('Image generation is not configured (set PICTOCONNECT_IMAGEGEN_API_KEY and PICTOCONNECT_IMAGEGEN_MODEL in apps/server/.env). Nothing to do — style transfer stays off, originals untouched.');
     return;
   }
   const styleGuide = arg('style-guide');

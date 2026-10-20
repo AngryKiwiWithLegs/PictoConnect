@@ -36,14 +36,14 @@ const DRY = process.argv.includes('--dry');
 const BATCH = 40;
 const CONCEPTS: Concept[] = ['object', 'place', 'person', 'body', 'action', 'feeling', 'other'];
 
-const apiKey = process.env.BRILADDER_AI_API_KEY?.trim() ?? '';
+const apiKey = process.env.PICTOCONNECT_AI_API_KEY?.trim() ?? '';
 if (!apiKey) {
-  console.error('BRILADDER_AI_API_KEY is required (apps/server/.env) — the matching is done by the chat model.');
+  console.error('PICTOCONNECT_AI_API_KEY is required (apps/server/.env) — the matching is done by the chat model.');
   process.exit(1);
 }
 const llm: LlmConfig = {
-  baseUrl: process.env.BRILADDER_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
-  model: process.env.BRILADDER_AI_MODEL || 'agnes-3.0-flash',
+  baseUrl: process.env.PICTOCONNECT_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
+  model: process.env.PICTOCONNECT_AI_MODEL || 'agnes-3.0-flash',
   apiKey,
   timeoutMs: 60_000,
 };

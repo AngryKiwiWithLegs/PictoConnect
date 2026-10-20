@@ -1,5 +1,5 @@
 {
-  "name": "briladder",
+  "name": "@pictoconnect",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -11,8 +11,8 @@
   "scripts": {
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "server": "npm run dev -w @briladder/server",
-    "mobile": "npm run start -w @briladder/mobile",
+    "server": "npm run dev -w @pictoconnect/server",
+    "mobile": "npm run start -w @pictoconnect/mobile",
     "dev:public": "node scripts/dev-public.mjs",
     "eval": "tsx eval/run.ts",
     "pack:dev": "tsx scripts/build-dev-pack.ts",

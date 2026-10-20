@@ -10,7 +10,7 @@ npm i -D --no-save playwright && npx playwright install chromium
 cd apps/mobile && npx expo export --platform web --output-dir ../../e2e/web && cd ../..
 # 2. Start three services (three terminals, or in the background)
 node e2e/mock-llm.mjs                                   # fake model :9911
-BRILADDER_AI_API_KEY=test BRILADDER_AI_BASE_URL=http://127.0.0.1:9911/v1 BRILADDER_AI_MODEL=mock npm run server   # 中转 :8787
+PICTOCONNECT_AI_API_KEY=test PICTOCONNECT_AI_BASE_URL=http://127.0.0.1:9911/v1 PICTOCONNECT_AI_MODEL=mock npm run server   # relay :8787
 npx serve e2e/web -l 8081                               # web version :8081 (or python3 -m http.server 8081 -d e2e/web)
 # 3. Run
 node e2e/bridge.e2e.mjs        # screenshots in e2e/screenshots/

@@ -1,4 +1,4 @@
-import { parseSnapOutput, type SnapResult } from '@briladder/core';
+import { parseSnapOutput, type SnapResult } from '@pictoconnect/core';
 import { hasCloudConsent } from '../consent';
 import { serverUrl } from '../config';
 

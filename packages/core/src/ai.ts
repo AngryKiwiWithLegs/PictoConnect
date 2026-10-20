@@ -32,7 +32,7 @@ export interface JudgeResult {
   fallback: 'none' | 'no_match' | 'ask_teacher';
 }
 
-export const JUDGE_SYSTEM_PROMPT = `You are the key-word judge inside Briladder, a picture bridge between an English-speaking tutor and a learner.
+export const JUDGE_SYSTEM_PROMPT = `You are the key-word judge inside PictoConnect, a picture bridge between an English-speaking tutor and a learner.
 The learner shares no language with the tutor, and no AI model understands the learner's language, so the picture you choose is the only bridge.
 The tutor just said one English sentence. Decide which candidate picture to show, which word to highlight, and which object on the picture to circle.
 

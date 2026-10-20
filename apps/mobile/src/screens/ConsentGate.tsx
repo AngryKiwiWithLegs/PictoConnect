@@ -8,7 +8,7 @@ import { Icon, type IconName } from '../ui/Icon';
  * Minors and consent (the plan: "anything that must be processed in the cloud... the learner and guardian must clearly know and
  * agree" + "informed consent: guardians may also not understand English or be unable to read, so consent relies on spoken
  * explanation plus pictures, with help from a community interpreter or native-language volunteer"): shown once, before anything
- * can reach the internet. Briladder cannot provide the interpreter the plan
+ * can reach the internet. PictoConnect cannot provide the interpreter the plan
  * calls for, but it can do the two things that are actually its job — a
  * picture next to every point, and a speaker on every point so whoever is
  * explaining this (a tutor, an interpreter, a literate family member) can

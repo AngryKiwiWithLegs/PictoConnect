@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FlatList, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { latencyPercentile } from '@briladder/core';
+import { latencyPercentile } from '@pictoconnect/core';
 import { assetById } from '../content';
 import { clearMisses, loadMisses, loadSttLatencies, type Miss } from '../storage';
 import { color as c, radius } from '../theme';
@@ -36,7 +36,7 @@ export function Misses({ onBack }: { onBack: () => void }) {
         ? `[no picture] "${m.sentence}" — ${when}`
         : `[swapped to ${assetById(m.assetId)?.label ?? m.assetId}] "${m.sentence}" — ${when}`;
     });
-    void Share.share({ message: `Briladder — pictures to add or fix (${misses.length})\n\n${lines.join('\n')}` });
+    void Share.share({ message: `PictoConnect — pictures to add or fix (${misses.length})\n\n${lines.join('\n')}` });
   };
 
   const clear = () => {

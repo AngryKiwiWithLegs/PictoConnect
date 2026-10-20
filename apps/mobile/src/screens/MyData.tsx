@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { evaluateGate2, lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@briladder/core';
+import { evaluateGate2, lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@pictoconnect/core';
 import { deleteAllLearnerData, exportAllLearnerData, loadPracticeOpens, loadSessionSummaries } from '../storage';
 import { color as c, radius } from '../theme';
 import { Icon, type IconName } from '../ui/Icon';

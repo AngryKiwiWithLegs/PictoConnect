@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
-import type { Role, Stroke } from '@briladder/core';
+import type { Role, Stroke } from '@pictoconnect/core';
 import { color as c, radius } from '../theme';
 import { IconButton } from './IconButton';
 

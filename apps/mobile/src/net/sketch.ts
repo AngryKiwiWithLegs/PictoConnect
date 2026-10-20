@@ -1,4 +1,4 @@
-import { parseSketchOutput, type Stroke } from '@briladder/core';
+import { parseSketchOutput, type Stroke } from '@pictoconnect/core';
 import { hasCloudConsent } from '../consent';
 import { serverUrl } from '../config';
 

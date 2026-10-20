@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Briladder",
-    "slug": "briladder",
+    "name": "PictoConnect",
+    "slug": "@pictoconnect",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

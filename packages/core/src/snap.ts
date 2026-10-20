@@ -20,7 +20,7 @@ export interface SnapResult {
   circle: Box | null;
 }
 
-export const SNAP_SYSTEM_PROMPT = `You are labeling a photo a tutor just took in Briladder, a picture bridge for a learner who shares no language with the tutor.
+export const SNAP_SYSTEM_PROMPT = `You are labeling a photo a tutor just took in PictoConnect, a picture bridge for a learner who shares no language with the tutor.
 Look at the photo and name the single most useful thing in it for a language lesson — a concrete object, place, person, body part, action or feeling.
 Output JSON only, no explanation, with exactly these keys:
   label: the canonical English word, lowercase, singular (e.g. "cup", not "cups" or "a cup").

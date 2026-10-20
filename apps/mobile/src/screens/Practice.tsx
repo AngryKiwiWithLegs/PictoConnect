@@ -13,7 +13,7 @@ import {
   type Asset,
   type Card,
   type Lexicon,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { index } from '../content';
 import { buzz, playResponse, speak } from '../feedback';
 import { recordPracticeOpen } from '../storage';

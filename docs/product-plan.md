@@ -1,10 +1,10 @@
-# Briladder 完整方案
+# PictoConnect Full Plan
 
 Oct 9, 2026 · @BigPeter
 
 ## Product positioning
 
-Briladder 是给不懂英语的少数语族人士和他们的面对面老师用的手机应用：先让两个没有任何共同语言、谁也听不懂谁的人沟通上，再让学习者一小步一小步靠自己学会英语。
+PictoConnect is a phone app for minority-language speakers who don't know English and their face-to-face tutors: first it lets two people with no shared language, who can't understand each other at all, communicate; then it lets the learner learn English on his own, one small step at a time.
 
 The name combines Bridge and Ladder, and the two strands feed each other:
 
@@ -96,7 +96,7 @@ The AI only outputs a structured result: which picture to pick, which words to h
 **First draft of the prompt**
 
 ```
-你是 Briladder 课堂里的重点词判断器。老师刚说了一句英语，学习者是不懂英语的少数语族人士，可能是青少年，也可能是成年人。
+You are the key-word judge in a PictoConnect classroom. The tutor just said an English sentence; the learner is a minority-language speaker who doesn't know English, and may be a teenager or an adult.
 Task: decide which picture to show on screen, which word to highlight and which object on the picture to circle.
 
 Input: sentence, learner_lexicon, recent_turns, candidates

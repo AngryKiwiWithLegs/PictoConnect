@@ -8,7 +8,7 @@ import {
   type ServerMessage,
   type SessionEvent,
   type SessionState,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { socketUrl } from '../config';
 
 export type Target = { mode: 'create' } | { mode: 'join'; room: string } | { mode: 'local' };

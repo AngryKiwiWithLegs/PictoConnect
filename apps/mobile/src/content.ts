@@ -1,4 +1,4 @@
-import { buildIndex, type Asset, type ContentPack } from '@briladder/core';
+import { buildIndex, type Asset, type ContentPack } from '@pictoconnect/core';
 import devCore from '../../../content/packs/dev-core/pack.json';
 import ngslCore from '../../../content/packs/ngsl-core/pack.json';
 import newcomerCore from '../../../content/packs/newcomer-core/pack.json';

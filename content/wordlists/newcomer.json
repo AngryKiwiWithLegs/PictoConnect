@@ -1,7 +1,7 @@
 {
   "name": "Everyday newcomer vocabulary (Canada, CLB 1-3)",
   "version": "1.0.0",
-  "source": "Curated for Briladder, grouped by the situations a newcomer meets in their first months. Not an official government list — the domains follow the settlement topics used in LINC/CLB 1-3 teaching (health, housing, transit, work, school, shopping, documents, weather, feelings).",
+  "source": "Curated for PictoConnect, grouped by the situations a newcomer meets in their first months. Not an official government list — the domains follow the settlement topics used in LINC/CLB 1-3 teaching (health, housing, transit, work, school, shopping, documents, weather, feelings).",
   "license": "CC0 (the list itself is a plain set of common English words)",
   "note": "Written to cover what a frequency list cannot. NGSL ranks words by how often they appear in general text, so concrete, high-need things a person must point at - pharmacy, landlord, mittens, basketball - fall outside it while abstract words like 'consider' rank high. These are the words worth a picture precisely because someone has to ask for them before they can say them.",
   "groups": {

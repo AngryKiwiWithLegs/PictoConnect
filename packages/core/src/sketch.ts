@@ -25,7 +25,7 @@ export function buildSketchSvg(strokes: Stroke[]): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VIEWBOX} ${VIEWBOX}" width="${VIEWBOX}" height="${VIEWBOX}"><rect x="0" y="0" width="${VIEWBOX}" height="${VIEWBOX}" fill="#ffffff" />${lines}</svg>`;
 }
 
-export const SKETCH_SYSTEM_PROMPT = `You are looking at a simple hand drawing made in Briladder, a picture bridge for a language learner.
+export const SKETCH_SYSTEM_PROMPT = `You are looking at a simple hand drawing made in PictoConnect, a picture bridge for a language learner.
 The drawing is rough — strokes on a plain white background, not a finished picture. Guess what it is meant to show.
 Output JSON only, no explanation, with exactly this key:
   candidates: 1 to 4 English words, lowercase, singular, ordered most to least likely (e.g. ["house","tent","box"]).

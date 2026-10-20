@@ -18,7 +18,7 @@ import {
   type LlmConfig,
   type ServerMessage,
   type Stroke,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { Rooms, type Peer, type Room } from './rooms';
 import { rasterizeSketchSvg } from './sketch';
