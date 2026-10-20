@@ -1,6 +1,6 @@
 # PictoConnect
 
-*Bridge + Ladder: picture-based communication, then English, for people whose language no translation tool or AI model covers.*
+*Picture+connect: picture-based communication, then English, for people whose language no translation tool or AI model covers.*
 
 PictoConnect 是给母语没有被任何翻译工具、语音模型覆盖的少数语族人士，和他们面对面的指导者用的手机应用。先让两个没有任何共同语言的人沟通上（桥），再让学习者一小步一小步自己学会英语（梯）。完整方案见 [docs/product-plan.md](docs/product-plan.md)。
 
