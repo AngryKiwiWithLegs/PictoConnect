@@ -1,8 +1,8 @@
-# Briladder
+# PictoConnect
 
 *Bridge + Ladder: picture-based communication, then English, for people whose language no translation tool or AI model covers.*
 
-Briladder 是给母语没有被任何翻译工具、语音模型覆盖的少数语族人士，和他们面对面的指导者用的手机应用。先让两个没有任何共同语言的人沟通上（桥），再让学习者一小步一小步自己学会英语（梯）。完整方案见 [docs/product-plan.md](docs/product-plan.md)。
+PictoConnect 是给母语没有被任何翻译工具、语音模型覆盖的少数语族人士，和他们面对面的指导者用的手机应用。先让两个没有任何共同语言的人沟通上（桥），再让学习者一小步一小步自己学会英语（梯）。完整方案见 [docs/product-plan.md](docs/product-plan.md)。
 
 系统里只有英语和图会被处理；学习者的母语不经过任何模型，所以它对任何一种没被覆盖的语言都一样可用，不需要做翻译或适配。
 

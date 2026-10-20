@@ -1,5 +1,5 @@
 {
-  "name": "@briladder/server",
+  "name": "@pictoconnect/server",
   "version": "0.1.0",
   "private": true,
   "description": "Self-hostable relay for the two phones, plus a proxy to an OpenAI-compatible model so the API key never ships in the app",
@@ -11,7 +11,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@briladder/core": "*",
+    "@pictoconnect/core": "*",
     "@resvg/resvg-js": "^2.6.2",
     "ws": "^8.22.0"
   },

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
-import type { Response, Role } from '@briladder/core';
+import type { Response, Role } from '@pictoconnect/core';
 import { color as c, radius } from '../theme';
 import { Icon, type IconName } from './Icon';
 

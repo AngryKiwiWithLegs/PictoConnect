@@ -5,7 +5,7 @@ import {
   parseJudgeOutput,
   type Frame,
   type Lexicon,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { hasCloudConsent } from '../consent';
 import { serverUrl } from '../config';
 import { index } from '../content';

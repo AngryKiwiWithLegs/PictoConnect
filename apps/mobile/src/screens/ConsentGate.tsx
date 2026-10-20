@@ -8,7 +8,7 @@ import { Icon, type IconName } from '../ui/Icon';
  * 未成年人与同意 (方案 "必须上云处理的部分...要让学习者和监护人明确知道并
  * 同意" + "知情同意的做法：监护人也可能不懂英语或不识字，所以同意要靠口头
  * 说明加图示，并请社区口译员或母语志愿者协助"): shown once, before anything
- * can reach the internet. Briladder cannot provide the interpreter the plan
+ * can reach the internet. PictoConnect cannot provide the interpreter the plan
  * calls for, but it can do the two things that are actually its job — a
  * picture next to every point, and a speaker on every point so whoever is
  * explaining this (a tutor, an interpreter, a literate family member) can

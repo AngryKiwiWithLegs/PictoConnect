@@ -2,7 +2,7 @@
 // doc asks for: right highlight, over-highlighting, right picture, coverage.
 //
 //   npm run eval            rules only (fast layer), free and offline
-//   npm run eval -- --ai    rules + AI judge, using BRILADDER_AI_* from apps/server/.env
+//   npm run eval -- --ai    rules + AI judge, using PICTOCONNECT_AI_* from apps/server/.env
 //
 // Only these test sentences are sent to the model; never real session data.
 
@@ -43,15 +43,15 @@ const envFile = new URL('apps/server/.env', root);
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 const llm: LlmConfig | null = useAi
   ? {
-      baseUrl: process.env.BRILADDER_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
-      model: process.env.BRILADDER_AI_MODEL || 'agnes-3.0-flash',
-      apiKey: process.env.BRILADDER_AI_API_KEY ?? '',
-      timeoutMs: Number(process.env.BRILADDER_AI_TIMEOUT_MS) || 15000,
-      jsonMode: process.env.BRILADDER_AI_JSON_MODE === 'true',
+      baseUrl: process.env.PICTOCONNECT_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
+      model: process.env.PICTOCONNECT_AI_MODEL || 'agnes-3.0-flash',
+      apiKey: process.env.PICTOCONNECT_AI_API_KEY ?? '',
+      timeoutMs: Number(process.env.PICTOCONNECT_AI_TIMEOUT_MS) || 15000,
+      jsonMode: process.env.PICTOCONNECT_AI_JSON_MODE === 'true',
     }
   : null;
 if (llm && !llm.apiKey) {
-  console.error('--ai needs BRILADDER_AI_API_KEY (apps/server/.env or environment)');
+  console.error('--ai needs PICTOCONNECT_AI_API_KEY (apps/server/.env or environment)');
   process.exit(1);
 }
 
@@ -106,7 +106,7 @@ const n = rows.length;
 const shouldPicture = cases.filter((c) => c.images.length > 0).length;
 const pictured = rows.filter((r, i) => cases[i]!.images.length > 0 && r.got.image !== null).length;
 
-console.log(`\nBriladder eval: ${n} sentences, mode ${llm ? `rules + AI (${llm.model})` : 'rules only'}\n`);
+console.log(`\nPictoConnect eval: ${n} sentences, mode ${llm ? `rules + AI (${llm.model})` : 'rules only'}\n`);
 for (const r of rows) {
   const mark = r.highlightOk && r.imageOk ? 'ok ' : 'XX ';
   if (mark === 'ok ' && !r.aiError) continue;

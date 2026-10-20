@@ -11,7 +11,7 @@ import {
   type Response,
   type Role,
   type TokenView,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { assetById, index } from '../content';
 import { buzz, playResponse, speak } from '../feedback';
 import type { Connection } from '../net/useSession';

@@ -1,9 +1,9 @@
 // Minimal client for any OpenAI-compatible speech-to-text API (Whisper-style
 // `/audio/transcriptions`). Separate from llm.ts because a provider that does
 // chat well (Agnes) may not offer this endpoint at all — the tutor picks
-// whichever provider actually supports it via BRILADDER_STT_*.
+// whichever provider actually supports it via PICTOCONNECT_STT_*.
 import { writeFile } from 'node:fs/promises';
-import { LlmError } from '@briladder/core';
+import { LlmError } from '@pictoconnect/core';
 
 export interface TranscribeConfig {
   /** e.g. https://api.groq.com/openai/v1 */
@@ -24,14 +24,14 @@ export async function transcribeAudio(
     const bytes = Buffer.from(audio.base64, 'base64');
     // TEMP DEBUG: dump every clip so we can inspect why Groq rejects some of
     // them. Remove once the mic feature is confirmed working.
-    if (process.env.BRILADDER_DEBUG_AUDIO_DIR) {
-      const path = `${process.env.BRILADDER_DEBUG_AUDIO_DIR}/clip-${Date.now()}.m4a`;
+    if (process.env.PICTOCONNECT_DEBUG_AUDIO_DIR) {
+      const path = `${process.env.PICTOCONNECT_DEBUG_AUDIO_DIR}/clip-${Date.now()}.m4a`;
       void writeFile(path, bytes).catch(() => {});
     }
     const form = new FormData();
     form.append('file', new Blob([bytes], { type: audio.mimeType || 'audio/m4a' }), 'utterance.m4a');
     form.append('model', cfg.model);
-    // Briladder only ever shows English + pictures (see the README's "不能
+    // PictoConnect only ever shows English + pictures (see the README's "不能
     // 破坏的规则"), so don't let Whisper auto-detect and transcribe in
     // whatever language it guesses — pin it to English.
     form.append('language', 'en');

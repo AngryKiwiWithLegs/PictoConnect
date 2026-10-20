@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { PROTOCOL_VERSION, type ServerMessage } from '@briladder/core';
+import { PROTOCOL_VERSION, type ServerMessage } from '@pictoconnect/core';
 import WebSocket from 'ws';
 import { Rooms } from '../src/rooms';
 import { startServer } from '../src/server';

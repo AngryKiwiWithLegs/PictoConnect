@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioPlayer, useAudioRecorder } from 'expo-audio';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { Card } from '@briladder/core';
+import type { Card } from '@pictoconnect/core';
 import { assetById } from '../content';
 import { buzz, speak } from '../feedback';
 import { color as c, radius } from '../theme';

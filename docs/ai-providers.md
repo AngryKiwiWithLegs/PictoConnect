@@ -5,9 +5,9 @@
 中转只认 OpenAI 兼容的 `/chat/completions` 接口，配置只有三项：
 
 ```bash
-BRILADDER_AI_BASE_URL=https://apihub.agnes-ai.com/v1
-BRILADDER_AI_MODEL=agnes-3.0-flash
-BRILADDER_AI_API_KEY=...
+PICTOCONNECT_AI_BASE_URL=https://apihub.agnes-ai.com/v1
+PICTOCONNECT_AI_MODEL=agnes-3.0-flash
+PICTOCONNECT_AI_API_KEY=...
 ```
 
 大多数平台都提供这种接口，换模型 = 改这三行，不改代码。没有密钥时 AI 层关闭，桥只用本地规则，照样能用。
@@ -30,7 +30,7 @@ BRILADDER_AI_API_KEY=...
 | OpenRouter（选带 `:free` 的模型） | `https://openrouter.ai/api/v1` |
 | 自己部署的开源模型（vLLM、Ollama 等） | 你的地址 + `/v1` |
 
-如果某家不支持 `response_format`，保持 `BRILADDER_AI_JSON_MODE=false`（默认）即可，提示词本身要求只输出 JSON，解析也能容忍代码块和多余文字。
+如果某家不支持 `response_format`，保持 `PICTOCONNECT_AI_JSON_MODE=false`（默认）即可，提示词本身要求只输出 JSON，解析也能容忍代码块和多余文字。
 
 ## 怎么选：用测试集比，不靠感觉
 

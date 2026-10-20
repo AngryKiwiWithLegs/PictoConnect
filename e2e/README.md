@@ -10,7 +10,7 @@ npm i -D --no-save playwright && npx playwright install chromium
 cd apps/mobile && npx expo export --platform web --output-dir ../../e2e/web && cd ../..
 # 2. 起三个服务（三个终端，或者在后台）
 node e2e/mock-llm.mjs                                   # 假模型 :9911
-BRILADDER_AI_API_KEY=test BRILADDER_AI_BASE_URL=http://127.0.0.1:9911/v1 BRILADDER_AI_MODEL=mock npm run server   # 中转 :8787
+PICTOCONNECT_AI_API_KEY=test PICTOCONNECT_AI_BASE_URL=http://127.0.0.1:9911/v1 PICTOCONNECT_AI_MODEL=mock npm run server   # 中转 :8787
 npx serve e2e/web -l 8081                               # 网页版 :8081（或 python3 -m http.server 8081 -d e2e/web）
 # 3. 跑
 node e2e/bridge.e2e.mjs        # 截图在 e2e/screenshots/

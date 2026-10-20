@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Ellipse } from 'react-native-svg';
-import type { Asset, Box, CircleTarget } from '@briladder/core';
+import type { Asset, Box, CircleTarget } from '@pictoconnect/core';
 import { color as c, radius } from '../theme';
 import { AssetImage } from './AssetImage';
 import { Icon } from './Icon';

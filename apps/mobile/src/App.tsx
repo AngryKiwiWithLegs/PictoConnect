@@ -3,7 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { setAudioModeAsync } from 'expo-audio';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { nextPracticeItem, nextReorderCard, type Card, type Lexicon } from '@briladder/core';
+import { nextPracticeItem, nextReorderCard, type Card, type Lexicon } from '@pictoconnect/core';
 import { index } from './content';
 import { Cards } from './screens/Cards';
 import { ConsentGate } from './screens/ConsentGate';

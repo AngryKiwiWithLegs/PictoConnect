@@ -2,7 +2,7 @@ import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
-import type { Response } from '@briladder/core';
+import type { Response } from '@pictoconnect/core';
 
 // Every action answers with sound, motion or vibration, never with text alone.
 

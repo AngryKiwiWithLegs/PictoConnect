@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { bestAsset, type Lexicon, type MasteryState } from '@briladder/core';
+import { bestAsset, type Lexicon, type MasteryState } from '@pictoconnect/core';
 import { index } from '../content';
 import { speak } from '../feedback';
 import { color as c, radius } from '../theme';

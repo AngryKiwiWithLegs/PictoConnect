@@ -32,14 +32,14 @@ const ROOT = process.cwd();
 const DRY = process.argv.includes('--dry');
 const BATCH = 30;
 
-const apiKey = (process.env.BRILADDER_AI_API_KEY ?? '').trim();
+const apiKey = (process.env.PICTOCONNECT_AI_API_KEY ?? '').trim();
 if (!apiKey && !DRY) {
-  console.error('set BRILADDER_AI_API_KEY (see apps/server/.env)');
+  console.error('set PICTOCONNECT_AI_API_KEY (see apps/server/.env)');
   process.exit(1);
 }
 const llm: LlmConfig = {
-  baseUrl: process.env.BRILADDER_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
-  model: process.env.BRILADDER_AI_MODEL || 'agnes-3.0-flash',
+  baseUrl: process.env.PICTOCONNECT_AI_BASE_URL || 'https://apihub.agnes-ai.com/v1',
+  model: process.env.PICTOCONNECT_AI_MODEL || 'agnes-3.0-flash',
   apiKey,
   timeoutMs: 60_000,
 };
@@ -267,7 +267,7 @@ const assets: Asset[] = [...byIcon.values()].map((e) => {
     scenes: [...new Set(e.words.map((w) => sceneOf.get(w)).filter(Boolean))] as string[],
     targets: [{ label, box: { x: 0.06, y: 0.06, w: 0.88, h: 0.88 } }],
     source: {
-      origin: 'Microsoft Fluent Emoji (flat), via @iconify-json/fluent-emoji-flat; word list: Briladder newcomer vocabulary',
+      origin: 'Microsoft Fluent Emoji (flat), via @iconify-json/fluent-emoji-flat; word list: PictoConnect newcomer vocabulary',
       license: 'MIT (pictures) / CC0 (word list)',
       author: 'Microsoft Corporation',
     },

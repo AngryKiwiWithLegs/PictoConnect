@@ -97,8 +97,8 @@ if (await healthy(LOCAL)) {
 
 // 2. Cloudflare quick tunnel to the relay -------------------------------------
 const hasCloudflared = spawnSync('cloudflared', ['--version'], { stdio: 'ignore' }).status === 0;
-const [cmd, prefix] = process.env.BRILADDER_CLOUDFLARED
-  ? [process.env.BRILADDER_CLOUDFLARED, []]
+const [cmd, prefix] = process.env.PICTOCONNECT_CLOUDFLARED
+  ? [process.env.PICTOCONNECT_CLOUDFLARED, []]
   : hasCloudflared
     ? ['cloudflared', []]
     : ['npx', ['--yes', 'cloudflared@0.7.3']];
@@ -119,7 +119,7 @@ const tunnelUrl = await new Promise((resolve) => {
 });
 
 say(`relay is public at ${tunnelUrl}, waiting for it to answer`);
-if (await waitFor(() => healthy(tunnelUrl, 5000), Number(process.env.BRILADDER_TUNNEL_WAIT_MS) || 90_000, 2000)) {
+if (await waitFor(() => healthy(tunnelUrl, 5000), Number(process.env.PICTOCONNECT_TUNNEL_WAIT_MS) || 90_000, 2000)) {
   say('relay reachable through the tunnel');
 } else {
   say('the tunnel is not answering yet; starting Expo anyway (new tunnels can take a minute)');

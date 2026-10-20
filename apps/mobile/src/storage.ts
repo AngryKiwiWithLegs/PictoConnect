@@ -1,18 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Card, Lexicon, SessionSummary } from '@briladder/core';
+import type { Card, Lexicon, SessionSummary } from '@pictoconnect/core';
 
 // Everything here stays on this phone. The learner's lexicon and cards belong
 // to the learner and are never uploaded.
 
 const KEY = {
-  lexicon: 'briladder.lexicon',
-  cards: 'briladder.cards',
-  misses: 'briladder.misses',
-  sessions: 'briladder.sessionSummaries',
-  practiceOpens: 'briladder.practiceOpens',
-  cloudConsent: 'briladder.cloudConsent',
-  sttLatencies: 'briladder.sttLatencies',
-  seenDemo: 'briladder.seenDemo',
+  lexicon: '@pictoconnect.lexicon',
+  cards: '@pictoconnect.cards',
+  misses: '@pictoconnect.misses',
+  sessions: '@pictoconnect.sessionSummaries',
+  practiceOpens: '@pictoconnect.practiceOpens',
+  cloudConsent: '@pictoconnect.cloudConsent',
+  sttLatencies: '@pictoconnect.sttLatencies',
+  seenDemo: '@pictoconnect.seenDemo',
 } as const;
 
 /**

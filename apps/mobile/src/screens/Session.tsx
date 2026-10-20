@@ -16,7 +16,7 @@ import {
   type Box,
   type Card,
   type Lexicon,
-} from '@briladder/core';
+} from '@pictoconnect/core';
 import { assetById, index } from '../content';
 import { buzz } from '../feedback';
 import { aiAvailable, refineFrame } from '../net/judge';
