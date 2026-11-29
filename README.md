@@ -42,7 +42,19 @@ The app only ever processes **English and pictures**. The learner's own language
 
 ---
 
-## Try it yourself
+## Download (Android)
+
+1. On your Android phone, open the [latest release](https://github.com/AngryKiwiWithLegs/PictoConnect/releases/latest) and download the `PictoConnect-....apk` file.
+2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
+3. Open PictoConnect. No account or extra app needed.
+
+The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version.
+
+**iPhone:** Apple doesn't allow installing apps from outside the App Store without a paid developer account, so there is no iPhone download. iPhone users can run the app through Expo Go using the steps below.
+
+---
+
+## Run from source
 
 ### What you need
 

@@ -1,0 +1,77 @@
+# Builds an installable Android APK.
+#
+# - Push a tag like v1.0.0  -> builds the APK and attaches it to a GitHub Release.
+# - Run it by hand (Actions tab -> "Build Android APK" -> Run workflow)
+#                           -> builds the APK and saves it as a downloadable artifact.
+#
+# The app is built in offline mode (built-in picture rules, no AI). To point it
+# at a hosted relay server instead, set a repository variable named
+# PICTOCONNECT_SERVER_URL (Settings -> Secrets and variables -> Actions -> Variables).
+
+name: Build Android APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate the native Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build the release APK
+        working-directory: apps/mobile/android
+        env:
+          EXPO_PUBLIC_SERVER_URL: ${{ vars.PICTOCONNECT_SERVER_URL }}
+          NODE_ENV: production
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Name the APK
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then VERSION="dev-${GITHUB_SHA::7}"; fi
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "PictoConnect-${VERSION}.apk"
+          echo "APK=PictoConnect-${VERSION}.apk" >> "$GITHUB_ENV"
+
+      - name: Save the APK (manual runs)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PictoConnect-apk
+          path: ${{ env.APK }}
+
+      - name: Attach the APK to a GitHub Release (tags)
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.APK }}
+          generate_release_notes: true
+          body: |
+            **Install on Android:** download `${{ env.APK }}` below on your phone, open it, and allow "Install unknown apps" for your browser or Files app when asked.
+
+            This build runs offline with the built-in picture rules. AI features are turned off.
