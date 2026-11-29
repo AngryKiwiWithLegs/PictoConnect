@@ -1,89 +1,185 @@
 # PictoConnect
 
-*Picture+connect: picture-based communication, then English, for people whose language no translation tool or AI model covers.*
+**Pictures first, then English: a phone app for people whose language no translator or AI understands.**
 
-PictoConnect 是给母语没有被任何翻译工具、语音模型覆盖的少数语族人士，和他们面对面的指导者用的手机应用。先让两个没有任何共同语言的人沟通上（桥），再让学习者一小步一小步自己学会英语（梯）。完整方案见 [docs/product-plan.md](docs/product-plan.md)。
+Many languages, such as Rohingya, aren't covered by Google Translate, voice assistants or AI models. When someone who speaks only one of these languages meets someone who speaks only English, they have no shared language and no tool to help.
 
-系统里只有英语和图会被处理；学习者的母语不经过任何模型，所以它对任何一种没被覆盖的语言都一样可用，不需要做翻译或适配。
+PictoConnect fixes that in two steps:
 
-## 现在能做什么（M0 骨架）
+1. **The Bridge (communicate now).** The English speaker says a sentence. The phone instantly shows it with pictures, so the other person understands.
+2. **The Ladder (learn over time).** Every word met in conversation is saved. The learner slowly builds their own English, one small step at a time.
 
-- **一部手机，两个人**：没有配对、没有房间号、没有角色选择。打开就是课堂，两个人把同一部手机放在中间或递来递去，说话的一侧和学习的一侧都在这一个屏幕上。像一个"带图的翻译机"。
-- **桥的主流程**：指导者说（或键盘听写、打字）一句英语，手机立刻在本机配图、圈出重点、突出最多一个新词；配错了点"换一张"。
-- **AI 慢层**：如果配置了免费模型（默认新加坡 Agnes 3.0 Flash），AI 在一两秒后复核：能识别习语（"I'm running late" 不是跑步），撤回会教错意思的图。AI 不可用时桥照常工作。
-- **学习者的回应**：✓ 没懂 ✗ 三个按钮（形状、颜色、位置、声音、震动五重区分），给图加 ？，共同画板（撤销、清空；点顶部的笔切换颜色，颜色仍然代表是谁画的）。
-- **整句一直都在**：说出的整句话以大号紫字显示在图上方，每个词都能点着听；点"没懂"会放慢重读并把圈收到关键词上，但句子本身不会被藏起来。
-- **这部手机上的数据**：词库（unseen → learning，规则见下）和课堂卡片都只存在这部手机本地，不上传。
-- **"我要说"求助卡**："I don't speak English. Please use pictures, or ask me yes / no questions." 打开即朗读。
+The app only ever processes **English and pictures**. The learner's own language never goes through any model, so PictoConnect works the same for *any* language with no translation or setup.
 
-尚未做：梯的练习题和间隔复习、"我要说"图板、专门的语音识别、局域网直连、老师图库导入。见 [docs/roadmap.md](docs/roadmap.md)。
+---
 
-## 目录
+## How it works
 
-```
-packages/core     共享逻辑，不依赖 React/Expo：数据结构、词形规则、快层配图、掌握状态机、同步协议、AI 判断与校验
-apps/server       可自部署的中转：AI 代理（密钥只在服务器上）；事件转发仍在，但 App 已不再配对
-apps/mobile       Expo App（iOS / Android / 网页），一部手机装一个，两个人共用
-content/packs     内容包：dev-core 124 张手挑占位图 + ngsl-core 391 张按日常高频词匹配的图（均 Fluent Emoji，MIT）
-content/wordlists NGSL 日常高频词表（2818 词，CC BY-SA 4.0）与缺图清单
-eval              老师常说句子的测试集和评测脚本（方案里"怎么验证"那一节）
-e2e               中转协议的端到端测试（Playwright，可选；仍以两个连接测服务器）
-docs              方案、架构、路线图、免费模型说明
-```
+**One phone, two people.** No pairing, no accounts, no setup. Put the phone between you, or pass it back and forth.
 
-## 快速开始
+1. **The English speaker talks.** Type a sentence, or use the phone keyboard's microphone to dictate it.
+2. **Pictures appear right away.** The full sentence is shown in large text, with pictures for the key words. At most **one new word** is highlighted at a time, so it never gets overwhelming. If a picture is wrong, tap **swap**.
+3. **AI double-checks (optional).** If an AI model is connected, it reviews the pictures a second or two later. It catches idioms ("I'm running late" isn't about running) and removes pictures that would teach the wrong meaning. Without AI, the app still works on its own rules.
+4. **The learner answers without reading:**
+   - **✓** I understand
+   - **✗** No
+   - **Didn't understand**: the sentence is read again slowly, focused on the key word
+   - **?**: add a question mark to a picture
+   - **Draw**: a shared drawing board for both people (with undo and clear)
 
-需要：Node.js 22+；两部手机装好 **Expo Go**（应用商店里的最新版，对应 Expo SDK 57）；电脑和两部手机连同一个 Wi-Fi。
+   These buttons differ in shape, color, position, sound *and* vibration, so the learner never has to read anything.
+5. **Every word is tappable.** Tap any word to hear it spoken.
+
+### Other features
+
+- **I want to say.** A board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
+- **Help card.** Opens and reads aloud: *"I don't speak English. Please use pictures, or ask me yes or no questions."*
+- **My words.** Every word the learner has met, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
+- **Practice with spaced review.** Picture–word matching, scheduled with a proven spaced-repetition method (FSRS), so words come back right before they'd be forgotten.
+- **Missing-pictures list.** Records sentences that got no picture or needed a swap, so the picture library can be improved.
+- **AI extras (optional, need consent):** recognizing a drawing and suggesting possible words, labeling a photo the tutor takes, and drawing one picture for a whole sentence.
+- **My data.** Everything stays on this phone. It can be exported or deleted at any time.
+
+---
+
+## Download (Android)
+
+1. On your Android phone, open the [latest release](https://github.com/AngryKiwiWithLegs/PictoConnect/releases/latest) and download the `PictoConnect-....apk` file.
+2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
+3. Open PictoConnect. No account or extra app needed.
+
+The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version.
+
+**iPhone:** Apple doesn't allow installing apps from outside the App Store without a paid developer account, so there is no iPhone download. iPhone users can run the app through Expo Go using the steps below.
+
+---
+
+## Run from source
+
+### What you need
+
+- **Node.js 22 or newer** on your computer
+- The **Expo Go** app on your phone (latest version from the App Store or Google Play, Expo SDK 57)
+- Your phone and computer on the **same Wi-Fi** (or see the tip below)
+
+### Steps
 
 ```bash
+# 1. Install everything
 npm install
 
-# 可选：填上免费模型的密钥（不填 = 只用本地规则，桥照样能用）
+# 2. (Optional) Turn on AI features — see "AI is optional" below
 cp apps/server/.env.example apps/server/.env
 
-# 终端 1：中转服务器，会打印手机该连的局域网地址
+# 3. Terminal 1: start the server
 npm run server
 
-# 终端 2：App，用 Expo Go 扫终端里的二维码，两部手机都扫
+# 4. Terminal 2: start the app
 npm run mobile
 ```
 
-1. 手机 A 选 **Tutor**，点开始，出现二维码和 4 位数字。
-2. 手机 B 选 **Learner**，点扫码图标，扫手机 A 的二维码，或按 4 位数字。
-3. 两边自动进入课堂。老师在底部输入框说一句英语：点系统键盘上的麦克风听写，或者直接打字。
-4. 只有一部手机或没有网络：老师端选 "One phone, no network"。
+Open Expo Go on your phone and scan the QR code shown in Terminal 2. The app opens on the home screen. Tap the big button to start a lesson.
 
-切换老师 / 学习者身份：长按首页右上角的小图标（长按是为了防止学习者误触）。
+### Phone won't connect? ("The request timed out")
 
-**手机连不上电脑（Expo Go 显示 "The request timed out"）？** 路由器禁止设备互连、VPN、学校 Wi-Fi 都会这样。不用排查，改走互联网：
+This happens on school Wi-Fi, with a VPN, or when the router blocks devices from seeing each other. Stop both commands (Ctrl+C) and run just this one instead:
 
 ```bash
 npm run dev:public
 ```
 
-它会启动中转、给中转开一条免费的 Cloudflare 隧道（不用注册）、再用 Expo 的隧道模式启动 App。手机只要能上网就行，不必和电脑在同一个网络。只用这一个命令，之前的 `npm run server` 和 `npm run mobile` 先按 Ctrl+C 停掉。第一次会下载 cloudflared，打包也要一两分钟。
+It connects through the internet using a free Cloudflare tunnel (no sign-up needed), so your phone only needs to be online. The first run takes a minute or two.
 
-## 测试和评测
+### AI is optional
+
+**You don't need an API key.** Without one, the app uses its built-in rules and the main feature works fully.
+
+To turn on the AI features, fill in `apps/server/.env`. It works with **any OpenAI-compatible API** (Agnes, Gemini, Groq, OpenRouter, or a self-hosted model). Changing provider only means changing three lines:
 
 ```bash
-npm test             # core 和 server 的单元测试
-npm run typecheck    # 三个包的类型检查
-npm run eval         # 用测试集评估本地规则（免费、离线）
-npm run eval -- --ai # 规则 + AI，读取 apps/server/.env 里的模型配置
+PICTOCONNECT_AI_BASE_URL=...
+PICTOCONNECT_AI_MODEL=...
+PICTOCONNECT_AI_API_KEY=...
 ```
 
-`npm run eval` 输出方案要求的四个数：突出的词对不对、是否突出过多、配的图对不对、覆盖率，另加"配了错图"的比例（最严重的错误）和 AI 延迟。目前本地规则在 63 句上是 95%，没对的 3 句全是习语，正好是 AI 层要接手的部分。**这个数偏乐观**：测试集和占位图是同时写的，真实课堂里的句子会有很多图库里没有的词。把真实说过的句子（去掉个人信息）补进 `eval/sentences.json`，数字才有意义。
+The key stays on the server and is never put in the app.
 
-## 几条不能破坏的规则
+### Sentences to try
 
-1. **学习者侧零语言依赖**：任何操作都不能要求学习者读懂某种语言；英文是内容，不是操作门槛。
-2. **核心符号冻结**：✓ ✗ 没懂、？、疑问词符号一旦学会，就像盲文字母一样不再改；风格迁移和品牌层不碰它们。
-3. **母语只属于学习者**：只作为他自己的录音存在本机，不上传、不处理（字段已预留，界面未做）。
-4. **沟通不依赖学习**：学习者从不打开练习，桥也必须完整可用。
-5. **宁可少配，不配错**：AI 只能从候选图里选，输出逐项校验；拿不准就不配图，撤回的图连同卡片一起撤回。
+- "Hello!"
+- "Do you want water?"
+- "Do you want water or milk?"
+- "I like apples."
+- "Let's eat lunch."
+- "Nice to meet you."
 
-更多见 [docs/architecture.md](docs/architecture.md)；免费模型怎么选、哪些数据会发出去，见 [docs/ai-providers.md](docs/ai-providers.md)。
+More examples are in [`eval/sentences.json`](eval/sentences.json).
 
-## 许可
+---
 
-代码和内容的开源协议尚未确定（见路线图）。`content/packs/dev-core` 的图来自 Microsoft Fluent Emoji，MIT 许可，见该目录下的 ATTRIBUTION.md。
+## Privacy
+
+- The learner's **drawings, words, practice history and recordings stay on the phone**. Nothing is uploaded.
+- When AI is on, each request sends only **the English sentence**, the learning status of its words, and the names of possible pictures. Never anything that identifies the learner.
+- Cloud AI features only run after the user agrees on the consent screen.
+- Conversations might involve sensitive topics (health, family), and learners may be minors. **Before real use, check your AI provider's terms** to make sure API data isn't used for training. If you're unsure, leave the key empty.
+
+---
+
+## Design rules
+
+1. **The learner never has to read.** Every button works through icons, color, sound and vibration. English is what's being learned, not a barrier to using the app.
+2. **Core symbols never change.** Once ✓, ✗, "didn't understand" and ? are learned, they stay the same forever, like Braille letters.
+3. **The learner's language is theirs.** It is never uploaded or processed.
+4. **Communication doesn't depend on learning.** Even if the learner never practices, the Bridge works fully.
+5. **Better no picture than a wrong picture.** AI may only pick from existing pictures, and every answer is checked. When unsure, the app shows nothing.
+
+---
+
+## Project structure
+
+```
+packages/core      Shared logic: picture matching, word rules, learning progress, AI checks
+apps/server        Small server that keeps the AI key safe and talks to the AI model
+apps/mobile        The phone app (Expo: iOS, Android, and web)
+content/packs      Picture packs (Microsoft Fluent Emoji)
+content/wordlists  Everyday English word lists and lists of words still missing pictures
+eval               Test sentences and a script that scores picture matching
+e2e                End-to-end tests for the server
+docs               Product plan, architecture, roadmap, AI provider notes
+```
+
+## Testing
+
+```bash
+npm test             # unit tests
+npm run typecheck    # type checks for all packages
+npm run eval         # score the built-in rules on the test sentences (free, offline)
+npm run eval -- --ai # rules + AI (uses the model in apps/server/.env)
+```
+
+`npm run eval` reports whether the right word was highlighted, whether too many words were highlighted, whether the pictures were right, coverage, and how often a **wrong** picture was shown (the worst kind of mistake).
+
+The built-in rules currently score **95% on 63 sentences**. The 3 misses are all idioms, which is exactly what the AI layer is for. This number is **optimistic**: the test sentences and the pictures were made at the same time, and real conversations will use many words the library doesn't have yet.
+
+## Known limitations
+
+- Pictures are placeholder emoji, so some words have no picture or only a rough stand-in.
+- Without AI, idioms can get literal pictures.
+- Text-to-speech voices vary by device.
+- Not done yet: dedicated speech recognition on the phone, importing a teacher's own picture library, and fully offline dictation.
+
+---
+
+## Credits and AI attribution
+
+- **Pictures:** [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT License. See `content/packs/*/ATTRIBUTION.md`.
+- **Word list:** [New General Service List](https://www.newgeneralservicelist.com/) by Browne, Culligan & Phillips, CC BY-SA 4.0. See `content/wordlists/README.md`.
+- **AI in the app:** Agnes 3.0 Flash (Sapiens AI) through an OpenAI-compatible API, used for picture checking, sketch and photo labeling, and matching words to pictures in the word packs. agnes-image-2.5-flash is used for optional whole-sentence pictures. An optional Whisper-compatible service is used for speech-to-text.
+- **AI coding assistance:** much of the code was written with **Claude (Anthropic) through Claude Code**, under the project owner's design and direction. Commits it worked on are tagged `Co-Authored-By: Claude`.
+
+## License
+
+No open-source license has been chosen yet. See [LICENSE.md](LICENSE.md).
+
+*Note: the files in `docs/` are currently written in Chinese.*
