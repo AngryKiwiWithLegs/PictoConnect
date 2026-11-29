@@ -3,6 +3,7 @@
 # - Push a tag like v1.0.0  -> builds the APK and attaches it to a GitHub Release.
 # - Run it by hand (Actions tab -> "Build Android APK" -> Run workflow)
 #                           -> builds the APK and saves it as a downloadable artifact.
+# - Open a pull request     -> builds the APK to check nothing broke (saved as an artifact).
 #
 # The app is built in offline mode (built-in picture rules, no AI). To point it
 # at a hosted relay server instead, set a repository variable named
@@ -14,6 +15,7 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: write
@@ -54,7 +56,7 @@ jobs:
       - name: Name the APK
         run: |
           VERSION="${GITHUB_REF_NAME}"
-          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then VERSION="dev-${GITHUB_SHA::7}"; fi
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then VERSION="dev-$(git rev-parse --short HEAD)"; fi
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "PictoConnect-${VERSION}.apk"
           echo "APK=PictoConnect-${VERSION}.apk" >> "$GITHUB_ENV"
 
