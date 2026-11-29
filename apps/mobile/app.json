@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "PictoConnect",
-    "slug": "@pictoconnect",
+    "slug": "pictoconnect",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,8 +9,9 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Scan the tutor's code to join a session."
-      }
+        "NSCameraUsageDescription": "Take a photo to use as a picture in the lesson."
+      },
+      "bundleIdentifier": "com.angrykiwiwithlegs.pictoconnect"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +20,9 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.angrykiwiwithlegs.pictoconnect",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -34,7 +37,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Scan the tutor's code to join a session.",
+          "cameraPermission": "Take a photo to use as a picture in the lesson.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
