@@ -220,8 +220,13 @@ export function SessionView({ conn, lexicon, onExit, tutorBar, tutorDock, topRig
           ) : null}
         </View>
         <View style={styles.presence} testID="presence">
-          <View style={[styles.dot, { backgroundColor: online ? c.online : c.offline }]} />
-          <Icon name={online ? 'guess' : 'offline'} size={20} color={online ? c.focus : c.muted} />
+          {/* A build with no relay is never "offline": there is nothing to reach. */}
+          {conn.status === 'local' ? null : (
+            <>
+              <View style={[styles.dot, { backgroundColor: online ? c.online : c.offline }]} />
+              <Icon name={online ? 'guess' : 'offline'} size={20} color={online ? c.focus : c.muted} />
+            </>
+          )}
           <Pressable
             onPress={() => setPen((p) => (p === 'tutor' ? 'learner' : 'tutor'))}
             accessibilityRole="button"

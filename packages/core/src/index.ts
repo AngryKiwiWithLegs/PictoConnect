@@ -20,3 +20,5 @@ export * from './sceneGen';
 export * from './ai';
 export * from './llm';
 export * from './display';
+export * from './curation';
+export * from './expressions';

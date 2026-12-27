@@ -32,7 +32,7 @@ The app only ever processes **English and pictures**. The learner's own language
 
 ### Other features
 
-- **I want to say.** A board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
+- **I want to say.** A picture board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
 - **Help card.** Opens and reads aloud: *"I don't speak English. Please use pictures, or ask me yes or no questions."*
 - **My words.** Every word the learner has met, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
 - **Practice with spaced review.** Picture–word matching, scheduled with a proven spaced-repetition method (FSRS), so words come back right before they'd be forgotten.
@@ -48,7 +48,7 @@ The app only ever processes **English and pictures**. The learner's own language
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
 3. Open PictoConnect. No account or extra app needed.
 
-The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version.
+The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version, so it asks for no internet consent and hides the buttons that need AI (photo labeling, in-app microphone).
 
 **iPhone:** Apple doesn't allow installing apps from outside the App Store without a paid developer account, so there is no iPhone download. iPhone users can run the app through Expo Go using the steps below.
 
@@ -160,12 +160,17 @@ npm run eval -- --ai # rules + AI (uses the model in apps/server/.env)
 
 `npm run eval` reports whether the right word was highlighted, whether too many words were highlighted, whether the pictures were right, coverage, and how often a **wrong** picture was shown (the worst kind of mistake).
 
-The built-in rules currently score **95% on 63 sentences**. The 3 misses are all idioms, which is exactly what the AI layer is for. This number is **optimistic**: the test sentences and the pictures were made at the same time, and real conversations will use many words the library doesn't have yet.
+The eval uses the same four picture packs as the app. It covers 330 sentences and the built-in rules currently get all of them right, but read that as a **regression check, not a score**: the labels were corrected while the rules were being fixed.
+
+The fairer number comes from 79 everyday sentences written before looking at any result: about **5% showed a wrong picture**, down from about 13% before the word-by-word review (December 2026). Roughly a third of everyday sentences show no picture at all, by design: no picture is better than a wrong one.
+
+To fix a wrong picture, edit `packages/core/src/curation.ts` (single words) or `packages/core/src/expressions.ts` (phrases such as "running late"), then add the sentence to `eval/sentences.json`. Don't edit the generated `pack.json` files; rebuilding a pack would undo it.
 
 ## Known limitations
 
 - Pictures are placeholder emoji, so some words have no picture or only a rough stand-in.
-- Without AI, idioms can get literal pictures.
+- Without AI, idioms that aren't on the built-in list can still get literal pictures.
+- It has not yet been tested with real learners.
 - Text-to-speech voices vary by device.
 - Not done yet: dedicated speech recognition on the phone, importing a teacher's own picture library, and fully offline dictation.
 

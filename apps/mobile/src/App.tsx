@@ -4,6 +4,7 @@ import { setAudioModeAsync } from 'expo-audio';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { nextPracticeItem, nextReorderCard, type Card, type Lexicon } from '@pictoconnect/core';
+import { hasServer } from './config';
 import { index } from './content';
 import { Cards } from './screens/Cards';
 import { ConsentGate } from './screens/ConsentGate';
@@ -101,7 +102,7 @@ export default function App() {
         <ActivityIndicator color={c.muted} />
       </View>
     );
-  } else if (cloudConsent === null) {
+  } else if (cloudConsent === null && hasServer()) {
     body = <ConsentGate onChoice={chooseCloudConsent} />;
   } else if (!seenDemo) {
     body = (

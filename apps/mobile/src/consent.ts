@@ -1,3 +1,4 @@
+import { hasServer } from './config';
 import { loadCloudConsent } from './storage';
 
 /**
@@ -8,5 +9,5 @@ import { loadCloudConsent } from './storage';
  * AI-unavailable path exactly as if the server had no key configured.
  */
 export async function hasCloudConsent(): Promise<boolean> {
-  return (await loadCloudConsent()) === true;
+  return hasServer() && (await loadCloudConsent()) === true;
 }

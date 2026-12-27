@@ -18,6 +18,15 @@ export function serverUrl(): string {
   return `http://${host || 'localhost'}:${PORT}`;
 }
 
+/**
+ * Whether this build has a relay to talk to at all. The downloadable app is
+ * built without one, so it never asks for internet consent, never tries to
+ * connect, and hides the buttons that only work through the relay.
+ */
+export function hasServer(): boolean {
+  return !!process.env.EXPO_PUBLIC_SERVER_URL || __DEV__;
+}
+
 export function socketUrl(): string {
   return serverUrl().replace(/^http/, 'ws') + '/ws';
 }

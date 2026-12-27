@@ -18,6 +18,7 @@ import {
   type Lexicon,
 } from '@pictoconnect/core';
 import { assetById, index } from '../content';
+import { hasServer } from '../config';
 import { buzz } from '../feedback';
 import { aiAvailable, refineFrame } from '../net/judge';
 import { generateScene, sceneGenAvailable } from '../net/scenegen';
@@ -96,7 +97,7 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
   // only to a live room, so this is what authorises them. No code, no QR,
   // no waiting — and with no network it simply falls back to the local
   // rules layer, which is the whole bridge minus the AI polish.
-  const conn = useSession({ mode: 'create' }, 'tutor', onEnvelope);
+  const conn = useSession({ mode: hasServer() ? 'create' : 'local' }, 'tutor', onEnvelope);
   const { session } = conn;
   const [ai, setAi] = useState(false);
   const [stt, setStt] = useState(false);
@@ -448,7 +449,8 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
               <Icon name="words" size={18} color={c.muted} />
               <Text style={styles.knownText}>{known}</Text>
             </View>
-            <IconButton icon="snap" label="snap a photo" size={40} onPress={() => setSnapOpen(true)} testID="snap-open" />
+            {/* A photo is only useful once the AI has named what is in it. */}
+            {ai ? <IconButton icon="snap" label="snap a photo" size={40} onPress={() => setSnapOpen(true)} testID="snap-open" /> : null}
             <IconButton
               icon={session.paused ? 'play' : 'pause'}
               label={session.paused ? 'resume' : 'pause'}
@@ -520,27 +522,30 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
                 ? listening
                   ? 'Listening — pictures appear as you pause between sentences.'
                   : 'Tap the mic and talk, or type a short sentence.'
-                : 'Say a short sentence (the mic needs an AI key with speech-to-text — see docs/ai-providers.md).'}
+                : 'Type a short sentence, or use the microphone on your keyboard.'}
             </Text>
           )
         }
         tutorDock={
           <View style={styles.dock}>
-            <IconButton
-              icon={listening ? 'stop' : 'mic'}
-              label={listening ? 'stop listening' : 'start listening (microphone)'}
-              onPress={toggleListening}
-              disabled={session.paused}
-              size={48}
-              bg={listening ? c.no : c.surface}
-              fg={listening ? '#fff' : c.ink}
-              testID="mic"
-            />
+            {/* Without speech-to-text this button would record and then show nothing. */}
+            {stt ? (
+              <IconButton
+                icon={listening ? 'stop' : 'mic'}
+                label={listening ? 'stop listening' : 'start listening (microphone)'}
+                onPress={toggleListening}
+                disabled={session.paused}
+                size={48}
+                bg={listening ? c.no : c.surface}
+                fg={listening ? '#fff' : c.ink}
+                testID="mic"
+              />
+            ) : null}
             <TextInput
               value={text}
               onChangeText={setText}
               onSubmitEditing={submit}
-              placeholder={session.paused ? 'Paused' : listening ? 'Listening…' : 'Type, dictate, or tap the mic'}
+              placeholder={session.paused ? 'Paused' : listening ? 'Listening…' : stt ? 'Type, or tap the mic' : 'Type a sentence'}
               placeholderTextColor={c.faint}
               editable={!session.paused}
               returnKeyType="send"

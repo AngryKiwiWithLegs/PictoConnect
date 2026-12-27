@@ -1,4 +1,4 @@
-import { buildIndex, type Asset, type ContentPack } from '@pictoconnect/core';
+import { buildIndex, CURATION, type Asset, type ContentPack } from '@pictoconnect/core';
 import devCore from '../../../content/packs/dev-core/pack.json';
 import ngslCore from '../../../content/packs/ngsl-core/pack.json';
 import newcomerCore from '../../../content/packs/newcomer-core/pack.json';
@@ -26,7 +26,7 @@ export const packs: ContentPack[] = [
   newcomerCore as ContentPack,
   iconsAll as ContentPack,
 ];
-export const index = buildIndex(packs);
+export const index = buildIndex(packs, CURATION);
 
 export function assetById(id: string | null | undefined): Asset | null {
   return id ? (index.byId.get(id) ?? null) : null;
