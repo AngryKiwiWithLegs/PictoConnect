@@ -1,5 +1,5 @@
 {
- "about": "Test set for the bridge: simple sentences a tutor is likely to say, labeled by hand. highlight = acceptable words to highlight (pick one; empty = highlight nothing). images = acceptable picture ids (empty = no picture is the right answer). lexicon = learner word states for that case. Labels are a first draft; correct them from real sessions.",
+ "about": "Test set for the bridge: simple sentences a tutor is likely to say, labeled by hand. highlight = acceptable words to highlight (pick one; empty = highlight nothing). images = acceptable picture ids (empty = no picture is the right answer). lexicon = learner word states for that case. Labels are a first draft; correct them from real sessions. The daily-* cases (2026-12-27) were labeled by reading the rules' output one by one and correcting the wrong ones, so they guard against regressions; they are not an independent score. The daily-* cases (2026-12-27) were labeled by reading the rules' output one by one and correcting the wrong ones, so they guard against regressions; they are not an independent score.",
  "cases": [
   {
    "id": "greet-1",
@@ -154,7 +154,8 @@
    "id": "home-3",
    "sentence": "Go to bed.",
    "highlight": [
-    "bed"
+    "bed",
+    "go to bed"
    ],
    "images": [
     "bed",
@@ -672,6 +673,2276 @@
    ],
    "images": [
     "bread"
+   ]
+  },
+  {
+   "id": "daily-1",
+   "sentence": "I'll pick you up at five.",
+   "highlight": [
+    "pick you up"
+   ],
+   "images": [
+    "automobile"
+   ]
+  },
+  {
+   "id": "daily-2",
+   "sentence": "Sign this form.",
+   "highlight": [
+    "sign"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-3",
+   "sentence": "I'm running late.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-4",
+   "sentence": "Hold on a second.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-5",
+   "sentence": "You're welcome.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-6",
+   "sentence": "I have a cold.",
+   "highlight": [
+    "have a cold"
+   ],
+   "images": [
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "id": "daily-7",
+   "sentence": "Take this pill twice a day.",
+   "highlight": [
+    "pill"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "daily-8",
+   "sentence": "Turn left at the light.",
+   "highlight": [
+    "turn left"
+   ],
+   "images": [
+    "icons-left-arrow"
+   ]
+  },
+  {
+   "id": "daily-9",
+   "sentence": "Turn right.",
+   "highlight": [
+    "turn right"
+   ],
+   "images": [
+    "icons-right-arrow"
+   ]
+  },
+  {
+   "id": "daily-10",
+   "sentence": "Go straight.",
+   "highlight": [
+    "go straight"
+   ],
+   "images": [
+    "icons-up-arrow"
+   ]
+  },
+  {
+   "id": "daily-11",
+   "sentence": "What time is it?",
+   "highlight": [
+    "time"
+   ],
+   "images": [
+    "alarm-clock"
+   ]
+  },
+  {
+   "id": "daily-12",
+   "sentence": "See you tomorrow.",
+   "highlight": [
+    "see you tomorrow"
+   ],
+   "images": [
+    "waving-hand"
+   ]
+  },
+  {
+   "id": "daily-13",
+   "sentence": "See you later.",
+   "highlight": [
+    "see you later"
+   ],
+   "images": [
+    "waving-hand"
+   ]
+  },
+  {
+   "id": "daily-14",
+   "sentence": "Good morning.",
+   "highlight": [
+    "good morning"
+   ],
+   "images": [
+    "waving-hand"
+   ]
+  },
+  {
+   "id": "daily-15",
+   "sentence": "Good night.",
+   "highlight": [
+    "good night"
+   ],
+   "images": [
+    "ngsl-night-with-stars"
+   ]
+  },
+  {
+   "id": "daily-16",
+   "sentence": "How are you?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-17",
+   "sentence": "I'm fine.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-18",
+   "sentence": "Are you okay?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-19",
+   "sentence": "Are you hungry?",
+   "highlight": [
+    "hungry"
+   ],
+   "images": [
+    "new-face-savoring-food"
+   ]
+  },
+  {
+   "id": "daily-20",
+   "sentence": "Sit down, please.",
+   "highlight": [
+    "sit down"
+   ],
+   "images": [
+    "ngsl-seat"
+   ]
+  },
+  {
+   "id": "daily-21",
+   "sentence": "Stand up.",
+   "highlight": [
+    "stand up"
+   ],
+   "images": [
+    "man-standing"
+   ]
+  },
+  {
+   "id": "daily-22",
+   "sentence": "Come in.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-23",
+   "sentence": "Wait here.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-24",
+   "sentence": "Follow me.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-25",
+   "sentence": "Look at this.",
+   "highlight": [
+    "look"
+   ],
+   "images": [
+    "eye"
+   ]
+  },
+  {
+   "id": "daily-26",
+   "sentence": "Listen to me.",
+   "highlight": [
+    "listen"
+   ],
+   "images": [
+    "ear"
+   ]
+  },
+  {
+   "id": "daily-27",
+   "sentence": "Can you help me?",
+   "highlight": [
+    "help"
+   ],
+   "images": [
+    "sos-button"
+   ]
+  },
+  {
+   "id": "daily-28",
+   "sentence": "I don't know.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-29",
+   "sentence": "I don't understand.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-30",
+   "sentence": "Does your head hurt?",
+   "highlight": [
+    "head"
+   ],
+   "images": [
+    "icons-speaking-head"
+   ]
+  },
+  {
+   "id": "daily-31",
+   "sentence": "Take a deep breath.",
+   "highlight": [
+    "breath"
+   ],
+   "images": [
+    "ngsl-face-exhaling"
+   ]
+  },
+  {
+   "id": "daily-32",
+   "sentence": "Take off your shoes.",
+   "highlight": [
+    "shoe"
+   ],
+   "images": [
+    "running-shoe"
+   ]
+  },
+  {
+   "id": "daily-33",
+   "sentence": "It's cold outside.",
+   "highlight": [
+    "cold"
+   ],
+   "images": [
+    "ngsl-cold-face"
+   ]
+  },
+  {
+   "id": "daily-34",
+   "sentence": "It's raining.",
+   "highlight": [
+    "rain"
+   ],
+   "images": [
+    "cloud-with-rain"
+   ]
+  },
+  {
+   "id": "daily-35",
+   "sentence": "The bus is late.",
+   "highlight": [
+    "bus"
+   ],
+   "images": [
+    "bus"
+   ]
+  },
+  {
+   "id": "daily-36",
+   "sentence": "Which bus do you take?",
+   "highlight": [
+    "bus"
+   ],
+   "images": [
+    "bus"
+   ]
+  },
+  {
+   "id": "daily-37",
+   "sentence": "Here is your ticket.",
+   "highlight": [
+    "ticket"
+   ],
+   "images": [
+    "ticket"
+   ]
+  },
+  {
+   "id": "daily-38",
+   "sentence": "How much is it?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-39",
+   "sentence": "It costs five dollars.",
+   "highlight": [
+    "dollar"
+   ],
+   "images": [
+    "dollar-banknote"
+   ]
+  },
+  {
+   "id": "daily-40",
+   "sentence": "Pay here.",
+   "highlight": [
+    "pay"
+   ],
+   "images": [
+    "credit-card"
+   ]
+  },
+  {
+   "id": "daily-41",
+   "sentence": "Do you have a phone?",
+   "highlight": [
+    "phone"
+   ],
+   "images": [
+    "mobile-phone"
+   ]
+  },
+  {
+   "id": "daily-42",
+   "sentence": "What is your phone number?",
+   "highlight": [
+    "phone number"
+   ],
+   "images": [
+    "mobile-phone"
+   ]
+  },
+  {
+   "id": "daily-43",
+   "sentence": "Write your name here.",
+   "highlight": [
+    "write"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-44",
+   "sentence": "Show me your passport.",
+   "highlight": [
+    "passport"
+   ],
+   "images": [
+    "icons-passport-control"
+   ]
+  },
+  {
+   "id": "daily-45",
+   "sentence": "Call the police.",
+   "highlight": [
+    "police"
+   ],
+   "images": [
+    "ngsl-police-officer"
+   ]
+  },
+  {
+   "id": "daily-46",
+   "sentence": "Call an ambulance.",
+   "highlight": [
+    "ambulance"
+   ],
+   "images": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "daily-47",
+   "sentence": "Be careful.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-48",
+   "sentence": "Don't touch that.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-49",
+   "sentence": "I need a break.",
+   "highlight": [
+    "need a break"
+   ],
+   "images": [
+    "person-in-bed"
+   ]
+  },
+  {
+   "id": "daily-50",
+   "sentence": "Take a break.",
+   "highlight": [
+    "take a break"
+   ],
+   "images": [
+    "person-in-bed"
+   ]
+  },
+  {
+   "id": "daily-51",
+   "sentence": "Let's go.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-52",
+   "sentence": "Hurry up.",
+   "highlight": [
+    "hurry"
+   ],
+   "images": [
+    "ngsl-stopwatch"
+   ]
+  },
+  {
+   "id": "daily-53",
+   "sentence": "Keep going.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-54",
+   "sentence": "Good job!",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-55",
+   "sentence": "Never mind.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-56",
+   "sentence": "Break a leg.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-57",
+   "sentence": "It's a piece of cake.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-58",
+   "sentence": "I'm broke.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-59",
+   "sentence": "Make sense?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-60",
+   "sentence": "Give me a break.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-61",
+   "sentence": "Get well soon.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-62",
+   "sentence": "I'm feeling blue.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-63",
+   "sentence": "Watch out!",
+   "highlight": [
+    "watch out"
+   ],
+   "images": [
+    "ngsl-warning"
+   ]
+  },
+  {
+   "id": "daily-64",
+   "sentence": "Fill out this form.",
+   "highlight": [
+    "fill out"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-65",
+   "sentence": "Make an appointment.",
+   "highlight": [
+    "appointment"
+   ],
+   "images": [
+    "spiral-calendar"
+   ]
+  },
+  {
+   "id": "daily-66",
+   "sentence": "The doctor will see you now.",
+   "highlight": [
+    "doctor"
+   ],
+   "images": [
+    "health-worker"
+   ]
+  },
+  {
+   "id": "daily-67",
+   "sentence": "Catch the bus.",
+   "highlight": [
+    "bus"
+   ],
+   "images": [
+    "bus"
+   ]
+  },
+  {
+   "id": "daily-68",
+   "sentence": "I'm all ears.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-69",
+   "sentence": "Take a seat.",
+   "highlight": [
+    "take a seat"
+   ],
+   "images": [
+    "ngsl-seat"
+   ]
+  },
+  {
+   "id": "daily-70",
+   "sentence": "Take a shower.",
+   "highlight": [
+    "shower"
+   ],
+   "images": [
+    "shower"
+   ]
+  },
+  {
+   "id": "daily-71",
+   "sentence": "Do you like coffee or tea?",
+   "highlight": [
+    "coffee"
+   ],
+   "images": [
+    "hot-beverage"
+   ]
+  },
+  {
+   "id": "daily-72",
+   "sentence": "My sister is a nurse.",
+   "highlight": [
+    "sister"
+   ],
+   "images": [
+    "new-girl"
+   ]
+  },
+  {
+   "id": "daily-73",
+   "sentence": "Your son is at school.",
+   "highlight": [
+    "son"
+   ],
+   "images": [
+    "ngsl-boy"
+   ]
+  },
+  {
+   "id": "daily-74",
+   "sentence": "I work at a restaurant.",
+   "highlight": [
+    "work"
+   ],
+   "images": [
+    "office-building"
+   ]
+  },
+  {
+   "id": "daily-75",
+   "sentence": "I live near the park.",
+   "highlight": [
+    "park"
+   ],
+   "images": [
+    "ngsl-national-park"
+   ]
+  },
+  {
+   "id": "daily-76",
+   "sentence": "Do you have kids?",
+   "highlight": [
+    "kid"
+   ],
+   "images": [
+    "child"
+   ]
+  },
+  {
+   "id": "daily-77",
+   "sentence": "Turn on the light.",
+   "highlight": [
+    "light"
+   ],
+   "images": [
+    "ngsl-light-bulb"
+   ]
+  },
+  {
+   "id": "daily-78",
+   "sentence": "Close the window.",
+   "highlight": [
+    "window"
+   ],
+   "images": [
+    "ngsl-window"
+   ]
+  },
+  {
+   "id": "daily-79",
+   "sentence": "The baby is sleeping.",
+   "highlight": [
+    "baby"
+   ],
+   "images": [
+    "baby"
+   ]
+  },
+  {
+   "id": "daily-80",
+   "sentence": "I lost my keys.",
+   "highlight": [
+    "key"
+   ],
+   "images": [
+    "key"
+   ]
+  },
+  {
+   "id": "daily-81",
+   "sentence": "Where is the hospital?",
+   "highlight": [
+    "hospital"
+   ],
+   "images": [
+    "hospital"
+   ]
+  },
+  {
+   "id": "daily-82",
+   "sentence": "Where is the bathroom?",
+   "highlight": [
+    "bathroom"
+   ],
+   "images": [
+    "toilet"
+   ]
+  },
+  {
+   "id": "daily-83",
+   "sentence": "Buy some eggs.",
+   "highlight": [
+    "egg"
+   ],
+   "images": [
+    "egg"
+   ]
+  },
+  {
+   "id": "daily-84",
+   "sentence": "Is it spicy?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-85",
+   "sentence": "Are you allergic to nuts?",
+   "highlight": [
+    "nut"
+   ],
+   "images": [
+    "icons-peanuts"
+   ]
+  },
+  {
+   "id": "daily-86",
+   "sentence": "Cross the street.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-87",
+   "sentence": "The store is closed.",
+   "highlight": [
+    "store"
+   ],
+   "images": [
+    "convenience-store"
+   ]
+  },
+  {
+   "id": "daily-88",
+   "sentence": "The bank is on the right.",
+   "highlight": [
+    "bank"
+   ],
+   "images": [
+    "ngsl-bank"
+   ]
+  },
+  {
+   "id": "daily-89",
+   "sentence": "I like your shirt.",
+   "highlight": [
+    "shirt"
+   ],
+   "images": [
+    "t-shirt"
+   ]
+  },
+  {
+   "id": "daily-90",
+   "sentence": "Happy birthday!",
+   "highlight": [
+    "birthday"
+   ],
+   "images": [
+    "icons-birthday-cake"
+   ]
+  },
+  {
+   "id": "daily-91",
+   "sentence": "Congratulations!",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-92",
+   "sentence": "I'm sorry.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-93",
+   "sentence": "Excuse me.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-94",
+   "sentence": "Thank you very much.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-95",
+   "sentence": "Can you drive?",
+   "highlight": [
+    "drive"
+   ],
+   "images": [
+    "ngsl-automobile"
+   ]
+  },
+  {
+   "id": "daily-96",
+   "sentence": "Read this page.",
+   "highlight": [
+    "page"
+   ],
+   "images": [
+    "ngsl-page-with-curl"
+   ]
+  },
+  {
+   "id": "daily-97",
+   "sentence": "Sign here.",
+   "highlight": [
+    "sign"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-98",
+   "sentence": "Cut the bread.",
+   "highlight": [
+    "bread"
+   ],
+   "images": [
+    "bread"
+   ]
+  },
+  {
+   "id": "daily-99",
+   "sentence": "Cook the rice.",
+   "highlight": [
+    "rice"
+   ],
+   "images": [
+    "cooked-rice"
+   ]
+  },
+  {
+   "id": "daily-100",
+   "sentence": "Take the train.",
+   "highlight": [
+    "train"
+   ],
+   "images": [
+    "train"
+   ]
+  },
+  {
+   "id": "daily-101",
+   "sentence": "Second floor.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-102",
+   "sentence": "Next week.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-103",
+   "sentence": "Keep in touch.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-104",
+   "sentence": "What's up?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-105",
+   "sentence": "I can't hear you.",
+   "highlight": [
+    "hear"
+   ],
+   "images": [
+    "ear"
+   ]
+  },
+  {
+   "id": "daily-106",
+   "sentence": "Speak slowly.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-107",
+   "sentence": "What is your name?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-108",
+   "sentence": "My name is Anna.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-109",
+   "sentence": "Where are you from?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-110",
+   "sentence": "I am from Canada.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-111",
+   "sentence": "How old are you?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-112",
+   "sentence": "What day is it today?",
+   "highlight": [
+    "day"
+   ],
+   "images": [
+    "spiral-calendar"
+   ]
+  },
+  {
+   "id": "daily-113",
+   "sentence": "It is Monday.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-114",
+   "sentence": "Do you need a ride?",
+   "highlight": [
+    "need a ride"
+   ],
+   "images": [
+    "automobile"
+   ]
+  },
+  {
+   "id": "daily-115",
+   "sentence": "The class starts at nine.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-116",
+   "sentence": "Close the door, please.",
+   "highlight": [
+    "door"
+   ],
+   "images": [
+    "door"
+   ]
+  },
+  {
+   "id": "daily-117",
+   "sentence": "Raise your hand.",
+   "highlight": [
+    "hand"
+   ],
+   "images": [
+    "hand-with-fingers-splayed"
+   ]
+  },
+  {
+   "id": "daily-118",
+   "sentence": "Repeat after me.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-119",
+   "sentence": "Do you understand?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-120",
+   "sentence": "This is your homework.",
+   "highlight": [
+    "homework"
+   ],
+   "images": [
+    "new-notebook"
+   ]
+  },
+  {
+   "id": "daily-121",
+   "sentence": "Bring your lunch tomorrow.",
+   "highlight": [
+    "lunch"
+   ],
+   "images": [
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "id": "daily-122",
+   "sentence": "The library is upstairs.",
+   "highlight": [
+    "library"
+   ],
+   "images": [
+    "new-books"
+   ]
+  },
+  {
+   "id": "daily-123",
+   "sentence": "Take the stairs.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-124",
+   "sentence": "Take the elevator.",
+   "highlight": [
+    "elevator"
+   ],
+   "images": [
+    "icons-elevator"
+   ]
+  },
+  {
+   "id": "daily-125",
+   "sentence": "Your appointment is at ten.",
+   "highlight": [
+    "appointment"
+   ],
+   "images": [
+    "spiral-calendar"
+   ]
+  },
+  {
+   "id": "daily-126",
+   "sentence": "Are you in pain?",
+   "highlight": [
+    "pain"
+   ],
+   "images": [
+    "new-face-with-head-bandage"
+   ]
+  },
+  {
+   "id": "daily-127",
+   "sentence": "Point to where it hurts.",
+   "highlight": [
+    "hurt"
+   ],
+   "images": [
+    "face-with-head-bandage"
+   ]
+  },
+  {
+   "id": "daily-128",
+   "sentence": "Does your back hurt?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-129",
+   "sentence": "Does your stomach hurt?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-130",
+   "sentence": "Show me your arm.",
+   "highlight": [
+    "arm"
+   ],
+   "images": [
+    "ngsl-flexed-biceps"
+   ]
+  },
+  {
+   "id": "daily-131",
+   "sentence": "Are you taking any medicine?",
+   "highlight": [
+    "medicine"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "daily-132",
+   "sentence": "Take one pill with food.",
+   "highlight": [
+    "pill"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "daily-133",
+   "sentence": "Drink lots of water.",
+   "highlight": [
+    "water"
+   ],
+   "images": [
+    "potable-water"
+   ]
+  },
+  {
+   "id": "daily-134",
+   "sentence": "You need a blood test.",
+   "highlight": [
+    "blood"
+   ],
+   "images": [
+    "drop-of-blood"
+   ]
+  },
+  {
+   "id": "daily-135",
+   "sentence": "Let me check your temperature.",
+   "highlight": [
+    "temperature"
+   ],
+   "images": [
+    "thermometer"
+   ]
+  },
+  {
+   "id": "daily-136",
+   "sentence": "Lie down here.",
+   "highlight": [
+    "lie down"
+   ],
+   "images": [
+    "person-in-bed"
+   ]
+  },
+  {
+   "id": "daily-137",
+   "sentence": "Roll up your sleeve.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-138",
+   "sentence": "You will feel a small pinch.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-139",
+   "sentence": "Did you sleep well?",
+   "highlight": [
+    "sleep"
+   ],
+   "images": [
+    "person-in-bed"
+   ]
+  },
+  {
+   "id": "daily-140",
+   "sentence": "I will call you back.",
+   "highlight": [
+    "call back"
+   ],
+   "images": [
+    "telephone-receiver"
+   ]
+  },
+  {
+   "id": "daily-141",
+   "sentence": "Can I use your phone?",
+   "highlight": [
+    "phone"
+   ],
+   "images": [
+    "mobile-phone"
+   ]
+  },
+  {
+   "id": "daily-142",
+   "sentence": "What is your address?",
+   "highlight": [
+    "address"
+   ],
+   "images": [
+    "round-pushpin"
+   ]
+  },
+  {
+   "id": "daily-143",
+   "sentence": "The rent is due on Friday.",
+   "highlight": [
+    "rent"
+   ],
+   "images": [
+    "new-money-bag"
+   ]
+  },
+  {
+   "id": "daily-144",
+   "sentence": "Sign your name at the bottom.",
+   "highlight": [
+    "sign"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-145",
+   "sentence": "Do you have a bank card?",
+   "highlight": [
+    "bank"
+   ],
+   "images": [
+    "ngsl-bank"
+   ]
+  },
+  {
+   "id": "daily-146",
+   "sentence": "Put the milk in the fridge.",
+   "highlight": [
+    "milk"
+   ],
+   "images": [
+    "glass-of-milk"
+   ]
+  },
+  {
+   "id": "daily-147",
+   "sentence": "The soup is hot.",
+   "highlight": [
+    "soup"
+   ],
+   "images": [
+    "pot-of-food"
+   ]
+  },
+  {
+   "id": "daily-148",
+   "sentence": "Do you eat meat?",
+   "highlight": [
+    "meat"
+   ],
+   "images": [
+    "poultry-leg"
+   ]
+  },
+  {
+   "id": "daily-149",
+   "sentence": "Are these oranges sweet?",
+   "highlight": [
+    "orange"
+   ],
+   "images": [
+    "icons-tangerine"
+   ]
+  },
+  {
+   "id": "daily-150",
+   "sentence": "Can I have the bill?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-151",
+   "sentence": "Keep the change.",
+   "highlight": [
+    "change"
+   ],
+   "images": [
+    "new-coin"
+   ]
+  },
+  {
+   "id": "daily-152",
+   "sentence": "Do you need a bag?",
+   "highlight": [
+    "bag"
+   ],
+   "images": [
+    "shopping-bags"
+   ]
+  },
+  {
+   "id": "daily-153",
+   "sentence": "Get off at the next stop.",
+   "highlight": [
+    "next stop"
+   ],
+   "images": [
+    "bus-stop"
+   ]
+  },
+  {
+   "id": "daily-154",
+   "sentence": "The train is on time.",
+   "highlight": [
+    "train"
+   ],
+   "images": [
+    "train"
+   ]
+  },
+  {
+   "id": "daily-155",
+   "sentence": "Cross at the light.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-156",
+   "sentence": "Watch your step.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-157",
+   "sentence": "Put on your seat belt.",
+   "highlight": [
+    "seat"
+   ],
+   "images": [
+    "ngsl-seat"
+   ]
+  },
+  {
+   "id": "daily-158",
+   "sentence": "It is hot today.",
+   "highlight": [
+    "today"
+   ],
+   "images": [
+    "ngsl-calendar"
+   ]
+  },
+  {
+   "id": "daily-159",
+   "sentence": "It will snow tonight.",
+   "highlight": [
+    "snow"
+   ],
+   "images": [
+    "snowflake"
+   ]
+  },
+  {
+   "id": "daily-160",
+   "sentence": "Wear your gloves.",
+   "highlight": [
+    "glove"
+   ],
+   "images": [
+    "gloves"
+   ]
+  },
+  {
+   "id": "daily-161",
+   "sentence": "My mother is at home.",
+   "highlight": [
+    "mother"
+   ],
+   "images": [
+    "new-woman"
+   ]
+  },
+  {
+   "id": "daily-162",
+   "sentence": "She has two sons.",
+   "highlight": [
+    "son"
+   ],
+   "images": [
+    "ngsl-boy"
+   ]
+  },
+  {
+   "id": "daily-163",
+   "sentence": "He is my brother.",
+   "highlight": [
+    "brother"
+   ],
+   "images": [
+    "ngsl-boy"
+   ]
+  },
+  {
+   "id": "daily-164",
+   "sentence": "They are married.",
+   "highlight": [
+    "marry"
+   ],
+   "images": [
+    "ngsl-wedding"
+   ]
+  },
+  {
+   "id": "daily-165",
+   "sentence": "I am looking for a job.",
+   "highlight": [
+    "job"
+   ],
+   "images": [
+    "ngsl-briefcase"
+   ]
+  },
+  {
+   "id": "daily-166",
+   "sentence": "What time do you start work?",
+   "highlight": [
+    "time"
+   ],
+   "images": [
+    "alarm-clock"
+   ]
+  },
+  {
+   "id": "daily-167",
+   "sentence": "Wear your safety vest.",
+   "highlight": [
+    "safety vest"
+   ],
+   "images": [
+    "icons-safety-vest"
+   ]
+  },
+  {
+   "id": "daily-168",
+   "sentence": "Turn off the machine.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-169",
+   "sentence": "Be on time.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-170",
+   "sentence": "The floor is wet.",
+   "highlight": [
+    "wet"
+   ],
+   "images": [
+    "ngsl-droplet"
+   ]
+  },
+  {
+   "id": "daily-171",
+   "sentence": "Take out the garbage.",
+   "highlight": [
+    "garbage"
+   ],
+   "images": [
+    "new-wastebasket"
+   ]
+  },
+  {
+   "id": "daily-172",
+   "sentence": "Clean the kitchen.",
+   "highlight": [
+    "kitchen"
+   ],
+   "images": [
+    "pot-of-food"
+   ]
+  },
+  {
+   "id": "daily-173",
+   "sentence": "I'll be right back.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-174",
+   "sentence": "Can you say that again?",
+   "highlight": [
+    "say"
+   ],
+   "images": [
+    "ngsl-speech-balloon"
+   ]
+  },
+  {
+   "id": "daily-175",
+   "sentence": "Write it down.",
+   "highlight": [
+    "write down"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-176",
+   "sentence": "Let's watch a movie.",
+   "highlight": [
+    "movie"
+   ],
+   "images": [
+    "ngsl-cinema"
+   ]
+  },
+  {
+   "id": "daily-177",
+   "sentence": "Do you play soccer?",
+   "highlight": [
+    "soccer"
+   ],
+   "images": [
+    "icons-soccer-ball"
+   ]
+  },
+  {
+   "id": "daily-178",
+   "sentence": "I love this song.",
+   "highlight": [
+    "love"
+   ],
+   "images": [
+    "red-heart"
+   ]
+  },
+  {
+   "id": "daily-179",
+   "sentence": "The cat is under the chair.",
+   "highlight": [
+    "cat"
+   ],
+   "images": [
+    "cat"
+   ]
+  },
+  {
+   "id": "daily-180",
+   "sentence": "Don't worry.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-181",
+   "sentence": "You did a great job.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-182",
+   "sentence": "Have a nice day.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-183",
+   "sentence": "Sorry, I'm late.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-184",
+   "sentence": "Leave me alone.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-185",
+   "sentence": "Please come with me.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-186",
+   "sentence": "Can you open the window?",
+   "highlight": [
+    "window"
+   ],
+   "images": [
+    "ngsl-window"
+   ]
+  },
+  {
+   "id": "daily-187",
+   "sentence": "Who is your doctor?",
+   "highlight": [
+    "doctor"
+   ],
+   "images": [
+    "health-worker"
+   ]
+  },
+  {
+   "id": "daily-188",
+   "sentence": "Do you have insurance?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-189",
+   "sentence": "Hold my hand.",
+   "highlight": [
+    "hand"
+   ],
+   "images": [
+    "hand-with-fingers-splayed"
+   ]
+  },
+  {
+   "id": "daily-190",
+   "sentence": "Your blood pressure is high.",
+   "highlight": [
+    "blood"
+   ],
+   "images": [
+    "drop-of-blood"
+   ]
+  },
+  {
+   "id": "daily-191",
+   "sentence": "Breathe in.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-192",
+   "sentence": "I will give you a shot.",
+   "highlight": [
+    "shot"
+   ],
+   "images": [
+    "syringe"
+   ]
+  },
+  {
+   "id": "daily-193",
+   "sentence": "Take this medicine every morning.",
+   "highlight": [
+    "medicine"
+   ],
+   "images": [
+    "pill"
+   ]
+  },
+  {
+   "id": "daily-194",
+   "sentence": "Are you feeling better?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-195",
+   "sentence": "My throat hurts.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-196",
+   "sentence": "My knee hurts.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-197",
+   "sentence": "Is your mother here?",
+   "highlight": [
+    "mother"
+   ],
+   "images": [
+    "new-woman"
+   ]
+  },
+  {
+   "id": "daily-198",
+   "sentence": "Where do you live?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-199",
+   "sentence": "Do you live in an apartment?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-200",
+   "sentence": "How many children do you have?",
+   "highlight": [
+    "child"
+   ],
+   "images": [
+    "child"
+   ]
+  },
+  {
+   "id": "daily-201",
+   "sentence": "The lights are off.",
+   "highlight": [
+    "light"
+   ],
+   "images": [
+    "ngsl-light-bulb"
+   ]
+  },
+  {
+   "id": "daily-202",
+   "sentence": "My phone is dead.",
+   "highlight": [
+    "phone"
+   ],
+   "images": [
+    "mobile-phone"
+   ]
+  },
+  {
+   "id": "daily-203",
+   "sentence": "Can you turn down the music?",
+   "highlight": [
+    "music"
+   ],
+   "images": [
+    "ngsl-musical-note"
+   ]
+  },
+  {
+   "id": "daily-204",
+   "sentence": "Don't be late.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-205",
+   "sentence": "I have a question.",
+   "highlight": [
+    "question"
+   ],
+   "images": [
+    "ngsl-red-question-mark"
+   ]
+  },
+  {
+   "id": "daily-206",
+   "sentence": "What does this word mean?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-207",
+   "sentence": "Read the next page.",
+   "highlight": [
+    "page"
+   ],
+   "images": [
+    "ngsl-page-with-curl"
+   ]
+  },
+  {
+   "id": "daily-208",
+   "sentence": "Draw a picture of your family.",
+   "highlight": [
+    "picture"
+   ],
+   "images": [
+    "ngsl-framed-picture"
+   ]
+  },
+  {
+   "id": "daily-209",
+   "sentence": "Work with your partner.",
+   "highlight": [
+    "work"
+   ],
+   "images": [
+    "office-building"
+   ]
+  },
+  {
+   "id": "daily-210",
+   "sentence": "Hand in your paper.",
+   "highlight": [
+    "paper"
+   ],
+   "images": [
+    "ngsl-page-with-curl"
+   ]
+  },
+  {
+   "id": "daily-211",
+   "sentence": "Clean your desk.",
+   "highlight": [
+    "clean"
+   ],
+   "images": [
+    "ngsl-broom"
+   ]
+  },
+  {
+   "id": "daily-212",
+   "sentence": "Line up, please.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-213",
+   "sentence": "It is time for lunch.",
+   "highlight": [
+    "time"
+   ],
+   "images": [
+    "alarm-clock"
+   ]
+  },
+  {
+   "id": "daily-214",
+   "sentence": "Do you want some juice?",
+   "highlight": [
+    "juice"
+   ],
+   "images": [
+    "cup-with-straw"
+   ]
+  },
+  {
+   "id": "daily-215",
+   "sentence": "This cake is delicious.",
+   "highlight": [
+    "cake"
+   ],
+   "images": [
+    "ngsl-birthday-cake"
+   ]
+  },
+  {
+   "id": "daily-216",
+   "sentence": "I don't eat pork.",
+   "highlight": [
+    "eat"
+   ],
+   "images": [
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "id": "daily-217",
+   "sentence": "Is there any sugar in it?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-218",
+   "sentence": "Cut the apple in half.",
+   "highlight": [
+    "apple"
+   ],
+   "images": [
+    "red-apple"
+   ]
+  },
+  {
+   "id": "daily-219",
+   "sentence": "Boil the water first.",
+   "highlight": [
+    "water"
+   ],
+   "images": [
+    "potable-water"
+   ]
+  },
+  {
+   "id": "daily-220",
+   "sentence": "Where can I buy a ticket?",
+   "highlight": [
+    "ticket"
+   ],
+   "images": [
+    "ticket"
+   ]
+  },
+  {
+   "id": "daily-221",
+   "sentence": "The next train leaves at six.",
+   "highlight": [
+    "train"
+   ],
+   "images": [
+    "train"
+   ]
+  },
+  {
+   "id": "daily-222",
+   "sentence": "Turn left after the bridge.",
+   "highlight": [
+    "bridge"
+   ],
+   "images": [
+    "ngsl-bridge-at-night"
+   ]
+  },
+  {
+   "id": "daily-223",
+   "sentence": "Go up the stairs.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-224",
+   "sentence": "The bank opens at nine.",
+   "highlight": [
+    "bank"
+   ],
+   "images": [
+    "ngsl-bank"
+   ]
+  },
+  {
+   "id": "daily-225",
+   "sentence": "I need to cash a check.",
+   "highlight": [
+    "cash"
+   ],
+   "images": [
+    "dollar-banknote"
+   ]
+  },
+  {
+   "id": "daily-226",
+   "sentence": "How much are the shoes?",
+   "highlight": [
+    "shoe"
+   ],
+   "images": [
+    "running-shoe"
+   ]
+  },
+  {
+   "id": "daily-227",
+   "sentence": "Do you have a smaller size?",
+   "highlight": [
+    "size"
+   ],
+   "images": [
+    "new-straight-ruler"
+   ]
+  },
+  {
+   "id": "daily-228",
+   "sentence": "Try it on.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-229",
+   "sentence": "It doesn't fit.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-230",
+   "sentence": "Can I pay by card?",
+   "highlight": [
+    "card"
+   ],
+   "images": [
+    "credit-card"
+   ]
+  },
+  {
+   "id": "daily-231",
+   "sentence": "Bring your ID.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-232",
+   "sentence": "Fill in your date of birth.",
+   "highlight": [
+    "fill in"
+   ],
+   "images": [
+    "writing-hand"
+   ]
+  },
+  {
+   "id": "daily-233",
+   "sentence": "The bathroom is down the hall.",
+   "highlight": [
+    "bathroom"
+   ],
+   "images": [
+    "toilet"
+   ]
+  },
+  {
+   "id": "daily-234",
+   "sentence": "The heat is not working.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-235",
+   "sentence": "The toilet is broken.",
+   "highlight": [
+    "toilet"
+   ],
+   "images": [
+    "toilet"
+   ]
+  },
+  {
+   "id": "daily-236",
+   "sentence": "The sink is leaking.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-237",
+   "sentence": "Lock the door.",
+   "highlight": [
+    "door"
+   ],
+   "images": [
+    "door"
+   ]
+  },
+  {
+   "id": "daily-238",
+   "sentence": "Take your umbrella.",
+   "highlight": [
+    "umbrella"
+   ],
+   "images": [
+    "umbrella"
+   ]
+  },
+  {
+   "id": "daily-239",
+   "sentence": "It is windy.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-240",
+   "sentence": "The roads are icy.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-241",
+   "sentence": "Your boss is here.",
+   "highlight": [
+    "boss"
+   ],
+   "images": [
+    "new-necktie"
+   ]
+  },
+  {
+   "id": "daily-242",
+   "sentence": "Take a lunch break.",
+   "highlight": [
+    "lunch"
+   ],
+   "images": [
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "id": "daily-243",
+   "sentence": "You are fired.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-244",
+   "sentence": "Put on your helmet.",
+   "highlight": [
+    "helmet"
+   ],
+   "images": [
+    "icons-rescue-workers-helmet"
+   ]
+  },
+  {
+   "id": "daily-245",
+   "sentence": "The box is heavy.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-246",
+   "sentence": "Lift with your legs.",
+   "highlight": [
+    "leg"
+   ],
+   "images": [
+    "leg"
+   ]
+  },
+  {
+   "id": "daily-247",
+   "sentence": "Call me tomorrow.",
+   "highlight": [
+    "call"
+   ],
+   "images": [
+    "telephone-receiver"
+   ]
+  },
+  {
+   "id": "daily-248",
+   "sentence": "Send me a text.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-249",
+   "sentence": "Do you have a dog?",
+   "highlight": [
+    "dog"
+   ],
+   "images": [
+    "dog"
+   ]
+  },
+  {
+   "id": "daily-250",
+   "sentence": "I am afraid of spiders.",
+   "highlight": [
+    "spider"
+   ],
+   "images": [
+    "icons-spider"
+   ]
+  },
+  {
+   "id": "daily-251",
+   "sentence": "She is pregnant.",
+   "highlight": [
+    "pregnant"
+   ],
+   "images": [
+    "ngsl-pregnant-woman"
+   ]
+  },
+  {
+   "id": "daily-252",
+   "sentence": "He is asleep.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-253",
+   "sentence": "I play the guitar.",
+   "highlight": [
+    "guitar"
+   ],
+   "images": [
+    "ngsl-guitar"
+   ]
+  },
+  {
+   "id": "daily-254",
+   "sentence": "We won the game.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-255",
+   "sentence": "Have fun!",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-256",
+   "sentence": "Dinner is ready.",
+   "highlight": [
+    "dinner"
+   ],
+   "images": [
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "id": "daily-257",
+   "sentence": "I'm full.",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-258",
+   "sentence": "Pass the salt.",
+   "highlight": [
+    "salt"
+   ],
+   "images": [
+    "ngsl-salt"
+   ]
+  },
+  {
+   "id": "daily-259",
+   "sentence": "That smells good.",
+   "highlight": [
+    "smell"
+   ],
+   "images": [
+    "nose"
+   ]
+  },
+  {
+   "id": "daily-260",
+   "sentence": "You look tired.",
+   "highlight": [
+    "tired"
+   ],
+   "images": [
+    "tired-face"
+   ]
+  },
+  {
+   "id": "daily-261",
+   "sentence": "What happened?",
+   "highlight": [],
+   "images": []
+  },
+  {
+   "id": "daily-262",
+   "sentence": "It was an accident.",
+   "highlight": [
+    "accident"
+   ],
+   "images": [
+    "ngsl-collision"
+   ]
+  },
+  {
+   "id": "daily-263",
+   "sentence": "Help! Fire!",
+   "highlight": [
+    "help"
+   ],
+   "images": [
+    "sos-button"
    ]
   }
  ]

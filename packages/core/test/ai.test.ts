@@ -4,15 +4,17 @@ import { chatComplete, generateImage, LlmError } from '../src/llm';
 import { judgeByRules } from '../src/match';
 import { index } from './fixtures';
 
-const rules = judgeByRules({ utteranceId: 'u', sentence: "Sorry, I'm running late.", lexicon: {}, index });
+// An idiom that expressions.ts does not list, so the rules get it wrong and
+// the AI layer has something to veto.
+const rules = judgeByRules({ utteranceId: 'u', sentence: "Sorry, I'm running errands.", lexicon: {}, index });
 const req = judgeRequestFor(rules, ['Hello.'], {}, index);
 
 describe('judge request', () => {
   it('sends only the sentence, word states of this sentence and candidate labels', () => {
     expect(req).toEqual({
-      sentence: "Sorry, I'm running late.",
+      sentence: "Sorry, I'm running errands.",
       recent_turns: ['Hello.'],
-      learner_lexicon: { sorry: 'unseen', run: 'unseen', late: 'unseen' },
+      learner_lexicon: { sorry: 'unseen', run: 'unseen', errands: 'unseen' },
       candidates: [{ id: 'person-running', label: 'person', words: ['run'], objects: ['person'] }],
     });
     const msgs = buildJudgeMessages(req);

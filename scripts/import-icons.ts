@@ -37,17 +37,6 @@ const VARIANT = /-(light|medium|medium-light|medium-dark|dark)$|facing-right/;
 const NOT_VOCAB =
   /^(flag-|regional-indicator|keycap|letter-|digit-|input-|japanese-|chart-|clock-|squared|button|arrow)|button$|-selector$/;
 
-/**
- * Tokens that describe *which* variant rather than *what the thing is*. They
- * stay in the full phrase ("blue book") but are not offered as a word on their
- * own, so that "blue" does not quietly become the word for a book.
- */
-const MODIFIER = new Set([
-  'light', 'medium', 'dark', 'blue', 'green', 'red', 'yellow', 'white', 'black',
-  'orange', 'purple', 'brown', 'grey', 'gray', 'pink', 'small', 'large', 'big',
-  'with', 'and', 'of', 'the', 'a', 'in', 'on', 'up', 'down', 'left', 'right',
-]);
-
 function svgFor(name: string): string {
   const icon = emoji.icons[name]!;
   const w = icon.width ?? emoji.width ?? 32;
@@ -90,36 +79,50 @@ for (const dir of readdirSync('content/packs')) {
 const catalogue = Object.keys(emoji.icons).filter((n) => !VARIANT.test(n) && !NOT_VOCAB.test(n));
 
 /**
- * A token that heads several different icons is a modifier, not a thing.
+ * Single words that may stand for a picture with a longer name.
  *
- * Counted across the whole catalogue rather than guessed: "hot" opens
- * hot-dog, hot-face, hot-beverage and hot-pepper, so indexing it alone makes
- * "It is hot" draw a hot dog — a confidently wrong picture, which teaches
- * worse than no picture at all. "soccer" opens only soccer-ball, so it names
- * that thing and nothing else, and is safe to index on its own.
+ * This used to be automatic (any word that appears in only one icon's name),
+ * and it taught nonsense: "floor" drew rolling-on-the-floor-laughing, "speak"
+ * drew speak-no-evil-monkey, "name" drew a name badge, "die" drew a game die.
+ * Whether a part of a name means the thing in the picture takes a person to
+ * decide, so the list is written by hand: word -> icon.
  */
-const shared = new Map<string, number>();
-for (const name of catalogue) {
-  for (const t of new Set(name.split('-'))) shared.set(t, (shared.get(t) ?? 0) + 1);
+const PART_NAMES: Record<string, string> = {
+  atm: 'atm-sign', baggage: 'baggage-claim', baguette: 'baguette-bread', ballet: 'ballet-shoes',
+  barber: 'barber-pole', birthday: 'birthday-cake', boxing: 'boxing-glove', carousel: 'carousel-horse',
+  chess: 'chess-pawn', christmas: 'christmas-tree', circus: 'circus-tent', clown: 'clown-face',
+  confused: 'confused-face', confetti: 'confetti-ball', couch: 'couch-and-lamp', curry: 'curry-rice',
+  euro: 'euro-banknote', fax: 'fax-machine', honey: 'honey-pot', kiwi: 'kiwi-fruit', lotion: 'lotion-bottle',
+  maple: 'maple-leaf', passport: 'passport-control', pea: 'pea-pod', pickup: 'pickup-truck',
+  playground: 'playground-slide', pan: 'shallow-pan-of-food', poultry: 'poultry-leg', puzzle: 'puzzle-piece',
+  recycling: 'recycling-symbol', santa: 'santa-claus', sewing: 'sewing-needle', sleepy: 'sleepy-face',
+  sneezing: 'sneezing-face', soccer: 'soccer-ball', takeout: 'takeout-box', teddy: 'teddy-bear',
+  yawning: 'yawning-face', yen: 'yen-banknote', hockey: 'ice-hockey', skate: 'ice-skate', corn: 'ear-of-corn',
+  lightning: 'cloud-with-lightning', palette: 'artist-palette', chick: 'baby-chick', mug: 'beer-mug',
+  pepper: 'bell-pepper', mushroom: 'brown-mushroom', blossom: 'cherry-blossom', lamp: 'couch-and-lamp',
+  mask: 'face-with-medical-mask', nest: 'empty-nest', folder: 'file-folder', projector: 'film-projector',
+  extinguisher: 'fire-extinguisher', fan: 'folding-hand-fan', clover: 'four-leaf-clover', fries: 'french-fries',
+  wheelchair: 'manual-wheelchair', haircut: 'person-getting-haircut', massage: 'person-getting-massage',
+  juggling: 'person-juggling', kneeling: 'person-kneeling', surfing: 'person-surfing', wrestling: 'person-wrestling',
+  bowing: 'person-bowing', beard: 'man-beard', bald: 'man-bald', vampire: 'man-vampire', zombie: 'man-zombie',
+  headscarf: 'woman-with-headscarf', turban: 'man-wearing-turban', helmet: 'rescue-workers-helmet',
+  medal: 'sports-medal', lantern: 'red-paper-lantern', triangle: 'red-triangle', coaster: 'roller-coaster',
+  vest: 'safety-vest', ruler: 'straight-ruler', microphone: 'studio-microphone', sandal: 'thong-sandal',
+  scooter: 'kick-scooter', swimsuit: 'one-piece-swimsuit', monocle: 'face-with-monocle', temple: 'hindu-temple',
+  battery: 'low-battery', wand: 'magic-wand', mechanic: 'mechanic', firefighter: 'firefighter',
+};
+const partOf = new Map<string, string[]>();
+for (const [word, icon] of Object.entries(PART_NAMES)) {
+  if (!emoji.icons[icon]) throw new Error(`PART_NAMES: no icon called ${icon}`);
+  partOf.set(icon, [...(partOf.get(icon) ?? []), word]);
 }
-const distinctive = (t: string) => (shared.get(t) ?? 0) === 1;
-/**
- * The last token is the head noun: "ice hockey" and "field hockey" are both
- * hockey, so letting them share the word costs nothing and losing it would
- * mean "He plays hockey" draws nothing at all. A leading token only earns the
- * word when it names this picture alone.
- */
-const nameable = (tokens: string[], i: number) =>
-  !MODIFIER.has(tokens[i]!) && tokens[i]!.length > 1 && (distinctive(tokens[i]!) || i === tokens.length - 1);
 
 const assets: Asset[] = [];
 for (const name of catalogue) {
   const tokens = name.split('-').filter(Boolean);
   const phrase = tokens.join(' ');
-  // The phrase always, plus any token that names this picture and no other.
-  // bestAsset also prefers an exact label match, so a dedicated `ball` picture
-  // still wins the word "ball" over an incidental token here.
-  const candidateWords = [...new Set([phrase, ...tokens.filter((_, i) => nameable(tokens, i))])];
+  // The full name always, plus the shorter names a person has approved.
+  const candidateWords = [...new Set([phrase, ...(partOf.get(name) ?? [])])];
   // Claim only the words nothing else answers yet. Claiming a covered word
   // too is how this pack quietly displaced better pictures: the curated
   // `person-swimming` is indexed as "swim", so an `icons-man-swimming` that

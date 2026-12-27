@@ -8,7 +8,7 @@ createServer((req, res) => {
     const { messages } = JSON.parse(body);
     const input = JSON.parse(messages.at(-1).content);
     let out;
-    if (/running late|give me a hand|take your time/i.test(input.sentence)) {
+    if (/the test was a dog/i.test(input.sentence)) {
       out = { image_id: null, highlight_words: [], dim_words: [], circle_targets: [], confidence: 0.8, fallback: 'no_match' };
     } else {
       const c = input.candidates[0];

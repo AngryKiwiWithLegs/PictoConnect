@@ -9,6 +9,10 @@ PictoConnect fixes that in two steps:
 1. **The Bridge (communicate now).** The English speaker says a sentence. The phone instantly shows it with pictures, so the other person understands.
 2. **The Ladder (learn over time).** Every word met in conversation is saved. The learner slowly builds their own English, one small step at a time.
 
+| A lesson | I want to say | My words |
+|---|---|---|
+| <img src="docs/images/lesson.png" width="240" alt="The sentence “Does your arm hurt?” with a picture of an arm, and three large buttons: yes, didn't understand, no"> | <img src="docs/images/i-want-to-say.png" width="240" alt="A board of picture buttons such as It hurts, I need a doctor, Where is the toilet"> | <img src="docs/images/my-words.png" width="240" alt="The words met so far, each with its picture"> |
+
 The app only ever processes **English and pictures**. The learner's own language never goes through any model, so PictoConnect works the same for *any* language with no translation or setup.
 
 ---
@@ -23,7 +27,7 @@ The app only ever processes **English and pictures**. The learner's own language
 4. **The learner answers without reading:**
    - **✓** I understand
    - **✗** No
-   - **Didn't understand**: the sentence is read again slowly, focused on the key word
+   - **Didn't understand**: the whole sentence is read again, slowly
    - **?**: add a question mark to a picture
    - **Draw**: a shared drawing board for both people (with undo and clear)
 
@@ -32,7 +36,7 @@ The app only ever processes **English and pictures**. The learner's own language
 
 ### Other features
 
-- **I want to say.** A board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
+- **I want to say.** A picture board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
 - **Help card.** Opens and reads aloud: *"I don't speak English. Please use pictures, or ask me yes or no questions."*
 - **My words.** Every word the learner has met, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
 - **Practice with spaced review.** Picture–word matching, scheduled with a proven spaced-repetition method (FSRS), so words come back right before they'd be forgotten.
@@ -48,7 +52,9 @@ The app only ever processes **English and pictures**. The learner's own language
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
 3. Open PictoConnect. No account or extra app needed.
 
-The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version.
+If the releases page is empty, no version has been published yet; use the steps in *Run from source* below.
+
+The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version, so it asks for no internet consent and hides the buttons that need AI (photo labeling, in-app microphone).
 
 **iPhone:** Apple doesn't allow installing apps from outside the App Store without a paid developer account, so there is no iPhone download. iPhone users can run the app through Expo Go using the steps below.
 
@@ -119,9 +125,19 @@ More examples are in [`eval/sentences.json`](eval/sentences.json).
 
 ## Privacy
 
-- The learner's **drawings, words, practice history and recordings stay on the phone**. Nothing is uploaded.
-- When AI is on, each request sends only **the English sentence**, the learning status of its words, and the names of possible pictures. Never anything that identifies the learner.
-- Cloud AI features only run after the user agrees on the consent screen.
+- The learner's **word list, practice cards and history stay on the phone** and are never uploaded. *My data* exports or deletes them.
+- The downloadable app has no server, so **nothing leaves the phone at all**.
+- If you run it with a server and AI, and the user agrees on the consent screen, each feature sends only what it needs:
+
+  | Feature | What is sent | When |
+  |---|---|---|
+  | Picture check | The English sentence, the learning status of its words, the names of possible pictures | After each sentence |
+  | In-app microphone | A short audio clip of what was said | While the microphone is on |
+  | Photo labeling | That one photo | When the tutor takes one |
+  | Drawing recognition | The lines on the board | When someone taps the sparkle button |
+  | Whole-sentence picture | The English sentence | When someone asks for it |
+
+  Your own server also keeps the lesson (sentences, answers, drawings) in memory while it is running, never on disk, and forgets it about ten minutes after the phone leaves.
 - Conversations might involve sensitive topics (health, family), and learners may be minors. **Before real use, check your AI provider's terms** to make sure API data isn't used for training. If you're unsure, leave the key empty.
 
 ---
@@ -145,7 +161,7 @@ apps/mobile        The phone app (Expo: iOS, Android, and web)
 content/packs      Picture packs (Microsoft Fluent Emoji)
 content/wordlists  Everyday English word lists and lists of words still missing pictures
 eval               Test sentences and a script that scores picture matching
-e2e                End-to-end tests for the server
+e2e                End-to-end test: the web build, the server and a stand-in AI model
 docs               Product plan, architecture, roadmap, AI provider notes
 ```
 
@@ -158,14 +174,21 @@ npm run eval         # score the built-in rules on the test sentences (free, off
 npm run eval -- --ai # rules + AI (uses the model in apps/server/.env)
 ```
 
+The end-to-end test drives a whole lesson in a browser; see [`e2e/README.md`](e2e/README.md).
+
 `npm run eval` reports whether the right word was highlighted, whether too many words were highlighted, whether the pictures were right, coverage, and how often a **wrong** picture was shown (the worst kind of mistake).
 
-The built-in rules currently score **95% on 63 sentences**. The 3 misses are all idioms, which is exactly what the AI layer is for. This number is **optimistic**: the test sentences and the pictures were made at the same time, and real conversations will use many words the library doesn't have yet.
+The eval uses the same four picture packs as the app. It covers 330 sentences and the built-in rules currently get all of them right, but read that as a **regression check, not a score**: the labels were corrected while the rules were being fixed.
+
+The fairer number comes from 79 everyday sentences written before looking at any result: about **5% showed a wrong picture**, down from about 13% before the word-by-word review (December 2026). Roughly a third of everyday sentences show no picture at all, by design: no picture is better than a wrong one.
+
+To fix a wrong picture, edit `packages/core/src/curation.ts` (single words) or `packages/core/src/expressions.ts` (phrases such as "running late"), then add the sentence to `eval/sentences.json`. Don't edit the generated `pack.json` files; rebuilding a pack would undo it.
 
 ## Known limitations
 
 - Pictures are placeholder emoji, so some words have no picture or only a rough stand-in.
-- Without AI, idioms can get literal pictures.
+- Without AI, idioms that aren't on the built-in list can still get literal pictures.
+- It has not yet been tested with real learners.
 - Text-to-speech voices vary by device.
 - Not done yet: dedicated speech recognition on the phone, importing a teacher's own picture library, and fully offline dictation.
 
@@ -180,6 +203,4 @@ The built-in rules currently score **95% on 63 sentences**. The 3 misses are all
 
 ## License
 
-No open-source license has been chosen yet. See [LICENSE.md](LICENSE.md).
-
-*Note: the files in `docs/` are currently written in Chinese.*
+The code is public to read but **not open source**: all rights reserved. Ask before copying, modifying or redistributing it. Pictures and word lists keep their own licenses. See [LICENSE.md](LICENSE.md).

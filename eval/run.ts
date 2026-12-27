@@ -11,6 +11,7 @@ import {
   applyJudge,
   buildIndex,
   buildJudgeMessages,
+  CURATION,
   chatComplete,
   evaluateGate1,
   judgeByRules,
@@ -34,9 +35,14 @@ interface Case {
 
 const root = new URL('..', import.meta.url);
 const read = (p: string) => readFileSync(new URL(p, root), 'utf8');
-const pack = JSON.parse(read('content/packs/dev-core/pack.json')) as ContentPack;
+// The same packs, in the same order, with the same corrections as the app
+// (apps/mobile/src/content.ts). This used to load dev-core alone, which hid
+// every wrong picture the three larger packs were showing people.
+const packs = ['dev-core', 'ngsl-core', 'newcomer-core', 'icons-all'].map(
+  (id) => JSON.parse(read(`content/packs/${id}/pack.json`)) as ContentPack,
+);
 const { cases } = JSON.parse(read('eval/sentences.json')) as { cases: Case[] };
-const index = buildIndex([pack]);
+const index = buildIndex(packs, CURATION);
 
 const useAi = process.argv.includes('--ai');
 const envFile = new URL('apps/server/.env', root);

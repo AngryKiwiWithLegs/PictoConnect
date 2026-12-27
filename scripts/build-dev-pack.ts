@@ -92,6 +92,8 @@ const ROWS: Row[] = [
   ['nauseated-face', 'face', ['nausea', 'vomit'], 'feeling', ['clinic']],
   ['adhesive-bandage', 'bandage', ['bandage'], 'object', ['clinic']],
   ['ambulance', 'ambulance', ['ambulance', 'emergency'], 'object', ['clinic', 'emergency']],
+  ['sos-button', 'help', ['help'], 'action', ['clinic', 'emergency']],
+  ['glasses', 'glasses', ['glasses'], 'object', ['clothes']],
   ['tooth', 'tooth', ['tooth', 'dentist'], 'body', ['clinic', 'body']],
   ['ear', 'ear', ['ear', 'hear', 'listen'], 'body', ['body'], ['hear', 'listen']],
   ['eye', 'eye', ['eye', 'see', 'look'], 'body', ['body'], ['see', 'look']],

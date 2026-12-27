@@ -25,7 +25,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation
 
-- This app deliberately does **not** use Expo Router. `src/App.tsx` is a small state machine: the session screen appears because a connection happened (the moment the tutor connects, the screen switches by itself), not because someone tapped a menu item.
+- This app deliberately does **not** use Expo Router. `src/App.tsx` is a small state machine: one phone, one home screen, and each home button opens one screen. There is no pairing and no role to pick.
 - Screens live in `src/screens/`, shared UI in `src/ui/`, networking in `src/net/`. Shared logic lives in `packages/core` (no React, no Expo), so it can be unit-tested and reused by the relay.
 - Learner-facing screens use icons, color, sound and vibration only; never add text the learner must read to operate the app. English content (words, sentences) is the exception.
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { evaluateGate2, lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@pictoconnect/core';
+import { hasServer } from '../config';
 import { deleteAllLearnerData, exportAllLearnerData, loadPracticeOpens, loadSessionSummaries } from '../storage';
 import { color as c, radius } from '../theme';
 import { Icon, type IconName } from '../ui/Icon';
@@ -110,21 +111,23 @@ export function MyData({ lexicon, onBack, onDeleted, cloudConsent, onCloudConsen
           </Text>
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Internet AI helpers</Text>
-          <Text style={styles.cardBody}>
-            {cloudConsent
-              ? 'On — speech, photos and drawings may be sent to an AI service to help with this lesson.'
-              : 'Off — everything stays on this phone; speech text, photo labeling, and drawing recognition are unavailable.'}
-          </Text>
-          <Pressable
-            onPress={() => onCloudConsent(!cloudConsent)}
-            style={({ pressed }) => [styles.toggleBtn, pressed && { opacity: 0.75 }]}
-            testID="toggle-cloud-consent"
-          >
-            <Text style={styles.toggleBtnText}>{cloudConsent ? 'Turn off' : 'Turn on'}</Text>
-          </Pressable>
-        </View>
+        {hasServer() ? (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>Internet AI helpers</Text>
+            <Text style={styles.cardBody}>
+              {cloudConsent
+                ? 'On — speech, photos and drawings may be sent to an AI service to help with this lesson.'
+                : 'Off — everything stays on this phone; speech text, photo labeling, and drawing recognition are unavailable.'}
+            </Text>
+            <Pressable
+              onPress={() => onCloudConsent(!cloudConsent)}
+              style={({ pressed }) => [styles.toggleBtn, pressed && { opacity: 0.75 }]}
+              testID="toggle-cloud-consent"
+            >
+              <Text style={styles.toggleBtnText}>{cloudConsent ? 'Turn off' : 'Turn on'}</Text>
+            </Pressable>
+          </View>
+        ) : null}
 
         {!loaded ? <Text style={styles.loading}>Loading…</Text> : null}
 

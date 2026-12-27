@@ -57,7 +57,9 @@ function ResponseButton({
           { opacity: ring, transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, 1.18] }) }] },
         ]}
       />
-      <Animated.View style={{ transform: [{ scale }] }}>
+      {/* Full width here too: without it the slot shrink-wraps this view and the
+          button's own width: '100%' collapses to the size of its icon. */}
+      <Animated.View style={{ width: '100%', transform: [{ scale }] }}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={label}

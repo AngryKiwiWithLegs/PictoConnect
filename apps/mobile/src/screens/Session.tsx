@@ -33,6 +33,8 @@ import { SessionView } from './SessionView';
 import { SnapCamera } from './SnapCamera';
 
 interface Props {
+  /** The app has a server and the user agreed to use it. Otherwise nothing leaves this phone. */
+  online: boolean;
   /** This phone's own word list — both sides of the lesson share it now. */
   lexicon: Lexicon;
   onLexicon: (lexicon: Lexicon) => void;
@@ -58,7 +60,7 @@ const MIN_SEGMENT_MS = 400;
 const MAX_SEGMENT_MS = 8000;
 const RECORDING_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 
-export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Props) {
+export function Session({ online, lexicon, onLexicon, onCard, onCardGone, onExit }: Props) {
   const sessionId = useRef(newId('s')).current;
   const lexRef = useRef(lexicon);
   lexRef.current = lexicon;
@@ -94,9 +96,10 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
   // Still a relay session even though nobody else joins it: the AI helpers
   // (speech-to-text, the judge, photo labelling, scene drawing) are served
   // only to a live room, so this is what authorises them. No code, no QR,
-  // no waiting — and with no network it simply falls back to the local
+  // no waiting. Without a server, or if the user said no to the internet
+  // helpers, the session never connects. With no network it simply falls back to the local
   // rules layer, which is the whole bridge minus the AI polish.
-  const conn = useSession({ mode: 'create' }, 'tutor', onEnvelope);
+  const conn = useSession({ mode: online ? 'create' : 'local' }, 'tutor', onEnvelope);
   const { session } = conn;
   const [ai, setAi] = useState(false);
   const [stt, setStt] = useState(false);
@@ -448,7 +451,8 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
               <Icon name="words" size={18} color={c.muted} />
               <Text style={styles.knownText}>{known}</Text>
             </View>
-            <IconButton icon="snap" label="snap a photo" size={40} onPress={() => setSnapOpen(true)} testID="snap-open" />
+            {/* A photo is only useful once the AI has named what is in it. */}
+            {ai ? <IconButton icon="snap" label="snap a photo" size={40} onPress={() => setSnapOpen(true)} testID="snap-open" /> : null}
             <IconButton
               icon={session.paused ? 'play' : 'pause'}
               label={session.paused ? 'resume' : 'pause'}
@@ -520,27 +524,30 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
                 ? listening
                   ? 'Listening — pictures appear as you pause between sentences.'
                   : 'Tap the mic and talk, or type a short sentence.'
-                : 'Say a short sentence (the mic needs an AI key with speech-to-text — see docs/ai-providers.md).'}
+                : 'Type a short sentence, or use the microphone on your keyboard.'}
             </Text>
           )
         }
         tutorDock={
           <View style={styles.dock}>
-            <IconButton
-              icon={listening ? 'stop' : 'mic'}
-              label={listening ? 'stop listening' : 'start listening (microphone)'}
-              onPress={toggleListening}
-              disabled={session.paused}
-              size={48}
-              bg={listening ? c.no : c.surface}
-              fg={listening ? '#fff' : c.ink}
-              testID="mic"
-            />
+            {/* Without speech-to-text this button would record and then show nothing. */}
+            {stt ? (
+              <IconButton
+                icon={listening ? 'stop' : 'mic'}
+                label={listening ? 'stop listening' : 'start listening (microphone)'}
+                onPress={toggleListening}
+                disabled={session.paused}
+                size={48}
+                bg={listening ? c.no : c.surface}
+                fg={listening ? '#fff' : c.ink}
+                testID="mic"
+              />
+            ) : null}
             <TextInput
               value={text}
               onChangeText={setText}
               onSubmitEditing={submit}
-              placeholder={session.paused ? 'Paused' : listening ? 'Listening…' : 'Type, dictate, or tap the mic'}
+              placeholder={session.paused ? 'Paused' : listening ? 'Listening…' : stt ? 'Type, or tap the mic' : 'Type a sentence'}
               placeholderTextColor={c.faint}
               editable={!session.paused}
               returnKeyType="send"

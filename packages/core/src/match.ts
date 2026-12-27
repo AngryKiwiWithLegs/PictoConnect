@@ -2,6 +2,8 @@
 // (picture, circle, highlighted words) in well under a millisecond, with no
 // network. The AI judge (ai.ts) may refine the frame a moment later.
 
+import { curatePacks, type Curation } from './curation';
+import { EXPRESSIONS, expressionAt } from './expressions';
 import { isFunctionWord, isQuestion, isQuestionWord, lemmatize, tokenize } from './text';
 import type { Asset, CircleTarget, Concept, ContentPack, Lexicon, MasteryState } from './types';
 
@@ -10,10 +12,15 @@ export interface PackIndex {
   byId: Map<string, Asset>;
 }
 
-export function buildIndex(packs: ContentPack[]): PackIndex {
+/**
+ * `curation` is a person's word-by-word corrections of the packs (see
+ * curation.ts). The app and the eval must pass the same one, or the eval
+ * measures something nobody uses.
+ */
+export function buildIndex(packs: ContentPack[], curation?: Curation): PackIndex {
   const byWord = new Map<string, Asset[]>();
   const byId = new Map<string, Asset>();
-  for (const pack of packs) {
+  for (const pack of curation ? curatePacks(packs, curation) : packs) {
     for (const asset of pack.assets) {
       if (asset.review === 'rejected') continue;
       byId.set(asset.id, asset);
@@ -24,6 +31,11 @@ export function buildIndex(packs: ContentPack[]): PackIndex {
         byWord.set(key, list);
       }
     }
+  }
+  // So "turn right" keeps its arrow in the word list and in practice, too.
+  for (const { lemma, picture } of EXPRESSIONS) {
+    const asset = picture ? byId.get(picture) : undefined;
+    if (asset) byWord.set(lemma, [asset]);
   }
   return { byWord, byId };
 }
@@ -90,14 +102,32 @@ export function analyze(sentence: string, index: PackIndex, lexicon: Lexicon) {
   const known = (w: string) => index.byWord.has(w) || w in lexicon;
   const lemmas = tokens.map((t) => (t.isWord ? lemmatize(t.base, known) : t.text));
   const units: Unit[] = [];
+  /** Tokens already spoken for by an expression that started earlier. */
+  const taken = new Set<number>();
 
   for (let i = 0; i < tokens.length; i++) {
+    if (taken.has(i)) continue;
     const tok = tokens[i]!;
     if (!tok.isWord) {
       units.push({ tokens: [i], lemma: tok.text, kind: 'punct', imageable: false, state: 'unseen', concept: null });
       continue;
     }
-    const next = tokens[i + 1];
+    const found = expressionAt(tokens, i);
+    if (found && !found.tokens.some((t) => taken.has(t))) {
+      const { lemma, picture } = found.expression;
+      const asset = picture ? index.byId.get(picture) : undefined;
+      units.push({
+        tokens: found.tokens,
+        lemma,
+        kind: 'content',
+        imageable: !!asset,
+        state: lexicon[lemma]?.state ?? 'unseen',
+        concept: asset ? 'action' : null,
+      });
+      for (const t of found.tokens) taken.add(t);
+      continue;
+    }
+    const next = taken.has(i + 1) ? undefined : tokens[i + 1];
     if (next?.isWord) {
       const phrase = [`${lemmas[i]} ${lemmas[i + 1]}`, `${tok.lower} ${next.lower}`].find((p) => index.byWord.has(p));
       if (phrase) {
@@ -266,7 +296,7 @@ export function withAsset(frame: Frame, assetId: string, index: PackIndex, lexic
   const asset = index.byId.get(assetId);
   if (!asset) return frame;
   const { tokens, units } = analyze(frame.sentence, index, lexicon);
-  const shown = units.filter((u) => u.kind === 'content' && asset.words.includes(u.lemma)).map((u) => u.lemma);
+  const shown = units.filter((u) => u.kind === 'content' && index.byWord.get(u.lemma)?.some((a) => a.id === assetId)).map((u) => u.lemma);
   const keep = frame.highlight.filter((l) => shown.includes(l));
   const highlight = keep.length ? keep : shown.slice(0, 1);
   return {

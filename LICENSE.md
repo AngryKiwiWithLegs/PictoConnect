@@ -1,10 +1,8 @@
 # License
 
-**Code** (everything under `packages/`, `apps/`, `scripts/`, `eval/`, `docs/`): © the project owner, all rights reserved for now. No open-source license has been chosen yet — this file exists so that absence is a recorded, deliberate state rather than an oversight. `docs/product-plan.md`'s own copyright-and-licensing section (Copyright and content safety) leaves the question open pending a decision by the project owner; this project is not yet published or distributed outside the tutor/learner pairs it was built for, so an open-source choice is not urgent, but it should not default to "none decided" forever. When ready to decide, common options for a project like this:
+**Code** (everything under `packages/`, `apps/`, `scripts/`, `eval/`, `docs/`): © 2026 AngryKiwiWithLegs. All rights reserved.
 
-- **MIT / Apache-2.0** — if the goal is wide reuse by other tutors or developers.
-- **AGPL-3.0** — if the goal is wide reuse while requiring any hosted fork to stay open.
-- **All rights reserved (status quo)** — if the project stays private to its own deployments.
+The source is public so that it can be read. That is not permission to copy, modify, redistribute or use it commercially; for any of those, ask the owner first. Installing and using the app as released by the owner is fine. (Decided 2026-12-27.)
 
 **Word lists** (`content/wordlists/`): the New General Service List is used
 under **CC BY-SA 4.0**. Two obligations come with it and are not optional:

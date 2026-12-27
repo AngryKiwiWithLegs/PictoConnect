@@ -23,7 +23,7 @@ const POINTS: { icon: IconName; text: string }[] = [
   { icon: 'guess', text: 'It can look at a drawing on the shared board and guess what it shows.' },
   { icon: 'guess', text: 'And the tutor can ask it to draw a brand-new picture of a whole sentence, not just one word — that picture is made by the internet service, not taken from this phone.' },
   { icon: 'send', text: 'To do those things, it sends only a short audio clip, a photo, a drawing, or the sentence text — never the learner\'s saved word list.' },
-  { icon: 'clear', text: 'The company that helps with this does not keep that audio or those photos afterward, and does not use them to train its own AI.' },
+  { icon: 'clear', text: 'Another company\'s service handles those. Before you agree, ask the person who set this app up which company it is, and whether it keeps what it receives or trains its AI on it.' },
   { icon: 'learner', text: 'If the learner is a minor, a parent or guardian should be the one to decide this, not the learner alone.' },
   { icon: 'words', text: 'Choosing "Not now" still gives full use of the app — only these internet AI helpers turn off, everything else works the same from this phone alone.' },
 ];

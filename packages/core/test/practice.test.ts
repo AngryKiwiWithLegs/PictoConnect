@@ -26,6 +26,14 @@ describe('pickDistractors', () => {
     const picks = pickDistractors(dog, 8, [...index.byId.values()]);
     expect(picks.some((p) => p.id === dog.id)).toBe(false);
   });
+
+  it('never offers the same drawing twice, or another picture for the same word', () => {
+    const dog = { ...asset('dog'), svg: '<svg>dog</svg>' };
+    const twin = { ...asset('cat'), id: 'dog-from-another-pack', words: ['puppy'], svg: '<svg>dog</svg>' };
+    const poodle = { ...asset('cat'), id: 'poodle', words: ['dog'], svg: '<svg>poodle</svg>' };
+    const cats = ['cat-1', 'cat-2'].map((id) => ({ ...asset('cat'), id, svg: '<svg>cat</svg>' }));
+    expect(pickDistractors(dog, 5, [dog, twin, poodle, ...cats]).map((a) => a.svg)).toEqual(['<svg>cat</svg>']);
+  });
 });
 
 describe('buildChoices', () => {

@@ -42,7 +42,9 @@ Run it once for each model and compare: whether the highlighted word is right, t
 
 ## Privacy rules (this matters more than saving money)
 
-**Sent with each call**: the English sentence the tutor said, the state of the content words in it (unseen / learning / mastered), and the candidate pictures' labels. **Never sent**: the learner's drawings, cards, full word bank, recordings, photos or any identifying information.
+**Sent with each picture check**: the English sentence the tutor said, the state of the content words in it (unseen / learning / mastered), and the candidate pictures' labels. **Never sent**: the learner's cards, full word bank or practice history.
+
+Three features send something else, each only when a person uses it: the in-app microphone sends the audio clip, photo labeling sends that photo, and the sparkle button on the drawing board sends the drawing.
 
 Free quotas often use your data to train models, and the plan says this is "not accepted in principle". So go in two steps:
 
