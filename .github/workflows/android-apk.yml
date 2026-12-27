@@ -38,6 +38,10 @@ jobs:
           java-version: 17
 
       - uses: android-actions/setup-android@v3
+        with:
+          # The default list includes "tools", which Google has removed, so the
+          # default makes every build fail here.
+          packages: platform-tools
 
       - name: Install dependencies
         run: npm ci
