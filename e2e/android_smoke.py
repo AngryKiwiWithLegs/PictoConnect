@@ -23,12 +23,13 @@ def adb(*args, check=True, binary=False):
 
 
 def screen():
+    adb('shell', 'rm', '-f', '/sdcard/ui.xml')
     adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml', check=False)
     xml = adb('shell', 'cat', '/sdcard/ui.xml', check=False)
     return list(ET.fromstring(xml).iter('node')) if xml.startswith('<?xml') else []
 
 
-def find(match, timeout=30):
+def find(match, timeout=30, quiet=False):
     end = time.time() + timeout
     while True:
         nodes = screen()
@@ -40,7 +41,10 @@ def find(match, timeout=30):
             if n.get('resource-id') == 'android:id/aerr_wait':
                 tap_node(n)
         if time.time() > end:
+            if quiet:
+                raise AssertionError(match)
             shot('failed')
+            print(adb('logcat', '-d', '-b', 'crash')[-3000:], adb('shell', 'dumpsys window | grep mCurrentFocus', check=False))
             seen = [n.get('resource-id') or n.get('content-desc') or n.get('text') for n in nodes]
             raise AssertionError(f'"{match}" is not on the screen. On it: {[s for s in seen if s]}')
         time.sleep(1)
@@ -56,9 +60,16 @@ def tap(match):
     time.sleep(1)
 
 
-def back():
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-    time.sleep(1)
+def back_to(match):
+    # The first press may only close the keyboard.
+    for last in (False, True):
+        adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+        time.sleep(1)
+        try:
+            return find(match, 20 if last else 3, quiet=not last)
+        except AssertionError:
+            if last:
+                raise
 
 
 def shot(name):
@@ -75,15 +86,21 @@ def say(sentence, picture):
 
 def main(apk):
     adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable')
+    # Emulators have a hardware keyboard; show the on-screen one too, since it can cover the buttons.
+    adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '1')
     adb('install', '-r', apk)
     adb('logcat', '-c')
 
     print('First start')
     adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
-    find('onboarding-stage', 60)
+    # The first-run demo moves all the time, and uiautomator can only read a screen that stands still. So this taps the
+    # middle of the screen once per scene, as a person would, and looks again on the home screen.
+    time.sleep(15)
     shot('1-first-run')
+    width, height = map(int, re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1])
     for _ in range(3):
-        tap('onboarding-stage')
+        adb('shell', 'input', 'tap', str(width // 2), str(height // 2))
+        time.sleep(2)
     find('start-session')
     shot('2-home')
 
@@ -97,16 +114,14 @@ def main(apk):
     shot('4-lost')
     tap('say-board')
     shot('5-i-want-to-say')
-    back()
-    find('sentence-input')
-    back()
-    find('start-session')
+    back_to('sentence-input')
+    back_to('start-session')
 
     print('The words are still there after closing the app')
     tap('cards')
     find('.*water.*')
     shot('6-my-words')
-    back()
+    back_to('my-data')
     tap('my-data')
     find('about')
     shot('7-my-data')
