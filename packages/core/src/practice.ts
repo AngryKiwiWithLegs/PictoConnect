@@ -57,9 +57,16 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
  * the target's concept or a scene over unrelated ones — "put cat as the distractor for dog,
  * not car, so a correct answer means something". Falls back to whatever's left if the pack is too
  * small to find enough close distractors.
+ *
+ * The packs overlap, so the same drawing exists under several ids. A distractor
+ * never looks like the target or another choice, and never stands for a word
+ * the target also stands for: both would mark a right answer as wrong.
  */
 export function pickDistractors(target: Asset, count: number, allAssets: Asset[], rand: () => number = Math.random): Asset[] {
-  const pool = allAssets.filter((a) => a.id !== target.id && a.review !== 'rejected');
+  const looks = (a: Asset) => a.svg ?? a.uri ?? a.id;
+  const pool = allAssets.filter(
+    (a) => a.id !== target.id && a.review !== 'rejected' && looks(a) !== looks(target) && !a.words.some((w) => target.words.includes(w)),
+  );
   const sharesScene = (a: Asset) => a.scenes.some((s) => target.scenes.includes(s));
   // "object" alone doesn't tell a cup from a car — concept is too broad to
   // rank on its own, so the scene (the actual "category" a tutor would mean,
@@ -72,6 +79,7 @@ export function pickDistractors(target: Asset, count: number, allAssets: Asset[]
   const out: Asset[] = [];
   for (const a of ranked) {
     if (out.length >= count) break;
+    if (out.some((o) => looks(o) === looks(a))) continue;
     out.push(a);
   }
   return out;

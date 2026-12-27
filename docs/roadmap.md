@@ -22,6 +22,7 @@ Two people share one phone, like a "translator with pictures", with no more pair
 - [x] Drawing-board color changed from "which phone" to a switchable pen at the top; the color still shows who drew it
 - [x] The app still opens a relay room with only itself in it: the server's AI endpoints only serve "rooms with someone in them"; this is how authorization works, not pairing
 - [x] Fixed two leftovers from two phones (2026-12-27): ✓ ✗ Didn't get it now tells the speaker what to do next and turns the swap button red, and a line keeps the colour of the pen that drew it
+- [x] "Point at the right picture" and practice no longer offer the same drawing twice under two ids (2026-12-27)
 - [x] Without consent the lesson never connects to the relay (2026-12-27)
 - [ ] Two people taking turns on the same screen: test whether the pace feels smooth (handing the phone over, who presses ✓ first)
 
