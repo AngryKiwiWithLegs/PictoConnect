@@ -20,11 +20,14 @@ elif [ -e "$KEY" ] || [ -e "$PASS" ]; then
   echo "Only one of the two files is in $DIR. Put back the missing one from your backup." >&2
   exit 1
 else
-  # If GitHub already has a key, a new one would not match the released app.
-  if [ -z "${PICTOCONNECT_SKIP_UPLOAD:-}" ] &&
-    GH_TOKEN="$(gh auth token --user "${REPO%%/*}")" gh secret list --repo "$REPO" | grep -q '^ANDROID_KEYSTORE_BASE64'; then
-    echo "GitHub already has a signing key, but it is not in $DIR. Restore it from your backup; do not make a new one." >&2
-    exit 1
+  # If GitHub already has a key, a new one would not match the released app. Not being able to look also stops here.
+  if [ -z "${PICTOCONNECT_SKIP_UPLOAD:-}" ]; then
+    SECRETS="$(GH_TOKEN="$(gh auth token --user "${REPO%%/*}")" gh secret list --repo "$REPO")" ||
+      { echo "Could not ask GitHub whether a key exists. Nothing was made; try again when online." >&2; exit 1; }
+    if grep -q '^ANDROID_KEYSTORE_BASE64' <<< "$SECRETS"; then
+      echo "GitHub already has a signing key, but it is not in $DIR. Restore it from your backup; do not make a new one." >&2
+      exit 1
+    fi
   fi
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
