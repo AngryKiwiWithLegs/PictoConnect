@@ -1,0 +1,23 @@
+name: Something doesn't work
+description: The app doesn't install, stops, or behaves strangely
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out names, health details and anything else that is private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Samsung Galaxy A15, Android 14
+  - type: input
+    id: version
+    attributes:
+      label: PictoConnect version
+      description: At the bottom of the "My data" screen

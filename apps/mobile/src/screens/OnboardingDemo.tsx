@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  soundRing: { position: 'absolute', width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: c.focus, top: '62%' },
+  soundRing: { position: 'absolute', width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: c.focus, top: 90 },
   fingerWrap: { marginTop: 4 },
   fingerOverlay: { position: 'absolute' },
   respondRow: { flexDirection: 'row', gap: 20 },

@@ -30,7 +30,8 @@ Two people share one phone, like a "translator with pictures", with no more pair
 
 Goal: use it with my classmate two or three times a week, with the Bridge holding up in real situations.
 
-- [ ] Get it running on a real phone (Expo Go), and note where it gets stuck the first time
+- [x] A signed Android app with its own icon that installs without Expo Go, tried on an emulator before each release (2026-12-27)
+- [ ] Get it running on a real phone (the Android app or Expo Go), and note where it gets stuck the first time
 - [ ] Get an Agnes key, run `npm run eval -- --ai`, and note the four metrics and latency; confirm the model name and data policy (see ai-providers.md)
 - [ ] Pin down the 2–3 scenes my classmate needs most and fill in pictures by scene (pick from Fluent Emoji first, and record gaps)
 - [x] **Swap and missing-picture log**: log each no_match and "Swap picture" locally (only the English sentence and picture id), exportable as a list, as a to-do for filling pictures; later it could turn straight into GitHub issues

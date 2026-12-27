@@ -7,7 +7,7 @@ Many languages, such as Rohingya, aren't covered by Google Translate, voice assi
 PictoConnect fixes that in two steps:
 
 1. **The Bridge (communicate now).** The English speaker says a sentence. The phone instantly shows it with pictures, so the other person understands.
-2. **The Ladder (learn over time).** Every word met in conversation is saved. The learner slowly builds their own English, one small step at a time.
+2. **The Ladder (learn over time).** Every word the learner responds to in conversation is saved. The learner slowly builds their own English, one small step at a time.
 
 | A lesson | I want to say | My words |
 |---|---|---|
@@ -38,7 +38,7 @@ The app only ever processes **English and pictures**. The learner's own language
 
 - **I want to say.** A picture board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
 - **Help card.** Opens and reads aloud: *"I don't speak English. Please use pictures, or ask me yes or no questions."*
-- **My words.** Every word the learner has met, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
+- **My words.** Every word the learner has responded to, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
 - **Practice with spaced review.** Picture–word matching, scheduled with a proven spaced-repetition method (FSRS), so words come back right before they'd be forgotten.
 - **Missing-pictures list.** Records sentences that got no picture or needed a swap, so the picture library can be improved.
 - **AI extras (optional, need consent):** recognizing a drawing and suggesting possible words, labeling a photo the tutor takes, and drawing one picture for a whole sentence.
@@ -48,13 +48,13 @@ The app only ever processes **English and pictures**. The learner's own language
 
 ## Download (Android)
 
-1. On your Android phone, open the [latest release](https://github.com/AngryKiwiWithLegs/PictoConnect/releases/latest) and download the `PictoConnect-....apk` file.
+1. On your Android phone (Android 7 or newer), open the [latest release](https://github.com/AngryKiwiWithLegs/PictoConnect/releases/latest) and download the `PictoConnect-....apk` file.
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
 3. Open PictoConnect. No account or extra app needed.
 
-If the releases page is empty, no version has been published yet; use the steps in *Run from source* below.
+To update, install the newer file on top; the learner's words stay. Uninstalling the app deletes them. What changed in each version is in the [changelog](CHANGELOG.md).
 
-The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version, so it asks for no internet consent and hides the buttons that need AI (photo labeling, in-app microphone).
+The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version, so it asks for no internet consent and hides the buttons that need AI (photo labeling, in-app microphone). It has no permission to use the internet or the camera. Android asks for the microphone only if the learner records a note in their own language on a card.
 
 **iPhone:** Apple doesn't allow installing apps from outside the App Store without a paid developer account, so there is no iPhone download. iPhone users can run the app through Expo Go using the steps below.
 
@@ -126,7 +126,7 @@ More examples are in [`eval/sentences.json`](eval/sentences.json).
 ## Privacy
 
 - The learner's **word list, practice cards and history stay on the phone** and are never uploaded. *My data* exports or deletes them.
-- The downloadable app has no server, so **nothing leaves the phone at all**.
+- The downloadable app has no server, so **nothing leaves the phone at all**. Android's own cloud backup is switched off for it too, so a lost phone means lost words unless they were exported.
 - If you run it with a server and AI, and the user agrees on the consent screen, each feature sends only what it needs:
 
   | Feature | What is sent | When |
@@ -163,6 +163,7 @@ content/wordlists  Everyday English word lists and lists of words still missing 
 eval               Test sentences and a script that scores picture matching
 e2e                End-to-end test: the web build, the server and a stand-in AI model
 docs               Product plan, architecture, roadmap, AI provider notes
+design             The app icon as a drawing
 ```
 
 ## Testing
@@ -173,6 +174,8 @@ npm run typecheck    # type checks for all packages
 npm run eval         # score the built-in rules on the test sentences (free, offline)
 npm run eval -- --ai # rules + AI (uses the model in apps/server/.env)
 ```
+
+All three also run on every pull request, where the Android app is built and tried on an emulator as well (`e2e/android_smoke.py`). How to publish a version: [`docs/releasing.md`](docs/releasing.md).
 
 The end-to-end test drives a whole lesson in a browser; see [`e2e/README.md`](e2e/README.md).
 
@@ -188,7 +191,7 @@ To fix a wrong picture, edit `packages/core/src/curation.ts` (single words) or `
 
 - Pictures are placeholder emoji, so some words have no picture or only a rough stand-in.
 - Without AI, idioms that aren't on the built-in list can still get literal pictures.
-- It has not yet been tested with real learners.
+- The Android app is tried on an emulator before each release. It has not yet been tested on a wide range of phones, or with real learners.
 - Text-to-speech voices vary by device.
 - Not done yet: dedicated speech recognition on the phone, importing a teacher's own picture library, and fully offline dictation.
 

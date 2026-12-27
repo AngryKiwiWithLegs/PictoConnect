@@ -1,15 +1,15 @@
-# Builds an installable Android APK.
+# Builds the Android app, tries it on an emulator, and publishes it.
 #
-# - Push a tag like v1.0.0  -> builds the APK and attaches it to a GitHub Release.
-# - Run it by hand (Actions tab -> "Build Android APK" -> Run workflow)
-#                           -> builds the APK and saves it as a downloadable artifact.
-# - Open a pull request     -> builds the APK to check nothing broke (saved as an artifact).
+# - Pull request          -> builds and tries the app, signed with the template's debug key.
+# - Run by hand on main   -> the same, signed with the project's own key: a rehearsal for a release.
+# - Push a tag like v1.0.0 -> the same again, then a GitHub Release with the APK.
 #
-# The app is built in offline mode (built-in picture rules, no AI). To point it
-# at a hosted relay server instead, set a repository variable named
-# PICTOCONNECT_SERVER_URL (Settings -> Secrets and variables -> Actions -> Variables).
+# Releasing step by step, and where the signing key lives: docs/releasing.md
+#
+# The app is built without a relay (built-in picture rules, no AI, and no permission to use the internet). To point it at a hosted
+# relay instead, set a repository variable named PICTOCONNECT_SERVER_URL.
 
-name: Build Android APK
+name: Android app
 
 on:
   push:
@@ -18,14 +18,25 @@ on:
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+
+      - name: The tag must match the app version
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION="$(node -p "require('./apps/mobile/app.json').expo.version")"
+          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "::error::Tag $GITHUB_REF_NAME, but app.json says $VERSION"; exit 1; }
+          grep -q "^## $VERSION" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
 
       - uses: actions/setup-node@v4
         with:
@@ -37,47 +48,113 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-        with:
-          # The default list includes "tools", which Google has removed, so the
-          # default makes every build fail here.
-          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Unpack the signing key
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            (umask 077; printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12")
+            echo "PICTOCONNECT_KEYSTORE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "::error::A release needs the signing key. See docs/releasing.md."; exit 1
+          else
+            echo "::warning::No signing key set up; this build uses the debug key."
+          fi
+
       - name: Generate the native Android project
         working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_SERVER_URL: ${{ vars.PICTOCONNECT_SERVER_URL }}
+          NODE_ENV: production
         run: npx expo prebuild --platform android --no-install --clean
 
-      - name: Build the release APK
+      - name: Build the APK
         working-directory: apps/mobile/android
         env:
           EXPO_PUBLIC_SERVER_URL: ${{ vars.PICTOCONNECT_SERVER_URL }}
           NODE_ENV: production
-        run: ./gradlew assembleRelease --no-daemon
+          PICTOCONNECT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        # Every phone since about 2012 is one of the two arm types; x86_64 is for emulators and Chromebooks.
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
 
-      - name: Name the APK
+      - name: Check the signature and what the app asks for
         run: |
-          VERSION="${GITHUB_REF_NAME}"
-          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then VERSION="dev-$(git rev-parse --short HEAD)"; fi
-          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "PictoConnect-${VERSION}.apk"
-          echo "APK=PictoConnect-${VERSION}.apk" >> "$GITHUB_ENV"
+          TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          "$TOOLS/apksigner" verify --print-certs "$APK" | tee cert.txt
+          # The project's key. An app signed with any other could not update the ones already installed.
+          OURS=abee109135911a77a5844f6b2eac54e577bf31cf5596f0ab8afcb2aef2fe9fa1
+          if [ -n "$PICTOCONNECT_KEYSTORE" ] && ! grep -q "$OURS" cert.txt; then
+            echo "::error::Not signed with the project's key"; exit 1
+          fi
+          "$TOOLS/aapt2" dump badging "$APK" | grep -E "^package|uses-permission|^sdkVersion|^minSdk|native-code"
+          mkdir out
+          if [ "$GITHUB_REF_TYPE" = tag ]; then NAME="$GITHUB_REF_NAME"; else NAME="dev-$(git rev-parse --short HEAD)"; fi
+          cp "$APK" "out/PictoConnect-$NAME.apk"
+          node scripts/third-party-notices.mjs > out/THIRD-PARTY-NOTICES.txt
+          (cd out && sha256sum *.apk | tee SHA256SUMS.txt && ls -la)
 
-      - name: Save the APK (manual runs)
-        if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v4
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+
+      - uses: actions/upload-artifact@v4
         with:
           name: PictoConnect-apk
-          path: ${{ env.APK }}
+          path: out/
 
-      - name: Attach the APK to a GitHub Release (tags)
-        if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
+  try-it:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          files: ${{ env.APK }}
-          generate_release_notes: true
-          body: |
-            **Install on Android:** download `${{ env.APK }}` below on your phone, open it, and allow "Install unknown apps" for your browser or Files app when asked.
+          name: PictoConnect-apk
+          path: out
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install the app and walk through a lesson
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: python3 e2e/android_smoke.py out/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-screenshots
+          path: e2e/screenshots/
 
-            This build runs offline with the built-in picture rules. AI features are turned off.
+  release:
+    if: github.ref_type == 'tag'
+    needs: [build, try-it]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: PictoConnect-apk
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{on=($2==v); next} on' CHANGELOG.md > notes.md
+          cat docs/install-android.md >> notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --title "PictoConnect $GITHUB_REF_NAME" --notes-file notes.md

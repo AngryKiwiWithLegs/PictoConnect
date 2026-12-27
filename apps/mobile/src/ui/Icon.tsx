@@ -134,13 +134,14 @@ function shape(name: IconName, s: Record<string, unknown>, color: string) {
         </>
       );
     case 'point':
-      // A hand with the index finger extended — "show me which one", the
+      // A hand with only the index finger up, the others curled, so it cannot be read as a rude gesture — "show me which one", the
       // confirm-by-pointing action (the plan: "confirm important information by pointing").
       return (
         <>
-          <Path d="M9 21h7.5a2.5 2.5 0 0 0 2.4-1.8l1.4-5a1.6 1.6 0 0 0-1.5-2.1h-4V6.8a1.8 1.8 0 0 0-3.6 0V13" {...s} />
-          <Path d="M9 13V4.6a1.6 1.6 0 0 0-3.2 0V13" {...s} />
-          <Path d="M5.8 13v-2a1.6 1.6 0 0 0-3.2 0v4.5A5.5 5.5 0 0 0 8 21" {...s} />
+          <Path d="M8.2 14V4.8a1.7 1.7 0 0 1 3.4 0V11" {...s} />
+          <Path d="M11.6 11.3v-.8a1.6 1.6 0 0 1 3.2 0v1.1" {...s} />
+          <Path d="M14.8 11.7v-.4a1.55 1.55 0 0 1 3.1 0v1" {...s} />
+          <Path d="M17.9 12.6a1.45 1.45 0 0 1 2.9 0V15c0 3.9-2.6 6.5-6.4 6.5-3 0-4.7-1.1-6-3.2l-3.2-5a1.6 1.6 0 0 1 2.6-1.8L8.2 14" {...s} />
         </>
       );
     case 'guess':

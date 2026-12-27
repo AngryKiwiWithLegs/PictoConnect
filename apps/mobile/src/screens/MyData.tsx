@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { evaluateGate2, lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@pictoconnect/core';
+import { lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@pictoconnect/core';
+import Constants from 'expo-constants';
 import { hasServer } from '../config';
 import { deleteAllLearnerData, exportAllLearnerData, loadPracticeOpens, loadSessionSummaries } from '../storage';
 import { color as c, radius } from '../theme';
@@ -43,10 +44,6 @@ export function MyData({ lexicon, onBack, onDeleted, cloudConsent, onCloudConsen
   const trend = lostTrendIsImproving(sessions);
   const retention = weekRetentionRate(lexicon, now);
   const daysThisWeek = practiceDaysThisWeek(opens, now);
-  // Gate 2, the ladder is usable (roadmap.md "Two gates"): the same two numbers above,
-  // checked against the document's own first-draft thresholds instead of
-  // left for a developer to eyeball.
-  const gate2 = evaluateGate2(daysThisWeek, retention);
 
   const doExport = async () => {
     const data = await exportAllLearnerData();
@@ -96,21 +93,6 @@ export function MyData({ lexicon, onBack, onDeleted, cloudConsent, onCloudConsen
           </Text>
         </View>
 
-        <View style={styles.card} testID="gate2-status">
-          <Text style={styles.cardTitle}>Ready for the next step? (Gate 2)</Text>
-          {gate2.checks.map((check) => (
-            <View key={check.label} style={styles.gateRow}>
-              <Icon name={check.met ? 'yes' : 'no'} size={14} color={check.met ? c.yes : c.muted} />
-              <Text style={styles.gateText}>
-                {check.label} — {check.detail}
-              </Text>
-            </View>
-          ))}
-          <Text style={[styles.cardBody, gate2.met && { color: c.yes, fontWeight: '700' }]}>
-            {gate2.met ? 'Both conditions are met.' : 'Not yet — see above.'}
-          </Text>
-        </View>
-
         {hasServer() ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Internet AI helpers</Text>
@@ -128,6 +110,13 @@ export function MyData({ lexicon, onBack, onDeleted, cloudConsent, onCloudConsen
             </Pressable>
           </View>
         ) : null}
+
+        <View style={styles.card} testID="about">
+          <Text style={styles.cardTitle}>PictoConnect {Constants.expoConfig?.version}</Text>
+          <Text style={styles.cardBody}>
+            Pictures: Microsoft Fluent Emoji, MIT License. Word list: New General Service List by Browne, Culligan & Phillips, CC BY-SA 4.0.
+          </Text>
+        </View>
 
         {!loaded ? <Text style={styles.loading}>Loading…</Text> : null}
 
@@ -186,8 +175,6 @@ const styles = StyleSheet.create({
   card: { backgroundColor: c.surface, borderRadius: radius.md, padding: 16, gap: 6 },
   cardTitle: { fontSize: 15, fontWeight: '700', color: c.ink },
   cardBody: { fontSize: 14, color: c.muted, lineHeight: 20 },
-  gateRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
-  gateText: { flex: 1, fontSize: 13, color: c.muted, lineHeight: 18 },
   toggleBtn: { alignSelf: 'flex-start', backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8, marginTop: 4 },
   toggleBtnText: { color: c.ink, fontWeight: '700', fontSize: 13 },
   loading: { color: c.muted, textAlign: 'center' },

@@ -1,0 +1,25 @@
+name: Wrong or missing picture
+description: A sentence got a picture that means something else, or no picture at all
+labels: [picture]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out names, health details and anything else that is private.
+  - type: input
+    id: sentence
+    attributes:
+      label: The English sentence
+      placeholder: Do you want water?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options: [The picture means something else, The wrong word was highlighted, There was no picture]
+    validations:
+      required: true
+  - type: input
+    id: better
+    attributes:
+      label: What should it have shown?
