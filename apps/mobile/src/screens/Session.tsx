@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BackHandler, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import {
   applySignal,
@@ -153,6 +153,20 @@ export function Session({ online, lexicon, onLexicon, onCard, onCardGone, onExit
     }
     onExit();
   };
+
+  const goBack = useRef(leaveSession);
+  goBack.current = () => {
+    if (snapOpen) setSnapOpen(false);
+    else if (sayOpen) setSayOpen(false);
+    else leaveSession();
+  };
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
 
   const submitSentence = (sentence: string) => {
     const trimmed = sentence.trim();

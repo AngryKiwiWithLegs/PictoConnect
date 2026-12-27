@@ -5,9 +5,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Card } from '@pictoconnect/core';
 import { assetById } from '../content';
 import { buzz, speak } from '../feedback';
+import { deleteRecording } from '../storage';
 import { color as c, radius } from '../theme';
 import { AssetImage } from '../ui/AssetImage';
 import { IconButton } from '../ui/IconButton';
+
+// The default folder is a cache that the phone may empty when it runs low on space.
+const NOTE_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, directory: 'document' as const };
 
 /**
  * "Me": the cards the sessions left behind, newest first. Tap to hear the
@@ -26,14 +30,17 @@ export function Cards({ cards, onCard, onBack }: { cards: Card[]; onCard: (card:
 
   const [recordingId, setRecordingId] = useState<string | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorder = useAudioRecorder(NOTE_OPTIONS);
   const player = useAudioPlayer();
 
   const toggleRecord = async (card: Card) => {
     if (recordingId === card.id) {
       setRecordingId(null);
       await recorder.stop();
-      if (recorder.uri) onCard({ ...card, nativeAudioUri: recorder.uri });
+      if (recorder.uri) {
+        onCard({ ...card, nativeAudioUri: recorder.uri });
+        if (card.nativeAudioUri && card.nativeAudioUri !== recorder.uri) deleteRecording(card.nativeAudioUri);
+      }
       return;
     }
     if (recordingId) return; // one at a time

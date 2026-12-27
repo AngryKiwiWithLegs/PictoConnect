@@ -29,10 +29,9 @@ Run lint and typecheck before declaring any task done.
 - Screens live in `src/screens/`, shared UI in `src/ui/`, networking in `src/net/`. Shared logic lives in `packages/core` (no React, no Expo), so it can be unit-tested and reused by the relay.
 - Learner-facing screens use icons, color, sound and vibration only; never add text the learner must read to operate the app. English content (words, sentences) is the exception.
 
-## Building with EAS
+## Building for Android
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+GitHub Actions builds, signs and tries the app (`.github/workflows/android-apk.yml`); there is no EAS project. How to release: `docs/releasing.md`. Permissions depend on the kind of build and are set in `app.config.js`.
 
 ## Rules
 

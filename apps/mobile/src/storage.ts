@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Card, Lexicon, SessionSummary } from '@pictoconnect/core';
+import { Directory, File, Paths } from 'expo-file-system';
+import { Platform } from 'react-native';
 
 // Everything here stays on this phone. The learner's lexicon and cards belong
 // to the learner and are never uploaded.
@@ -101,7 +103,22 @@ export async function deleteAllLearnerData() {
     writeJson(KEY.cards, []),
     writeJson(KEY.sessions, []),
     writeJson(KEY.practiceOpens, []),
+    clearMisses(), // these hold sentences that were said in lessons
   ]);
+  deleteFile(() => new Directory(Paths.document, 'Audio'));
+}
+
+/** A learner's spoken note, once a newer one has replaced it. */
+export const deleteRecording = (uri: string) => deleteFile(() => new File(uri));
+
+function deleteFile(target: () => File | Directory) {
+  if (Platform.OS === 'web') return; // recordings live in memory there
+  try {
+    const it = target();
+    if (it.exists) it.delete();
+  } catch (err) {
+    console.warn('could not delete a recording', err);
+  }
 }
 
 // Minors and consent (the plan: "anything that must be processed in the cloud... the learner and guardian must clearly know and

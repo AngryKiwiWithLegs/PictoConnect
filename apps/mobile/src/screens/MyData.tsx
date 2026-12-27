@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { evaluateGate2, lostTrendIsImproving, practiceDaysThisWeek, weekRetentionRate, type Lexicon } from '@pictoconnect/core';
+import Constants from 'expo-constants';
 import { hasServer } from '../config';
 import { deleteAllLearnerData, exportAllLearnerData, loadPracticeOpens, loadSessionSummaries } from '../storage';
 import { color as c, radius } from '../theme';
@@ -128,6 +129,13 @@ export function MyData({ lexicon, onBack, onDeleted, cloudConsent, onCloudConsen
             </Pressable>
           </View>
         ) : null}
+
+        <View style={styles.card} testID="about">
+          <Text style={styles.cardTitle}>PictoConnect {Constants.expoConfig?.version}</Text>
+          <Text style={styles.cardBody}>
+            Pictures: Microsoft Fluent Emoji, MIT License. Word list: New General Service List by Browne, Culligan & Phillips, CC BY-SA 4.0.
+          </Text>
+        </View>
 
         {!loaded ? <Text style={styles.loading}>Loading…</Text> : null}
 

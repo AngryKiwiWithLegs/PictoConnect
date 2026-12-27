@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, BackHandler, View } from 'react-native';
 import { setAudioModeAsync } from 'expo-audio';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -94,6 +94,16 @@ export default function App() {
   }, []);
 
   const home = () => setScreen({ name: 'home' });
+
+  // Android's back button goes one screen back. A lesson handles it itself, to save its summary first.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (screen.name === 'home' || screen.name === 'session') return false;
+      setScreen(screen.name === 'practice' || screen.name === 'sentences' ? { name: 'cards' } : { name: 'home' });
+      return true;
+    });
+    return () => sub.remove();
+  }, [screen.name]);
 
   let body;
   if (!ready) {
