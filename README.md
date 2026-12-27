@@ -7,7 +7,7 @@ Many languages, such as Rohingya, aren't covered by Google Translate, voice assi
 PictoConnect fixes that in two steps:
 
 1. **The Bridge (communicate now).** The English speaker says a sentence. The phone instantly shows it with pictures, so the other person understands.
-2. **The Ladder (learn over time).** Every word met in conversation is saved. The learner slowly builds their own English, one small step at a time.
+2. **The Ladder (learn over time).** Every word the learner responds to in conversation is saved. The learner slowly builds their own English, one small step at a time.
 
 | A lesson | I want to say | My words |
 |---|---|---|
@@ -38,7 +38,7 @@ The app only ever processes **English and pictures**. The learner's own language
 
 - **I want to say.** A picture board of common needs (pain, toilet, water, help, "please repeat", "slower please"). Tap one and the phone says it out loud in English, for a nurse, bus driver or anyone nearby.
 - **Help card.** Opens and reads aloud: *"I don't speak English. Please use pictures, or ask me yes or no questions."*
-- **My words.** Every word the learner has met, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
+- **My words.** Every word the learner has responded to, with its picture. Tap to hear it. Practice is optional and chosen by the learner, never forced.
 - **Practice with spaced review.** Picture–word matching, scheduled with a proven spaced-repetition method (FSRS), so words come back right before they'd be forgotten.
 - **Missing-pictures list.** Records sentences that got no picture or needed a swap, so the picture library can be improved.
 - **AI extras (optional, need consent):** recognizing a drawing and suggesting possible words, labeling a photo the tutor takes, and drawing one picture for a whole sentence.
