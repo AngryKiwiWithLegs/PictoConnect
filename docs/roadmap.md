@@ -35,7 +35,7 @@ Goal: use it with my classmate two or three times a week, with the Bridge holdin
 - [ ] Add sentences actually said in class (with personal information removed) to `eval/sentences.json`, so the eval reflects reality
 - [ ] Deploy the relay to a free host (so it works off the same Wi-Fi), with the app pointing to it via `EXPO_PUBLIC_SERVER_URL`
 - [x] Import the tutor's own picture library: write `scripts/import-pack.ts` (reads a folder + a label sheet → content pack), verifying the license picture by picture
-- [ ] Choose an open-source license: code (Apache-2.0 or GPL-style), content (CC BY-SA-style)
+- [x] Choose a license: code is all rights reserved (2026-12-27); pictures and word lists keep their own licenses
 
 After each use, note three things: where it got stuck, how many times a picture was swapped, and how many times Didn't get it was pressed. These three numbers matter more than any feature.
 

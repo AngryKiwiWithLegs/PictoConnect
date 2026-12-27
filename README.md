@@ -185,6 +185,6 @@ To fix a wrong picture, edit `packages/core/src/curation.ts` (single words) or `
 
 ## License
 
-No open-source license has been chosen yet. See [LICENSE.md](LICENSE.md).
+The code is public to read but **not open source**: all rights reserved. Ask before copying, modifying or redistributing it. Pictures and word lists keep their own licenses. See [LICENSE.md](LICENSE.md).
 
 *Note: the files in `docs/` are currently written in Chinese.*
