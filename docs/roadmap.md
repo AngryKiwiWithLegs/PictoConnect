@@ -11,7 +11,7 @@ Principle: communication first. Each step makes the Bridge more reliable before 
 - [x] ~~Pairing two phones (QR code / 4-digit number)~~ → **changed to one phone** (see "Single-device" below); the event protocol, reconnecting and offline mode are all kept
 - [x] Class screen: whole sentence in purple (each word tappable) + picture + circle, ✓ Didn't get it ✗, ?, shared drawing board, swap picture, pause, new-word count cue
 - [x] Word bank and cards saved locally; help card
-- [x] Test set (63 sentences at first, 330 now) + eval script; unit tests; end-to-end tests of the relay protocol
+- [x] Test set (63 sentences at first, 330 now) + eval script; unit tests; an end-to-end test of one whole lesson in the browser (rewritten for one phone on 2026-12-27)
 
 ### Single-device ✅ (2026-10-14)
 
@@ -21,6 +21,8 @@ Two people share one phone, like a "translator with pictures", with no more pair
 - [x] `signalsFor` no longer filters by `from` — on one phone every reaction is the learner's, so filtering as before would mean never learning anything
 - [x] Drawing-board color changed from "which phone" to a switchable pen at the top; the color still shows who drew it
 - [x] The app still opens a relay room with only itself in it: the server's AI endpoints only serve "rooms with someone in them"; this is how authorization works, not pairing
+- [x] Fixed two leftovers from two phones (2026-12-27): ✓ ✗ Didn't get it now tells the speaker what to do next and turns the swap button red, and a line keeps the colour of the pen that drew it
+- [x] Without consent the lesson never connects to the relay (2026-12-27)
 - [ ] Two people taking turns on the same screen: test whether the pace feels smooth (handing the phone over, who presses ✓ first)
 
 ## M1 Really using it with my classmate (suggested 2–4 weeks)

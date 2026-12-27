@@ -24,8 +24,9 @@ export type SessionEvent =
   | { type: 'response'; id: string; utteranceId: string; value: Response }
   /** Learner puts a "?" on the picture. */
   | { type: 'ask'; id: string; utteranceId: string }
-  /** One finished pen stroke; points are normalized x,y pairs, flattened. */
-  | { type: 'stroke'; id: string; strokeId: string; points: number[] }
+  /** One finished pen stroke; points are normalized x,y pairs, flattened. `by` is whose pen it was: on a shared phone the sender doesn't say. */
+  | { type: 'stroke'; id: string; strokeId: string; points: number[]; by?: Role }
+  /** Takes back the last line on the board, whoever drew it. */
   | { type: 'undo'; id: string }
   | { type: 'clear'; id: string }
   /** Learner says something with the "I want to say" board. */
@@ -175,13 +176,11 @@ export function reduceSession(state: SessionState, env: Envelope): SessionState 
       s.asks = { ...s.asks, [event.utteranceId]: !s.asks[event.utteranceId] };
       break;
     case 'stroke':
-      s.strokes = [...s.strokes, { strokeId: event.strokeId, from: env.from, points: event.points }];
+      s.strokes = [...s.strokes, { strokeId: event.strokeId, from: event.by ?? env.from, points: event.points }];
       break;
-    case 'undo': {
-      const at = findLastIndex(s.strokes, (st) => st.from === env.from);
-      if (at >= 0) s.strokes = [...s.strokes.slice(0, at), ...s.strokes.slice(at + 1)];
+    case 'undo':
+      s.strokes = s.strokes.slice(0, -1);
       break;
-    }
     case 'clear':
       s.strokes = [];
       break;
@@ -207,18 +206,13 @@ export function reduceSession(state: SessionState, env: Envelope): SessionState 
   return s;
 }
 
-function findLastIndex<T>(list: T[], pred: (item: T) => boolean): number {
-  for (let i = list.length - 1; i >= 0; i--) if (pred(list[i]!)) return i;
-  return -1;
-}
-
 export function currentFrame(state: SessionState): Frame | null {
   return state.current ? (state.frames[state.current] ?? null) : null;
 }
 
-/** Latest learner response to an utterance, if any. */
+/** Latest answer (✓ ✗ Didn't get it) to an utterance, if any. Two people share one phone, so who sent it is not checked. */
 export function learnerResponse(state: SessionState, utteranceId: string): Response | null {
-  const list = (state.responses[utteranceId] ?? []).filter((r) => r.from === 'learner');
+  const list = state.responses[utteranceId] ?? [];
   return list.length ? list[list.length - 1]!.value : null;
 }
 

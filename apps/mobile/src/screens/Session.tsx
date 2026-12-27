@@ -18,7 +18,6 @@ import {
   type Lexicon,
 } from '@pictoconnect/core';
 import { assetById, index } from '../content';
-import { hasServer } from '../config';
 import { buzz } from '../feedback';
 import { aiAvailable, refineFrame } from '../net/judge';
 import { generateScene, sceneGenAvailable } from '../net/scenegen';
@@ -34,6 +33,8 @@ import { SessionView } from './SessionView';
 import { SnapCamera } from './SnapCamera';
 
 interface Props {
+  /** The app has a server and the user agreed to use it. Otherwise nothing leaves this phone. */
+  online: boolean;
   /** This phone's own word list — both sides of the lesson share it now. */
   lexicon: Lexicon;
   onLexicon: (lexicon: Lexicon) => void;
@@ -59,7 +60,7 @@ const MIN_SEGMENT_MS = 400;
 const MAX_SEGMENT_MS = 8000;
 const RECORDING_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 
-export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Props) {
+export function Session({ online, lexicon, onLexicon, onCard, onCardGone, onExit }: Props) {
   const sessionId = useRef(newId('s')).current;
   const lexRef = useRef(lexicon);
   lexRef.current = lexicon;
@@ -95,9 +96,10 @@ export function Session({ lexicon, onLexicon, onCard, onCardGone, onExit }: Prop
   // Still a relay session even though nobody else joins it: the AI helpers
   // (speech-to-text, the judge, photo labelling, scene drawing) are served
   // only to a live room, so this is what authorises them. No code, no QR,
-  // no waiting — and with no network it simply falls back to the local
+  // no waiting. Without a server, or if the user said no to the internet
+  // helpers, the session never connects. With no network it simply falls back to the local
   // rules layer, which is the whole bridge minus the AI polish.
-  const conn = useSession({ mode: hasServer() ? 'create' : 'local' }, 'tutor', onEnvelope);
+  const conn = useSession({ mode: online ? 'create' : 'local' }, 'tutor', onEnvelope);
   const { session } = conn;
   const [ai, setAi] = useState(false);
   const [stt, setStt] = useState(false);

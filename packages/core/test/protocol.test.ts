@@ -41,15 +41,25 @@ describe('reduceSession', () => {
     expect(currentFrame(s)?.assetId).toBe('hot-beverage');
   });
 
-  it('undo removes only the sender\'s last stroke; clear removes all', () => {
+  it('undo removes the last line, whoever drew it; clear removes all', () => {
     const s = fold([
       env('learner', { type: 'stroke', id: 'a', strokeId: 'L1', points: [0, 0, 1, 1] }),
       env('tutor', { type: 'stroke', id: 'b', strokeId: 'T1', points: [0, 1, 1, 0] }),
       env('learner', { type: 'stroke', id: 'c', strokeId: 'L2', points: [0.5, 0.5, 0.6, 0.6] }),
-      env('learner', { type: 'undo', id: 'd' }),
+      env('tutor', { type: 'undo', id: 'd' }),
     ]);
     expect(s.strokes.map((x) => x.strokeId)).toEqual(['L1', 'T1']);
     expect(reduceSession(s, env('tutor', { type: 'clear', id: 'e' })).strokes).toEqual([]);
+  });
+
+  it('on one shared phone, an answer counts and a line keeps the colour of the pen that drew it', () => {
+    const s = fold([
+      env('tutor', { type: 'frame', id: 'o1', frame }),
+      env('tutor', { type: 'response', id: 'o2', utteranceId: 'u1', value: 'no' }),
+      env('tutor', { type: 'stroke', id: 'o3', strokeId: 'k1', points: [0, 0, 1, 1], by: 'learner' }),
+    ]);
+    expect(learnerResponse(s, 'u1')).toBe('no');
+    expect(s.strokes[0]!.from).toBe('learner');
   });
 
   it('a late frame for an older sentence does not pull the screen back', () => {

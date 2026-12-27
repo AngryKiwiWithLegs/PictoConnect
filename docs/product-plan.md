@@ -2,6 +2,20 @@
 
 Oct 9, 2026 · @BigPeter
 
+> **Read this first (updated 2026-12-27).** This is the original plan, kept as the record of why things are the way they are. The body below is unchanged. The app has moved on in these places, and [architecture.md](architecture.md) and [roadmap.md](roadmap.md) describe what exists today:
+>
+> | The plan says | The app today |
+> | --- | --- |
+> | Two phones in sync, a tutor side and a learner side, joined by a code | **One phone shared by two people.** No pairing, no roles, one screen |
+> | English grows from one word to a whole sentence | The whole sentence is always shown, every word tappable |
+> | The learner's home screen has two entries | Three large buttons: start a lesson, I want to say, my words; two small ones: my data, missing pictures |
+> | "I want to say" and the help card come in stage 4 | Built: 29 picture buttons and the help card |
+> | Confirm by pointing: to be designed | Built: point at the right one among three pictures |
+> | Success metrics: to be designed | Counted on the phone and shown on the My data and missing-pictures screens |
+> | Search by image-text embeddings | A word index with hand-checked corrections; no embeddings |
+> | Animations, style transfer, direct connection between phones | Not built |
+> | ✗ makes the tutor's phone swap | ✗ turns the swap button red; a person decides |
+
 ## Product positioning
 
 PictoConnect is a phone app for minority-language speakers who don't know English and their face-to-face tutors: first it lets two people with no shared language, who can't understand each other at all, communicate; then it lets the learner learn English on his own, one small step at a time.

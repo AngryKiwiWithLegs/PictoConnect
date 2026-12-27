@@ -114,7 +114,7 @@ export default function App() {
       />
     );
   } else if (screen.name === 'session') {
-    body = <Session lexicon={lexicon} onLexicon={updateLexicon} onCard={addCard} onCardGone={removeCard} onExit={home} />;
+    body = <Session online={hasServer() && cloudConsent === true} lexicon={lexicon} onLexicon={updateLexicon} onCard={addCard} onCardGone={removeCard} onExit={home} />;
   } else if (screen.name === 'say') {
     body = <SayBoard onBack={home} />;
   } else if (screen.name === 'cards') {

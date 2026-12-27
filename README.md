@@ -9,6 +9,10 @@ PictoConnect fixes that in two steps:
 1. **The Bridge (communicate now).** The English speaker says a sentence. The phone instantly shows it with pictures, so the other person understands.
 2. **The Ladder (learn over time).** Every word met in conversation is saved. The learner slowly builds their own English, one small step at a time.
 
+| A lesson | I want to say | My words |
+|---|---|---|
+| <img src="docs/images/lesson.png" width="240" alt="The sentence “Does your arm hurt?” with a picture of an arm, and three large buttons: yes, didn't understand, no"> | <img src="docs/images/i-want-to-say.png" width="240" alt="A board of picture buttons such as It hurts, I need a doctor, Where is the toilet"> | <img src="docs/images/my-words.png" width="240" alt="The words met so far, each with its picture"> |
+
 The app only ever processes **English and pictures**. The learner's own language never goes through any model, so PictoConnect works the same for *any* language with no translation or setup.
 
 ---
@@ -23,7 +27,7 @@ The app only ever processes **English and pictures**. The learner's own language
 4. **The learner answers without reading:**
    - **✓** I understand
    - **✗** No
-   - **Didn't understand**: the sentence is read again slowly, focused on the key word
+   - **Didn't understand**: the whole sentence is read again, slowly
    - **?**: add a question mark to a picture
    - **Draw**: a shared drawing board for both people (with undo and clear)
 
@@ -47,6 +51,8 @@ The app only ever processes **English and pictures**. The learner's own language
 1. On your Android phone, open the [latest release](https://github.com/AngryKiwiWithLegs/PictoConnect/releases/latest) and download the `PictoConnect-....apk` file.
 2. Open the downloaded file. If Android asks, allow **Install unknown apps** for your browser or Files app, then tap **Install**.
 3. Open PictoConnect. No account or extra app needed.
+
+If the releases page is empty, no version has been published yet; use the steps in *Run from source* below.
 
 The downloadable app runs **offline** using its built-in picture rules. The AI features are turned off in this version, so it asks for no internet consent and hides the buttons that need AI (photo labeling, in-app microphone).
 
@@ -119,9 +125,19 @@ More examples are in [`eval/sentences.json`](eval/sentences.json).
 
 ## Privacy
 
-- The learner's **drawings, words, practice history and recordings stay on the phone**. Nothing is uploaded.
-- When AI is on, each request sends only **the English sentence**, the learning status of its words, and the names of possible pictures. Never anything that identifies the learner.
-- Cloud AI features only run after the user agrees on the consent screen.
+- The learner's **word list, practice cards and history stay on the phone** and are never uploaded. *My data* exports or deletes them.
+- The downloadable app has no server, so **nothing leaves the phone at all**.
+- If you run it with a server and AI, and the user agrees on the consent screen, each feature sends only what it needs:
+
+  | Feature | What is sent | When |
+  |---|---|---|
+  | Picture check | The English sentence, the learning status of its words, the names of possible pictures | After each sentence |
+  | In-app microphone | A short audio clip of what was said | While the microphone is on |
+  | Photo labeling | That one photo | When the tutor takes one |
+  | Drawing recognition | The lines on the board | When someone taps the sparkle button |
+  | Whole-sentence picture | The English sentence | When someone asks for it |
+
+  Your own server also keeps the lesson (sentences, answers, drawings) in memory while it is running, never on disk, and forgets it about ten minutes after the phone leaves.
 - Conversations might involve sensitive topics (health, family), and learners may be minors. **Before real use, check your AI provider's terms** to make sure API data isn't used for training. If you're unsure, leave the key empty.
 
 ---
@@ -145,7 +161,7 @@ apps/mobile        The phone app (Expo: iOS, Android, and web)
 content/packs      Picture packs (Microsoft Fluent Emoji)
 content/wordlists  Everyday English word lists and lists of words still missing pictures
 eval               Test sentences and a script that scores picture matching
-e2e                End-to-end tests for the server
+e2e                End-to-end test: the web build, the server and a stand-in AI model
 docs               Product plan, architecture, roadmap, AI provider notes
 ```
 
@@ -157,6 +173,8 @@ npm run typecheck    # type checks for all packages
 npm run eval         # score the built-in rules on the test sentences (free, offline)
 npm run eval -- --ai # rules + AI (uses the model in apps/server/.env)
 ```
+
+The end-to-end test drives a whole lesson in a browser; see [`e2e/README.md`](e2e/README.md).
 
 `npm run eval` reports whether the right word was highlighted, whether too many words were highlighted, whether the pictures were right, coverage, and how often a **wrong** picture was shown (the worst kind of mistake).
 
@@ -186,5 +204,3 @@ To fix a wrong picture, edit `packages/core/src/curation.ts` (single words) or `
 ## License
 
 The code is public to read but **not open source**: all rights reserved. Ask before copying, modifying or redistributing it. Pictures and word lists keep their own licenses. See [LICENSE.md](LICENSE.md).
-
-*Note: the files in `docs/` are currently written in Chinese.*

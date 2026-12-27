@@ -357,7 +357,7 @@ export function SessionView({ conn, lexicon, onExit, tutorBar, tutorDock, topRig
         <SharedCanvas
           strokes={session.strokes}
           me={pen}
-          onStroke={(points) => conn.send({ type: 'stroke', id: newId(), strokeId: newId('k'), points })}
+          onStroke={(points) => conn.send({ type: 'stroke', id: newId(), strokeId: newId('k'), points, by: pen })}
           onUndo={() => conn.send({ type: 'undo', id: newId() })}
           onClear={() => conn.send({ type: 'clear', id: newId() })}
           expanded={expanded}

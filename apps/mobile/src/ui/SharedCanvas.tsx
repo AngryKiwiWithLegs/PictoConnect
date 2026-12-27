@@ -91,7 +91,7 @@ export function SharedCanvas({ strokes, me, onStroke, onUndo, onClear, expanded,
       </View>
       <View style={styles.tools}>
         <IconButton icon={expanded ? 'collapse' : 'expand'} label={expanded ? 'smaller board' : 'bigger board'} onPress={onToggle} size={40} />
-        <IconButton icon="undo" label="undo my last line" onPress={onUndo} size={40} testID="canvas-undo" />
+        <IconButton icon="undo" label="undo the last line" onPress={onUndo} size={40} testID="canvas-undo" />
         <IconButton icon="clear" label="clear the board" onPress={onClear} size={40} testID="canvas-clear" />
         {onGuess ? (
           <IconButton
