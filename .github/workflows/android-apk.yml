@@ -88,8 +88,10 @@ jobs:
           TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           APK=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
           "$TOOLS/apksigner" verify --print-certs "$APK" | tee cert.txt
-          if [ -n "$PICTOCONNECT_KEYSTORE" ] && grep -q "Android Debug" cert.txt; then
-            echo "::error::Signed with the debug key"; exit 1
+          # The project's key. An app signed with any other could not update the ones already installed.
+          OURS=abee109135911a77a5844f6b2eac54e577bf31cf5596f0ab8afcb2aef2fe9fa1
+          if [ -n "$PICTOCONNECT_KEYSTORE" ] && ! grep -q "$OURS" cert.txt; then
+            echo "::error::Not signed with the project's key"; exit 1
           fi
           "$TOOLS/aapt2" dump badging "$APK" | grep -E "^package|uses-permission|^sdkVersion|^minSdk|native-code"
           mkdir out

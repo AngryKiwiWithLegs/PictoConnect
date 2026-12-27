@@ -94,13 +94,19 @@ def main(apk):
     print('First start')
     adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
     # The first-run demo moves all the time, and uiautomator can only read a screen that stands still. So this taps the
-    # middle of the screen once per scene, as a person would, and looks again on the home screen.
-    time.sleep(15)
+    # middle of the screen, as a person would, until the home screen can be read.
+    end = time.time() + 90
+    while APP not in adb('shell', 'dumpsys window | grep mCurrentFocus', check=False) and time.time() < end:
+        time.sleep(1)
+    time.sleep(5)
     shot('1-first-run')
     width, height = map(int, re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1])
-    for _ in range(3):
-        adb('shell', 'input', 'tap', str(width // 2), str(height // 2))
-        time.sleep(2)
+    while time.time() < end + 60:
+        try:
+            find('start-session', 1, quiet=True)
+            break
+        except AssertionError:
+            adb('shell', 'input', 'tap', str(width // 2), str(height // 2))
     find('start-session')
     shot('2-home')
 

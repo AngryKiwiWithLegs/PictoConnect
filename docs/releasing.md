@@ -12,6 +12,8 @@ bash scripts/setup-android-signing.sh
 
 It makes the key in `~/Documents/PictoConnect-signing/` and gives GitHub a copy as two secrets, `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`. GitHub can use them but never shows them again, so **GitHub is not a backup**. Copy the whole folder to a second place, such as a USB stick or a password manager. Neither file belongs in this repository, in a chat or in an issue.
 
+The key's public fingerprint (SHA-256) is `abee1091 35911a77 a5844f6b 2eac54e5 77bf31cf 5596f0ab 8afcb2ae f2fe9fa1`. Every release build is checked against it.
+
 Running the script again never replaces the key; it only sends the same one to GitHub.
 
 ## Every version
@@ -22,4 +24,4 @@ Running the script again never replaces the key; it only sends the same one to G
 4. Install the APK from that run on a real phone, on top of the previous version, and check that the words are still there.
 5. Push the tag: `git tag v1.0.0 && git push origin v1.0.0`. The same build and test run again, and only if they pass is the release published.
 
-The build stops if the tag and the app version differ, if the changelog has no section for it, or if the signing key is missing.
+The build stops if the tag and the app version differ, if the changelog has no section for it, or if the signing key is missing or a different one.
